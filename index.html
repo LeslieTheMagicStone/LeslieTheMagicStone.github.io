@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>李乐石</title>
-  <meta name="description" content="李乐石 — Computer Science @ ShanghaiTech. Gameplay programming, multiplayer systems, and AI-driven 3D generation.">
+  <title>Leshi Li</title>
+  <meta name="description" content="Leshi Li — Computer Science @ ShanghaiTech. Gameplay programming, multiplayer systems, and AI-driven 3D generation.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
 </head>
@@ -19,26 +19,26 @@
   <!-- Title screen -->
   <div id="title" class="game-only">
     <div class="title-inner">
-      <p class="title-kicker">Portfolio · 作品集</p>
-      <h1 class="title-name">李乐石</h1>
+      <p class="title-kicker">Portfolio</p>
+      <h1 class="title-name">Leshi Li</h1>
       <div class="rule"><span></span><i></i><span></span></div>
       <p class="title-sub">Computer Science @ ShanghaiTech. Gameplay programming, multiplayer systems, and AI-driven 3D generation. Building interactive worlds that combine technical depth with creative design.</p>
-      <button id="start" class="title-start" type="button">踏上旅途 · Begin</button>
-      <button id="skip" class="title-skip" type="button">直接看作品列表</button>
+      <button id="start" class="title-start" type="button">Begin the Journey</button>
+      <button id="skip" class="title-skip" type="button">Skip to the project list</button>
     </div>
   </div>
 
   <!-- HUD -->
   <header id="hud" class="game-only">
     <div class="plate">
-      <span class="plate-name">李乐石</span>
+      <span class="plate-name">Leshi Li</span>
       <span class="plate-role">Gameplay Programmer</span>
     </div>
     <button id="journal-btn" class="hud-btn" type="button" aria-haspopup="dialog">
-      <span>手账 Journal</span><b id="progress">0/10</b>
+      <span>Journal</span><b id="progress">0/10</b>
     </button>
   </header>
-  <p id="hint" class="game-only">点击地面或 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 行走 · 靠近地标按 <kbd>E</kbd> 调查</p>
+  <p id="hint" class="game-only"><span class="hint-desk">Click the ground or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to walk · press <kbd>E</kbd> near a landmark to inspect</span><span class="hint-touch">Tap the ground to walk · tap a landmark to inspect</span></p>
   <button id="prompt" class="game-only" type="button" hidden><i></i><span id="prompt-name"></span><kbd>E</kbd></button>
   <div id="banner" class="game-only" aria-live="polite"><div class="rule"><span></span><i></i><span></span></div><p id="banner-text"></p><div class="rule"><span></span><i></i><span></span></div></div>
 
@@ -46,7 +46,7 @@
   <div id="panel" class="overlay" hidden>
     <section class="frame" role="dialog" aria-modal="true" aria-labelledby="panel-title">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <button class="close" type="button" data-close aria-label="关闭">✕</button>
+      <button class="close" type="button" data-close aria-label="Close">✕</button>
       <header class="frame-head">
         <p class="kicker" id="panel-kicker"></p>
         <h2 id="panel-title"></h2>
@@ -65,10 +65,10 @@
   <div id="journal" class="overlay" hidden>
     <section class="frame frame-narrow" role="dialog" aria-modal="true" aria-labelledby="journal-title">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <button class="close" type="button" data-close aria-label="关闭">✕</button>
+      <button class="close" type="button" data-close aria-label="Close">✕</button>
       <header class="frame-head">
         <p class="kicker">Journal</p>
-        <h2 id="journal-title">旅行手账</h2>
+        <h2 id="journal-title">Traveller's Journal</h2>
         <div class="rule"><span></span><i></i><span></span></div>
       </header>
       <ol class="journal-list" id="journal-list"></ol>
@@ -78,17 +78,17 @@
   <!-- All content lives here as plain HTML; the game reads it, and it is the page when WebGL/JS is unavailable. -->
   <main id="codex">
     <header class="codex-head">
-      <h1>李乐石</h1>
+      <h1>Leshi Li</h1>
       <p>Computer Science @ ShanghaiTech. Gameplay programming, multiplayer systems, and AI-driven 3D generation. Building interactive worlds that combine technical depth with creative design.</p>
     </header>
 
-    <article data-id="about" data-kicker="关于 · About" data-title="旅人的营地" data-short="关于我">
+    <article data-id="about" data-kicker="About" data-title="The Traveller's Camp" data-short="About Me">
       <div class="entry-text">
         <p>I am a Computer Science undergraduate at ShanghaiTech interested in gameplay programming, multiplayer systems, and AI-driven 3D generation. I enjoy building interactive systems that combine technical depth with creative design — especially in games and virtual environments where code meets player experience.</p>
-        <p>目前在上海科技大学 MARS Lab 做独立研究，方向是 LLM 驱动的 3D 场景生成。此前在 4DVLab 参与过人中心点云理解的研究工作。2025 年秋季在 UC Berkeley 交换一学期，修了计算机安全、AI、编译原理和计算机视觉。喜欢在 Global Game Jam 这样的活动里快速把想法变成可玩的 prototype。</p>
+        <p>I am currently doing independent research at MARS Lab, ShanghaiTech University, on LLM-driven 3D scene generation. Before that I worked on human-centric point cloud understanding at 4DVLab. In Fall 2025 I spent an exchange semester at UC Berkeley, taking computer security, AI, compilers, and computer vision. I love events like Global Game Jam, where an idea has to become a playable prototype fast.</p>
         <h3>Education</h3>
         <dl class="stats">
-          <dt>B.Eng. in Computer Science, 上海科技大学 (ShanghaiTech University)</dt>
+          <dt>B.Eng. in Computer Science, ShanghaiTech University</dt>
           <dd>School of Information Science and Technology · Sep 2023 – Jun 2027 (Expected)</dd>
           <dd class="dim">Relevant Coursework: Data Structures, Operating Systems, Computer Architecture, Parallel Computing, Unity Game Development</dd>
           <dt>Visiting Student, University of California, Berkeley · Fall 2025</dt>
@@ -99,7 +99,7 @@
       </div>
     </article>
 
-    <article data-id="pixel-pet" data-kicker="作品 · Project" data-title="Pixel Pet · AI-assisted Workflow" data-short="Pixel Pet">
+    <article data-id="pixel-pet" data-kicker="Project" data-title="Pixel Pet · AI-assisted Workflow" data-short="Pixel Pet">
       <figure class="entry-art pixel"><img src="projects/pixel-pet/assets/standard48/0-0.png" alt=""><img src="projects/pixel-pet/assets/standard48/3-0.png" alt=""><img src="projects/pixel-pet/assets/standard48/8-0.png" alt="Pixel pet in idle, waving, and reviewing poses"></figure>
       <div class="entry-text">
         <p>From generated artwork to 3D-assisted animation exports. An exploration of character consistency across actions and viewing angles, combining Codex, Blender, and Python to produce nine actions at two pixel resolutions.</p>
@@ -108,7 +108,7 @@
       </div>
     </article>
 
-    <article data-id="forge" data-kicker="作品 · Project" data-title="Forge" data-short="Forge">
+    <article data-id="forge" data-kicker="Project" data-title="Forge" data-short="Forge">
       <figure class="entry-art"><img src="images/forge.webp" alt="Forge gameplay" loading="lazy"></figure>
       <div class="entry-text">
         <p>Lead programmer. A physical rhythm game where you hammer a blade into shape to the beat. Built a chart-driven rhythm engine with JSON chart format, 5-lane note system, and 3-tier timing judgement. Real-time vertex-level mesh morphing deforms a steel block into the target sword blade as the player's accuracy increases — blade-only vertex extraction with sweep-axis progression and edge bevel algorithms. Integrated pressure sensor for physical hammer input. BPM-synced fire light system, chromatic aberration pulses on perfect hits, and a full tutorial with AI coach hammer.</p>
@@ -116,65 +116,65 @@
       </div>
     </article>
 
-    <article data-id="unmoored" data-kicker="作品 · Project" data-title="Unmoored" data-short="Unmoored">
+    <article data-id="unmoored" data-kicker="Project" data-title="Unmoored" data-short="Unmoored">
       <figure class="entry-art"><img src="images/unmoored.webp" alt="Unmoored gameplay" loading="lazy"></figure>
       <div class="entry-text">
         <p>Lead programmer · CiGA Game Jam 2026. A 2D vertical climbing tower game with a unique asymmetric co-op mechanic: one player anchors to terrain to become a pivot, the other swings around them to reach higher ground. The player-as-anchor mechanic is the core innovation — no other climbing game lets a character become the anchor point. Built with EventBus architecture for decoupled systems, ScriptableObject-driven config, and a map scroll controller that responds to anchor state. Three-layer tower with tutorial, risk, and rapid-swap sections. 48h jam, 3-person team.</p>
         <ul class="tags"><li>Unity</li><li>C#</li><li>Co-op Platformer</li><li>Physics Gameplay</li><li>Game Jam</li></ul>
         <ul class="links">
           <li><a href="https://www.bilibili.com/video/BV1GMNu64EKA/" target="_blank" rel="noopener">Bilibili PV</a></li>
-          <li><a href="https://github.com/LeslieTheMagicStone/unmoored" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://github.com/LeslieTheMagicStone/unmoored" target="_blank" rel="noopener">GitHub repository</a></li>
         </ul>
       </div>
     </article>
 
-    <article data-id="mana-mingle" data-kicker="作品 · Project" data-title="Mana Mingle" data-short="Mana Mingle">
+    <article data-id="mana-mingle" data-kicker="Project" data-title="Mana Mingle" data-short="Mana Mingle">
       <div class="entry-text">
         <p>Multiplayer spell-combat prototype in Unity. Modular spell architecture separating Spell, Projectile, and Damage systems via ScriptableObjects. Component-based combat interactions with a mana resource system, built on Unity Netcode for GameObjects.</p>
         <ul class="tags"><li>Unity</li><li>C#</li><li>Gameplay Systems</li><li>Multiplayer</li></ul>
         <ul class="links">
-          <li><a href="https://www.bilibili.com/video/BV16t8ceBEbo" target="_blank" rel="noopener">Bilibili 演示</a></li>
-          <li><a href="https://github.com/LeslieTheMagicStone/mana-mingle" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://www.bilibili.com/video/BV16t8ceBEbo" target="_blank" rel="noopener">Bilibili demo</a></li>
+          <li><a href="https://github.com/LeslieTheMagicStone/mana-mingle" target="_blank" rel="noopener">GitHub repository</a></li>
         </ul>
       </div>
     </article>
 
-    <article data-id="rising-ground" data-kicker="作品 · Project" data-title="Rising Ground" data-short="Rising Ground">
+    <article data-id="rising-ground" data-kicker="Project" data-title="Rising Ground" data-short="Rising Ground">
       <div class="entry-text">
         <p>Physics-based platformer with destructible terrain and bomb mechanics. Grid-based terrain system generating 1000+ destroyable cubes, explosion force simulation, two bomb types, real-time trajectory prediction, and camera occlusion handling.</p>
         <ul class="tags"><li>Unity</li><li>C#</li><li>Physics Simulation</li><li>Destructible Terrain</li></ul>
         <ul class="links">
-          <li><a href="https://www.bilibili.com/video/BV1458ce7EHh" target="_blank" rel="noopener">Bilibili 演示</a></li>
-          <li><a href="https://github.com/LeslieTheMagicStone/rising-ground" target="_blank" rel="noopener">GitHub 仓库</a></li>
+          <li><a href="https://www.bilibili.com/video/BV1458ce7EHh" target="_blank" rel="noopener">Bilibili demo</a></li>
+          <li><a href="https://github.com/LeslieTheMagicStone/rising-ground" target="_blank" rel="noopener">GitHub repository</a></li>
         </ul>
       </div>
     </article>
 
-    <article data-id="exit-code" data-kicker="作品 · Project" data-title="Exit Code: 1" data-short="Exit Code: 1">
+    <article data-id="exit-code" data-kicker="Project" data-title="Exit Code: 1" data-short="Exit Code: 1">
       <figure class="entry-art"><img src="images/exitcode1.webp" alt="Exit Code: 1 gameplay" loading="lazy"></figure>
       <div class="entry-text">
         <p>Global Game Jam 2026 entry. Hybrid visual novel dialogue system combined with hacking mini-games. Implemented dialogue interaction, stealth-based surveillance mechanics, puzzle progression logic, and integrated prefab-based art assets and UI.</p>
         <ul class="tags"><li>Unity</li><li>C#</li><li>Gameplay Programming</li><li>Game Jam</li></ul>
-        <ul class="links"><li><a href="https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0" target="_blank" rel="noopener">Global Game Jam 页面</a></li></ul>
+        <ul class="links"><li><a href="https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0" target="_blank" rel="noopener">Global Game Jam page</a></li></ul>
       </div>
     </article>
 
-    <article data-id="env-secrets" data-kicker="作品 · Project" data-title="Env Secrets" data-short="Env Secrets">
+    <article data-id="env-secrets" data-kicker="Project" data-title="Env Secrets" data-short="Env Secrets">
       <div class="entry-text">
         <p>HoloLens MR experience for marine conservation. MRTK hand-tracking driven fishing rod with rope physics for casting and retrieval. Jellyfish collection system identifying three water pollutants (BPA, phthalates, heavy metals) with specimen info cards. Real-time water color shift from murky to clear reflecting restoration progress. Vuforia image recognition for MR content triggers.</p>
         <ul class="tags"><li>HoloLens</li><li>MRTK</li><li>Vuforia</li><li>Mixed Reality</li></ul>
-        <ul class="links"><li><a href="https://www.bilibili.com/video/BV1DkNN62EUF" target="_blank" rel="noopener">Bilibili 演示</a></li></ul>
+        <ul class="links"><li><a href="https://www.bilibili.com/video/BV1DkNN62EUF" target="_blank" rel="noopener">Bilibili demo</a></li></ul>
       </div>
     </article>
 
-    <article data-id="scene-gen" data-kicker="研究 · Research" data-title="AI 3D Scene Generation" data-short="AI 3D Scene Gen">
+    <article data-id="scene-gen" data-kicker="Research" data-title="AI 3D Scene Generation" data-short="AI 3D Scene Gen">
       <div class="entry-text">
         <p>Independent research at MARS Lab exploring LLM-driven 3D scene generation. Designed an agent-based pipeline that produces scene layouts from natural language, integrating Unity, Blender, and Python workflows for automated asset generation and assembly.</p>
         <ul class="tags"><li>Unity</li><li>LLM</li><li>Blender</li><li>3D Generation</li></ul>
       </div>
     </article>
 
-    <article data-id="contact" data-kicker="联系 · Contact" data-title="路尽头的信箱" data-short="联系我">
+    <article data-id="contact" data-kicker="Contact" data-title="The Mailbox at Road's End" data-short="Contact">
       <div class="entry-text">
         <ul class="links">
           <li><a href="mailto:lilsh2023@shanghaitech.edu.cn">lilsh2023@shanghaitech.edu.cn</a></li>

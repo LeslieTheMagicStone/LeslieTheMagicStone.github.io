@@ -94,7 +94,7 @@ async function boot() {
     if (panel.hidden) { lastFocus = document.activeElement; panel.hidden = false; panel.querySelector('.close').focus({ preventScroll: true }); }
     setAnim('wave'); waveUntil = time + 1.6; hint.classList.add('fade');
     refreshProgress();
-    if (first && stations.every((x) => x.visited)) setTimeout(() => banner('旅途圆满 · Journey Complete', 3600), 400);
+    if (first && stations.every((x) => x.visited)) setTimeout(() => banner('Journey Complete', 3600), 400);
   }
   function closeAll() {
     if (!isModal()) return;
@@ -118,12 +118,12 @@ async function boot() {
   function start() {
     if (started) return; started = true;
     $('#title').classList.add('gone'); document.body.classList.add('started');
-    setTimeout(() => banner('黄昏小径 · The Twilight Road', 3200), 900);
+    setTimeout(() => banner('The Twilight Road', 3200), 900);
   }
   $('#start').onclick = start;
   $('#skip').onclick = () => {
     document.body.classList.remove('game');
-    if (!$('.back-to-game')) { const b = document.createElement('button'); b.className = 'hud-btn back-to-game'; b.textContent = '◂ 返回旅途'; b.onclick = () => { document.body.classList.add('game'); scrollTo(0, 0); resize(); }; document.body.append(b); }
+    if (!$('.back-to-game')) { const b = document.createElement('button'); b.className = 'hud-btn back-to-game'; b.textContent = '◂ Back to the journey'; b.onclick = () => { document.body.classList.add('game'); scrollTo(0, 0); resize(); }; document.body.append(b); }
   };
 
   /* ---------- input ---------- */
