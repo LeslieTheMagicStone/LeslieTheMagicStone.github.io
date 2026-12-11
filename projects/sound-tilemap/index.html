@@ -1,0 +1,987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atomic Sound Tilemap — Leshi Li</title>
+  <meta name="description" content="An 8-tile procedural Web Audio micro-SFX palette locked to C major pentatonic for web and game UIs." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --paper-line: #e8e7e2;
+      --paper-ink: #242320;
+      --paper-muted: #5a5952;
+      --chassis: #1c1b19;
+      --chassis-edge: rgba(250, 249, 245, 0.08);
+      --chassis-border: #2c2824;
+      --oled-bg: #121110;
+      --oled-border: #2d2a26;
+      --pad-bg: #272421;
+      --pad-hover: #2e2a26;
+      --pad-border: #36312c;
+      --ink: #eae7dc;
+      --ink-muted: #a19b90;
+      --terracotta: #d97757;
+      --sage: #8ca36e;
+      --serif: Newsreader, Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", "SF Mono", "Menlo", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--paper-ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 32px 64px;
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--paper-line);
+      font-size: 14px;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--paper-muted);
+    }
+
+    .nav-back:hover {
+      color: var(--paper-ink);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 36px;
+      padding: 36px 0 32px;
+      align-items: end;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(38px, 5vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .intro-copy {
+      margin: 0;
+      color: var(--paper-muted);
+      font-size: 15px;
+      max-width: 52ch;
+    }
+
+    /* Recessed Hardware Workbench */
+    .synth-chassis {
+      background: linear-gradient(180deg, #211f1d 0%, var(--chassis) 100%);
+      border: 1px solid var(--chassis-border);
+      border-top-color: var(--chassis-edge);
+      border-radius: 14px;
+      padding: 24px 26px 26px;
+      color: var(--ink);
+      box-shadow:
+        0 24px 50px rgba(24, 22, 18, 0.16),
+        0 2px 6px rgba(24, 22, 18, 0.12),
+        inset 0 1px 0 rgba(250, 249, 245, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chassis-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .speaker-grille {
+      display: grid;
+      grid-template-columns: repeat(5, 4px);
+      gap: 4px;
+    }
+
+    .speaker-grille span {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #121110;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .device-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .device-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .key-hint {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: #171513;
+      border: 1px solid var(--oled-border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    /* Recessed OLED Screen */
+    .oled-bezel {
+      background: var(--oled-bg);
+      border: 1px solid var(--oled-border);
+      border-radius: 10px;
+      padding: 16px 18px 14px;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .oled-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .oled-name {
+      font-size: 19px;
+      font-weight: 600;
+      color: #faf9f5;
+      letter-spacing: -0.01em;
+    }
+
+    .oled-meta {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--terracotta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scope-wrap {
+      position: relative;
+      height: 70px;
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, rgba(250, 249, 245, 0.03) 1px, transparent 1px) 0 0 / 32px 32px,
+        linear-gradient(0deg, rgba(250, 249, 245, 0.03) 1px, transparent 1px) 0 0 / 32px 32px,
+        #0e0d0c;
+      border: 1px solid #23201d;
+      overflow: hidden;
+    }
+
+    #scopeCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .oled-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .oled-toast {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--sage);
+      min-height: 18px;
+    }
+
+    /* 4x2 Tilemap Matrix */
+    .pad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pad {
+      appearance: none;
+      background: linear-gradient(180deg, #2b2724 0%, var(--pad-bg) 100%);
+      border: 1px solid var(--pad-border);
+      border-top-color: rgba(250, 249, 245, 0.11);
+      border-radius: 10px;
+      padding: 13px 13px 12px;
+      min-height: 98px;
+      text-align: left;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow:
+        0 4px 0 #151311,
+        0 8px 14px rgba(0, 0, 0, 0.32);
+      transition:
+        transform 70ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 70ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        border-color 140ms ease,
+        background 140ms ease;
+    }
+
+    .pad:hover {
+      background: linear-gradient(180deg, #322d29 0%, var(--pad-hover) 100%);
+    }
+
+    .pad.is-selected {
+      border-color: rgba(217, 119, 87, 0.72);
+    }
+
+    .pad.is-pressed,
+    .pad:active {
+      transform: translateY(2px);
+      box-shadow:
+        0 2px 0 #151311,
+        0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .pad-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .keycap {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: #1b1917;
+      border: 1px solid #35302b;
+      border-radius: 4px;
+      padding: 1px 7px;
+      line-height: 1.45;
+    }
+
+    .pad-ms {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #171513;
+      border: 1px solid #38332e;
+      transition: background-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .pad.is-selected .led {
+      background: var(--terracotta);
+      border-color: #f0a48a;
+      box-shadow: 0 0 8px rgba(217, 119, 87, 0.78);
+    }
+
+    .pad-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      color: #faf9f5;
+      margin-top: 10px;
+      line-height: 1.25;
+    }
+
+    .pad-role {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Interactive Sandboxes */
+    .demo-section {
+      background: #181614;
+      border: 1px solid var(--oled-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .demo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-head h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #faf9f5;
+    }
+
+    .demo-head span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pan-rail {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pan-card {
+      appearance: none;
+      background: #23201d;
+      border: 1px solid #332e29;
+      border-radius: 8px;
+      height: 54px;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 120ms ease, background 120ms ease;
+    }
+
+    .pan-card:hover {
+      background: #2a2622;
+      color: var(--ink);
+    }
+
+    .pan-card.is-active {
+      border-color: var(--terracotta);
+      background: #2b2420;
+      color: #faf9f5;
+      transform: translateY(-2px);
+    }
+
+    .demo-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #26231f;
+    }
+
+    .plip-pad {
+      position: relative;
+      height: 112px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(217, 119, 87, 0.08), transparent 70%),
+        #121110;
+      border: 1px dashed #3a342e;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      overflow: hidden;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .plip-pad strong {
+      font-size: 13px;
+      color: var(--ink);
+      font-weight: 500;
+      pointer-events: none;
+    }
+
+    .plip-pad span {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .plip-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(217, 119, 87, 0.28);
+      border: 1px solid var(--terracotta);
+      transform: translate(-50%, -50%) scale(0.8);
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 220ms ease;
+    }
+
+    .plip-dot.is-show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-content: start;
+    }
+
+    .ui-btn {
+      appearance: none;
+      background: #23201d;
+      border: 1px solid #35302b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 120ms ease, border-color 120ms ease, transform 70ms ease;
+    }
+
+    .ui-btn:hover {
+      background: #2b2724;
+    }
+
+    .ui-btn:active {
+      transform: translateY(1px);
+    }
+
+    .ui-btn code {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      width: 34px;
+      height: 19px;
+      padding: 2px;
+      border-radius: 999px;
+      background: #141312;
+      border: 1px solid #3d3731;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .toggle-knob {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms ease;
+    }
+
+    .ui-btn[aria-pressed="true"] .toggle-pill {
+      background: rgba(217, 119, 87, 0.28);
+      border-color: var(--terracotta);
+    }
+
+    .ui-btn[aria-pressed="true"] .toggle-knob {
+      transform: translateX(15px);
+      background: var(--terracotta);
+    }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #26231f;
+      flex-wrap: wrap;
+    }
+
+    .action-note {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .action-note code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--terracotta);
+      color: #141312;
+      border: 1px solid #e69073;
+      border-radius: 7px;
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Quick Usage Embed Section */
+    .usage-section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--paper-line);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .usage-section h2 {
+      margin: 0 0 8px 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 26px;
+      line-height: 1.15;
+    }
+
+    .usage-section p {
+      margin: 0;
+      color: var(--paper-muted);
+      font-size: 14px;
+    }
+
+    .code-snippet {
+      margin: 0;
+      padding: 16px 18px;
+      background: #f2f1ec;
+      border: 1px solid var(--paper-line);
+      border-radius: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--paper-ink);
+      overflow-x: auto;
+    }
+
+    @media (max-width: 760px) {
+      .wrap {
+        padding: 0 18px 48px;
+      }
+      .intro,
+      .usage-section,
+      .demo-split {
+        grid-template-columns: 1fr;
+      }
+      .pad-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pan-rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .key-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-name" href="../../">Leshi Li</a>
+      <a class="nav-back" href="../../">Back to Portfolio</a>
+    </nav>
+
+    <header class="intro">
+      <h1>Atomic Sound Tilemap</h1>
+      <p class="intro-copy">
+        An 8-tile procedural Web Audio micro-SFX palette. One wood-polymer material world, locked to C major pentatonic, designed like a tilemap so a handful of short atomic sounds cover an entire web or game interface.
+      </p>
+    </header>
+
+    <section class="synth-chassis" aria-label="Atomic Sound Tilemap Workbench">
+      <div class="chassis-header">
+        <div class="brand-block">
+          <div class="speaker-grille" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="device-title">AudioTilemap v1</p>
+            <p class="device-sub">Zero-sample Web Audio DSP / C Major Pentatonic</p>
+          </div>
+        </div>
+        <div class="key-hint">Keys 1–8 / Arrows ← →</div>
+      </div>
+
+      <div class="oled-bezel">
+        <div class="oled-top">
+          <span class="oled-name" id="oledName">Tick (tick)</span>
+          <span class="oled-meta" id="oledMeta">18 ms budget / Focus &amp; Scrubbing</span>
+        </div>
+        <div class="scope-wrap">
+          <canvas id="scopeCanvas"></canvas>
+        </div>
+        <div class="oled-foot">
+          <span id="oledRecipe">1.8–3.2 kHz wood-polymer transient + subtle 480 Hz weight, stereo-pannable</span>
+          <span class="oled-toast" id="oledToast" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="pad-grid" id="padGrid" role="group" aria-label="8 Atomic Sound Tiles"></div>
+
+      <div class="demo-section">
+        <div class="demo-block">
+          <div class="demo-head">
+            <h2>1. Stereo Panning Rail (click or step with ← / →)</h2>
+            <span id="panReadout">Pan: Center (0.00)</span>
+          </div>
+          <div class="pan-rail" id="panRail"></div>
+        </div>
+
+        <div class="demo-split">
+          <div class="demo-block">
+            <div class="demo-head">
+              <h2>2. Contact-Area Resonance Pad</h2>
+              <span id="plipReadout">Left crisp 920 Hz / Right warm 360 Hz</span>
+            </div>
+            <div class="plip-pad" id="plipPad" role="button" tabindex="0" aria-label="Test contact-area pitch resonance">
+              <strong>Tap anywhere across this surface</strong>
+              <span>Simulates light fingertip tap vs broad thumb press</span>
+              <div class="plip-dot" id="plipDot"></div>
+            </div>
+          </div>
+
+          <div class="demo-block">
+            <div class="demo-head">
+              <h2>3. Paired State Sandbox</h2>
+              <span>One shared material world</span>
+            </div>
+            <div class="sandbox-grid">
+              <button class="ui-btn" type="button" id="stateToggleBtn" aria-pressed="false">
+                <span>Sound Toggle</span>
+                <span class="toggle-pill"><span class="toggle-knob"></span></span>
+              </button>
+              <button class="ui-btn" type="button" data-sandbox-tile="brush">
+                <span>Slide Drawer</span>
+                <code>brush</code>
+              </button>
+              <button class="ui-btn" type="button" data-sandbox-tile="confirm">
+                <span>Confirm Action</span>
+                <code>confirm</code>
+              </button>
+              <button class="ui-btn" type="button" data-sandbox-tile="dismiss">
+                <span>Step Back</span>
+                <code>dismiss</code>
+              </button>
+              <button class="ui-btn" type="button" data-sandbox-tile="nudge" style="grid-column: span 2;">
+                <span>Boundary Hit (soft wood knock)</span>
+                <code>nudge</code>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <span class="action-note">Editable single-file engine at <code>sound-tilemap.js</code></span>
+          <button class="btn-primary" type="button" id="exportBtn">Export Active Tile WAV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="usage-section" aria-labelledby="usageHeading">
+      <div>
+        <h2 id="usageHeading">Direct Reuse</h2>
+        <p>Include <code>sound-tilemap.js</code> directly in any web prototype or browser game. Edit <code>SCALE</code>, <code>TILES</code>, or <code>scheduleTile</code> in one place to re-voice every interaction across projects.</p>
+      </div>
+      <pre class="code-snippet"><code>&lt;script src="https://lesliethemagicstone.github.io/projects/sound-tilemap/sound-tilemap.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  AudioTilemap.playTile('tick', { pan: -0.4, vary: true });
+  AudioTilemap.playTile('confirm');
+&lt;/script&gt;</code></pre>
+    </section>
+  </div>
+
+  <script src="sound-tilemap.js"></script>
+  <script>
+    (function () {
+      const api = window.AudioTilemap;
+      const TILES = api.TILES;
+      let activeId = TILES[0].id;
+      let activeCardIndex = 3;
+      let idlePhase = 0;
+
+      function selectTile(tileId, opts) {
+        activeId = tileId;
+        const tile = TILES.find((t) => t.id === tileId) || TILES[0];
+
+        document.querySelectorAll(".pad").forEach((el) => {
+          const match = el.dataset.id === tileId;
+          el.classList.toggle("is-selected", match);
+          if (match) {
+            el.classList.add("is-pressed");
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove("is-pressed"), 100);
+          }
+        });
+
+        document.getElementById("oledName").textContent = `${tile.label} (${tile.id})`;
+        document.getElementById("oledMeta").textContent = `${tile.budgetMs} ms budget / ${tile.role}`;
+        document.getElementById("oledRecipe").textContent = tile.recipe;
+
+        api.playTile(tile.id, opts);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("oledToast");
+        el.textContent = msg;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.textContent = ""; }, 3600);
+      }
+
+      const padGrid = document.getElementById("padGrid");
+      padGrid.innerHTML = TILES.map((t, i) => `
+        <button class="pad ${i === 0 ? "is-selected" : ""}" type="button" data-id="${t.id}">
+          <div class="pad-top">
+            <span class="keycap">${t.key}</span>
+            <span class="pad-ms">${t.budgetMs} ms</span>
+            <span class="led" aria-hidden="true"></span>
+          </div>
+          <div>
+            <span class="pad-title">${t.label}</span>
+            <span class="pad-role">${t.role}</span>
+          </div>
+        </button>
+      `).join("");
+
+      padGrid.querySelectorAll(".pad").forEach((btn) => {
+        btn.addEventListener("click", () => selectTile(btn.dataset.id, { vary: true }));
+      });
+
+      const panRail = document.getElementById("panRail");
+      const panLabels = ["L3", "L2", "L1", "C", "R1", "R2", "R3"];
+      panRail.innerHTML = panLabels.map((lbl, idx) => {
+        const panVal = ((idx - 3) / 3) * 0.78;
+        return `
+          <button class="pan-card ${idx === activeCardIndex ? "is-active" : ""}" type="button" data-idx="${idx}" data-pan="${panVal.toFixed(2)}">
+            <strong>${lbl}</strong>
+            <span>${panVal >= 0 ? "+" : ""}${panVal.toFixed(2)}</span>
+          </button>
+        `;
+      }).join("");
+
+      function triggerPanCard(idx) {
+        const cards = panRail.querySelectorAll(".pan-card");
+        const clamped = Math.max(0, Math.min(cards.length - 1, idx));
+        if (idx < 0 || idx >= cards.length) {
+          selectTile("nudge", { pan: idx < 0 ? -0.6 : 0.6 });
+          showToast("Boundary reached: triggered nudge");
+          return;
+        }
+        activeCardIndex = clamped;
+        cards.forEach((c) => c.classList.toggle("is-active", Number(c.dataset.idx) === clamped));
+        const pan = parseFloat(cards[clamped].dataset.pan);
+        document.getElementById("panReadout").textContent = `Pan: ${panLabels[clamped]} (${pan >= 0 ? "+" : ""}${pan.toFixed(2)})`;
+        selectTile("tick", { pan, vary: true });
+      }
+
+      panRail.querySelectorAll(".pan-card").forEach((btn) => {
+        btn.addEventListener("click", () => triggerPanCard(Number(btn.dataset.idx)));
+      });
+
+      const plipPad = document.getElementById("plipPad");
+      const plipDot = document.getElementById("plipDot");
+      plipPad.addEventListener("pointerdown", (e) => {
+        const rect = plipPad.getBoundingClientRect();
+        const normX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const pan = (normX - 0.5) * 1.2;
+        const sizePx = 18 + normX * 36;
+        plipDot.style.left = `${e.clientX - rect.left}px`;
+        plipDot.style.top = `${e.clientY - rect.top}px`;
+        plipDot.style.width = `${sizePx}px`;
+        plipDot.style.height = `${sizePx}px`;
+        plipDot.classList.remove("is-show");
+        void plipDot.offsetWidth;
+        plipDot.classList.add("is-show");
+
+        api.playResonanceTap(normX, pan);
+        const hz = Math.round(920 - normX * 560);
+        document.getElementById("plipReadout").textContent = `Area ${Math.round(normX * 100)}% / Pitch ${hz} Hz`;
+      });
+
+      plipPad.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          api.playResonanceTap(0.25, 0);
+        }
+      });
+
+      const toggleBtn = document.getElementById("stateToggleBtn");
+      toggleBtn.addEventListener("click", () => {
+        const next = toggleBtn.getAttribute("aria-pressed") !== "true";
+        toggleBtn.setAttribute("aria-pressed", next ? "true" : "false");
+        selectTile(next ? "toggle_on" : "toggle_off");
+      });
+
+      document.querySelectorAll("[data-sandbox-tile]").forEach((btn) => {
+        btn.addEventListener("click", () => selectTile(btn.dataset.sandboxTile));
+      });
+
+      document.getElementById("exportBtn").addEventListener("click", async () => {
+        try {
+          const bytes = await api.renderTileToWavBytes(activeId);
+          const filename = `tile-${activeId}.wav`;
+          const blob = new Blob([bytes], { type: "audio/wav" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(`Exported ${filename} (${bytes.length} bytes)`);
+        } catch (err) {
+          showToast(`Export error: ${err.message}`);
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        const tile = TILES.find((t) => t.key === e.key);
+        if (tile) {
+          e.preventDefault();
+          selectTile(tile.id, { vary: true });
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          triggerPanCard(activeCardIndex - 1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          triggerPanCard(activeCardIndex + 1);
+        }
+      });
+
+      function drawScope() {
+        const canvas = document.getElementById("scopeCanvas");
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.max(100, Math.floor(rect.width * dpr));
+        const h = Math.max(40, Math.floor(rect.height * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+        }
+        const g = canvas.getContext("2d");
+        g.clearRect(0, 0, w, h);
+
+        g.strokeStyle = "rgba(250, 249, 245, 0.08)";
+        g.lineWidth = Math.max(1, dpr * 0.75);
+        g.beginPath();
+        g.moveTo(0, h / 2);
+        g.lineTo(w, h / 2);
+        g.stroke();
+
+        g.strokeStyle = "#d97757";
+        g.lineWidth = Math.max(1.5, 1.8 * dpr);
+        g.lineJoin = "round";
+        g.beginPath();
+
+        const analyser = api.getAnalyser();
+        if (analyser) {
+          const data = new Float32Array(analyser.fftSize);
+          analyser.getFloatTimeDomainData(data);
+          let peak = 0;
+          for (let i = 0; i < data.length; i++) {
+            const a = Math.abs(data[i]);
+            if (a > peak) peak = a;
+          }
+          if (peak > 0.002) {
+            const step = data.length / w;
+            for (let x = 0; x < w; x++) {
+              const sample = data[Math.min(data.length - 1, Math.floor(x * step))];
+              const y = h / 2 - sample * (h * 0.44);
+              if (x === 0) g.moveTo(x, y);
+              else g.lineTo(x, y);
+            }
+            g.stroke();
+            requestAnimationFrame(drawScope);
+            return;
+          }
+        }
+
+        idlePhase += 0.025;
+        for (let x = 0; x <= w; x += 4) {
+          const nx = x / w;
+          const env = Math.sin(nx * Math.PI);
+          const y = h / 2 + Math.sin(nx * 10 + idlePhase) * 1.3 * env * dpr;
+          if (x === 0) g.moveTo(x, y);
+          else g.lineTo(x, y);
+        }
+        g.stroke();
+        requestAnimationFrame(drawScope);
+      }
+
+      requestAnimationFrame(drawScope);
+    })();
+  </script>
+</body>
+</html>
