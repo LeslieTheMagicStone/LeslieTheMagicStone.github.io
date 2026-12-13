@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Relief Relight · 01 — Leshi Li</title>
+  <meta name="description" content="Top-layer AI specimen generation paired with a hand-authored WebGL2 GLSL 2.5D parallax occlusion and heightfield relighting engine." />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #fafaf7;
+      --paper-line: #e8e7e2;
+      --paper-ink: #242320;
+      --paper-muted: #5a5952;
+      --chassis: #1c1b19;
+      --chassis-edge: rgba(250, 249, 245, 0.08);
+      --chassis-border: #2c2824;
+      --panel: #141311;
+      --panel-border: #2e2a25;
+      --ink: #eae7dc;
+      --ink-muted: #a19b90;
+      --terracotta: #d97757;
+      --sage: #8ca36e;
+      --serif: Newsreader, Georgia, serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", "SF Mono", "Menlo", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--paper-ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 32px 72px;
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--paper-line);
+      font-size: 14px;
+    }
+
+    .nav-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .nav-back {
+      text-decoration: none;
+      color: var(--paper-muted);
+    }
+
+    .nav-back:hover {
+      color: var(--paper-ink);
+    }
+
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 36px;
+      padding: 36px 0 30px;
+      align-items: end;
+    }
+
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin: 0 0 8px;
+    }
+
+    .intro h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(36px, 4.8vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .intro-copy {
+      margin: 0;
+      color: var(--paper-muted);
+      font-size: 15px;
+      max-width: 52ch;
+    }
+
+    /* Recessed Dark Workbench */
+    .chassis {
+      background: linear-gradient(180deg, #211f1d 0%, var(--chassis) 100%);
+      border: 1px solid var(--chassis-border);
+      border-top-color: var(--chassis-edge);
+      border-radius: 14px;
+      padding: 20px 22px 22px;
+      color: var(--ink);
+      box-shadow:
+        0 24px 50px rgba(24, 22, 18, 0.16),
+        0 2px 6px rgba(24, 22, 18, 0.12),
+        inset 0 1px 0 rgba(250, 249, 245, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .chassis-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      box-shadow: 0 0 10px rgba(217, 119, 87, 0.6);
+    }
+
+    .specimen-label {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .mono-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: #141311;
+      border: 1px solid var(--panel-border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      background: #26231f;
+      border: 1px solid #38332d;
+      border-radius: 7px;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:hover {
+      background: #302c27;
+      border-color: #4a433b;
+    }
+
+    .btn.is-active {
+      background: rgba(217, 119, 87, 0.16);
+      border-color: var(--terracotta);
+      color: #faf9f5;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #161412;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #e38667;
+      border-color: #e38667;
+    }
+
+    /* 4:3 Shader Viewport */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0d0c0b;
+      border: 1px solid var(--panel-border);
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .stage-wrap.is-dragover {
+      outline: 2px dashed var(--terracotta);
+      outline-offset: -4px;
+    }
+
+    #glCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .lamp-reticle {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 249, 245, 0.72);
+      box-shadow: 0 0 18px rgba(217, 119, 87, 0.55), inset 0 0 6px rgba(250, 249, 245, 0.25);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: opacity 150ms ease;
+    }
+
+    .lamp-reticle::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: #faf9f5;
+    }
+
+    .split-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      pointer-events: none;
+    }
+
+    .split-pill {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      transform: translateX(-50%);
+      background: rgba(20, 19, 17, 0.86);
+      border: 1px solid rgba(217, 119, 87, 0.65);
+      color: #faf9f5;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Segmented Pass Bar & Warmth */
+    .controls-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background-color 120ms ease, color 120ms ease;
+    }
+
+    .seg-btn:hover {
+      color: var(--ink);
+    }
+
+    .seg-btn.is-active {
+      background: #2b2723;
+      color: #faf9f5;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Optical Sliders */
+    .slider-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .slider-label output {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: #2c2824;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      border: 2px solid #141311;
+      cursor: pointer;
+    }
+
+    .chassis-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--sage);
+    }
+
+    .foot-tip {
+      color: var(--ink-muted);
+    }
+
+    /* Collapsible Live GLSL Drawer */
+    .editor-drawer {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .editor-drawer[hidden] {
+      display: none;
+    }
+
+    .editor-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .editor-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+
+    .shader-status {
+      color: var(--ink-muted);
+    }
+
+    .shader-status.is-ok {
+      color: var(--sage);
+    }
+
+    .shader-status.is-error {
+      color: #f0846f;
+    }
+
+    #glslSource {
+      width: 100%;
+      min-height: 280px;
+      resize: vertical;
+      background: #0d0c0b;
+      color: #e6e2d6;
+      border: 1px solid #27241f;
+      border-radius: 7px;
+      padding: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.55;
+      tab-size: 2;
+      outline: none;
+    }
+
+    #glslSource:focus {
+      border-color: var(--terracotta);
+    }
+
+    /* Editorial Breakdown */
+    .breakdown {
+      margin-top: 42px;
+      padding-top: 28px;
+      border-top: 1px solid var(--paper-line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .breakdown h2 {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      color: var(--paper-ink);
+    }
+
+    .breakdown p {
+      margin: 0;
+      color: var(--paper-muted);
+      font-size: 14px;
+    }
+
+    .code-snippet {
+      margin-top: 10px;
+      background: #f2f0ea;
+      border: 1px solid var(--paper-line);
+      border-radius: 7px;
+      padding: 9px 11px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--paper-ink);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    @media (max-width: 820px) {
+      .intro {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .slider-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .breakdown {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-name" href="../../">Leshi Li</a>
+      <a class="nav-back" href="../../">&larr; Back to portfolio</a>
+    </nav>
+
+    <header class="intro">
+      <div>
+        <p class="kicker">Shader Sketchbook &middot; 01</p>
+        <h1>Relief Relight</h1>
+      </div>
+      <p class="intro-copy">
+        Top-layer AI prompting creates non-obvious material worlds; bottom-layer Depth Anything V2 extraction and hand-authored GLSL seize deterministic 60&nbsp;fps control over parallax, shadows, and specular response.
+      </p>
+    </header>
+
+    <section class="chassis" aria-label="2.5D Relief Relighting Workbench">
+      <div class="chassis-head">
+        <div class="head-left">
+          <span class="badge-dot" aria-hidden="true"></span>
+          <span class="specimen-label" id="specimenLabel">Horological Basalt &amp; Amber &middot; 01</span>
+          <span class="mono-pill" id="fpsReadout">-- FPS</span>
+          <span class="mono-pill" id="lightReadout">L(0.62, 0.66, 0.42)</span>
+        </div>
+        <div class="head-actions">
+          <input id="fileInput" type="file" accept="image/*" hidden />
+          <button id="loadImgBtn" class="btn" type="button">Load Image</button>
+          <button id="toggleEditorBtn" class="btn" type="button" aria-expanded="false">GLSL Editor</button>
+        </div>
+      </div>
+
+      <div id="stageWrap" class="stage-wrap">
+        <canvas id="glCanvas"></canvas>
+        <div id="lampReticle" class="lamp-reticle" aria-hidden="true"></div>
+        <div id="splitHandle" class="split-handle" hidden>
+          <span class="split-pill">Flat AI &larr; | &rarr; 2.5D GLSL</span>
+        </div>
+      </div>
+
+      <div class="controls-top">
+        <div class="seg-group" role="group" aria-label="Render Pass">
+          <button class="seg-btn is-active" type="button" data-mode="0" aria-pressed="true">Final</button>
+          <button class="seg-btn" type="button" data-mode="1" aria-pressed="false">Albedo</button>
+          <button class="seg-btn" type="button" data-mode="2" aria-pressed="false">Depth</button>
+          <button class="seg-btn" type="button" data-mode="3" aria-pressed="false">Normal</button>
+          <button class="seg-btn" type="button" data-mode="4" aria-pressed="false">Light</button>
+          <button class="seg-btn" type="button" data-mode="5" aria-pressed="false">Mat/AO</button>
+          <button class="seg-btn" type="button" data-mode="6" aria-pressed="false">Split</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Lamp Warmth">
+          <button class="seg-btn is-active" type="button" data-temp="warm">Warm Candle</button>
+          <button class="seg-btn" type="button" data-temp="neutral">Neutral</button>
+          <button class="seg-btn" type="button" data-temp="cool">Moonlit</button>
+        </div>
+      </div>
+
+      <div class="slider-strip">
+        <label class="slider-item">
+          <span class="slider-label"><span>Relief</span><output id="reliefVal">0.85</output></span>
+          <input id="reliefSlider" type="range" min="0" max="1.6" step="0.02" value="0.85" />
+        </label>
+        <label class="slider-item">
+          <span class="slider-label"><span>Lamp Z</span><output id="lampZVal">0.42</output></span>
+          <input id="lampZSlider" type="range" min="0.08" max="1.0" step="0.02" value="0.42" />
+        </label>
+        <label class="slider-item">
+          <span class="slider-label"><span>Shadows</span><output id="shadowVal">0.82</output></span>
+          <input id="shadowSlider" type="range" min="0" max="1.0" step="0.02" value="0.82" />
+        </label>
+        <label class="slider-item">
+          <span class="slider-label"><span>Sheen</span><output id="specVal">0.75</output></span>
+          <input id="specSlider" type="range" min="0" max="1.5" step="0.02" value="0.75" />
+        </label>
+      </div>
+
+      <div class="chassis-foot">
+        <span id="statusToast">Initializing WebGL2 relief pipeline...</span>
+        <span class="foot-tip">Move pointer to relight &middot; drop any image onto stage</span>
+      </div>
+
+      <div id="editorDrawer" class="editor-drawer" hidden>
+        <div class="editor-bar">
+          <div class="editor-meta">
+            <strong>relief.frag.glsl</strong>
+            <span id="shaderStatus" class="shader-status">Ready</span>
+          </div>
+          <div class="head-actions">
+            <button id="resetBtn" class="btn" type="button">Reset</button>
+            <button id="compileBtn" class="btn btn-primary" type="button">Compile (&#8984;&#8629;)</button>
+          </div>
+        </div>
+        <textarea id="glslSource" spellcheck="false" aria-label="Fragment Shader Source"></textarea>
+      </div>
+    </section>
+
+    <section class="breakdown" aria-label="Pipeline Breakdown">
+      <div>
+        <h2>01 &middot; AI Specimen</h2>
+        <p>
+          Prompted under flat omnidirectional museum lighting to avoid baked shadows, letting unexpected horological and geological strata emerge as raw material instead of a static final image.
+        </p>
+      </div>
+      <div>
+        <h2>02 &middot; Depth &amp; Normals</h2>
+        <p>
+          <code>extract_maps.py</code> runs Depth Anything V2 (ONNX), fuses Scharr elevation gradients with micro-luma relief into tangent normals, and separates brass metal, amber gloss, and cavity AO.
+        </p>
+        <div class="code-snippet">python3 extract_maps.py image.png --prefix custom</div>
+      </div>
+      <div>
+        <h2>03 &middot; GLSL Control</h2>
+        <p>
+          A 24-step Steep Parallax Occlusion pass + 28-step heightfield shadow raymarch + GGX brass/amber relighting in <code>relief.frag.glsl</code> &mdash; live-editable straight in the drawer above.
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
