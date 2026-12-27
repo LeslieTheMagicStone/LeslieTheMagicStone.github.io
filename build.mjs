@@ -1,0 +1,354 @@
+// Run node build.mjs after editing content.mjs. The generated page works over file://.
+import {writeFileSync} from 'node:fs';
+import {works, title, chapters, feel, design, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
+const write = (name, data) => writeFileSync(new URL(name, import.meta.url), data);
+const htmlEscape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const dual = ([zh,en]) => zh===en ? zh : `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
+const attr = ([zh,en]) => `aria-label="${htmlEscape(zh)}" data-en="${htmlEscape(en)}" data-zh="${htmlEscape(zh)}"`;
+const num = i => String(i+1).padStart(2,'0');
+const external = 'target="_blank" rel="noopener noreferrer"';
+const arrow = s => `${s} <span aria-hidden="true">↗</span>`;
+const head = name => `<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>${name}</title>
+<meta name="description" content="Leshi Li — Selected work. ${works.join(', ')}.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">`;
+
+const language = `<button class="lang" type="button" ${attr(['切换到英文','Switch to Chinese'])}>${dual(['EN','中文'])}</button>`;
+const audioToggle = `<button class="mute" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5q4 3.5 0 7M18.5 5.5q7 6.5 0 13"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>`;
+const chevron = `<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h26M16 1l11 11-11 11"/></svg>`;
+const paragraphs = body=>body.map(p=>`<p>${dual(p)}</p>`).join('\n');
+const columns = n=>chapters[n].body.map(p=>`<p class="prose">${dual(p)}</p>`).join('\n');
+const headLine = n=>`<h2 class="display">${dual(chapters[n].name)}</h2>`;
+const detailFigure = ([file,caption,body])=>`<figure>
+   <div class="plate">
+    <img draggable="false" loading="lazy" src="media/${file}.webp" alt="">
+   </div>
+   <figcaption>${dual(caption)}</figcaption>${body?`<p>${dual(body)}</p>`:''}
+  </figure>`;
+const lead = design.lead.map(line=>line.split('{video}'));
+const inspiration = `${dual(lead.map(parts=>parts[0]))}<a href="${design.inspiration}" ${external}>${arrow('Barcoders Jamming')}</a>${dual(lead.map(parts=>parts[1]))}`;
+const iterations = items=>items.map(({title,body},i)=>`<section class="iteration">
+    <h3><small>${num(i)}</small>${dual(title)}</h3>
+    <div class="prose">${paragraphs(body)}</div>
+   </section>`).join('\n');
+const track = (file,label,title,action)=>`<div class="track">
+    <button type="button" class="track-toggle js" aria-pressed="false" ${attr(action)}>
+     <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3L21 12L6 21Z"/><path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
+    </button>
+    <div class="track-info"><small>${label}</small><span>${dual(title)}</span>
+     <div class="progress" aria-hidden="true"><span></span></div>
+    </div>
+    <audio controls preload="none" src="media/${file}.m4a"></audio>
+   </div>`;
+const tracks = music.tracks.map((title,i)=>track(`bgm-ch${i+1}`,`Chapter ${i+1} · 120 BPM`,title,['试听第'+(i+1)+'章','Preview chapter '+(i+1)])).join('\n');
+const finalSheet = `<div class="final-sheet">${stickers.map(([code,zh,en])=>`<img draggable="false" loading="lazy" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}>`).join('')}</div>`;
+const evolutionCards = evolution.stages.map(stage=>`<figure class="${stage.final?'is-final':''}">
+   <div class="plate">${stage.final?finalSheet:`<img draggable="false" loading="lazy" src="media/${stage.file}.webp" alt="">`}</div>
+   <figcaption><small>${stage.step}</small>${dual(stage.title)}</figcaption>
+   <p>${dual(stage.body)}</p>
+  </figure>`).join('\n');
+const archiveLinks = files=>files.map(([href,label,file])=>`<a class="archive-link" href="${href}" ${external}><span><strong>${dual(label)}</strong><small>${file}</small></span><span aria-hidden="true">↗</span></a>`).join('\n');
+const motionFrames = sources.map((source,i)=>`<figure class="sample sample-${i}">
+  <div class="reference">
+   ${source.files.map(f=>`<img draggable="false" width="${source.size[0]}" height="${source.size[1]}" loading="lazy" src="refs/${f}" alt="">`).join('')}
+  </div>
+  <figcaption><a href="${source.href}" ${external}>${arrow(dual(source.label))}</a><span>${dual(source.desc)}</span></figcaption>
+ </figure>`).join('\n');
+const iconBarcode = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/></svg>`;
+const iconComputer = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"/><path d="M20.054 15.987H3.946"/></svg>`;
+const iconArrowDown = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`;
+const iconCheck = `<svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+const iconX = `<svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
+const scannerTabs=stickers.map(([code,zh,en],i)=>`<button type="button" data-id="${code}" aria-pressed="${i===0}" aria-controls="scan-result" ${attr([zh,en])}><img draggable="false" src="print/${code}.svg" alt=""></button>`).join('');
+const sample = ([code,zh,en],i)=>`
+    <div class="captures">
+     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，条纹较完整',en+', scanner frame with most bars in view'])}></div><figcaption>${dual(['条纹较完整','Most bars in view'])}</figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，只拍到了局部',en+', partial scanner frame'])}></div><figcaption>${dual(['只拍到局部','Partial view'])}</figcaption></figure>
+    </div>
+    <div class="decode-flow">
+     <div class="routes">
+      <div class="route">
+       <span class="route-stem" aria-hidden="true"></span>
+       <div class="route-node">${iconBarcode}<span>${dual(['条码识别','Barcode read'])}</span>${iconCheck}</div>
+       <span class="route-tail" aria-hidden="true"></span>
+      </div>
+      <div class="route">
+       <span class="route-stem" aria-hidden="true"></span>
+       <div class="route-node is-miss">${iconBarcode}<span>${dual(['条码未识别','Barcode miss'])}</span>${iconX}</div>
+       <span class="route-next" aria-hidden="true">${iconArrowDown}</span>
+       <div class="route-node">${iconComputer}<span>${dual(['回退到电脑','PC fallback'])}</span></div>
+       <span class="route-tail" aria-hidden="true"></span>
+      </div>
+     </div>
+     <div class="merge-lines" aria-hidden="true"></div>
+     <div class="merge-arrow" aria-hidden="true">${iconArrowDown}</div>
+     <div class="decode-out"><img draggable="false" id="selected-art" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}></div>
+    </div>
+    <p class="observation">${dual(observations[i])}</p>`;
+const highlights = items=>`<ul class="highlights">${items.map(([value,label])=>`<li><strong>${value}</strong><span>${dual(label)}</span></li>`).join('')}</ul>`;
+const passResults=`<figure class="replay">
+     <figcaption>${dual(replay.caption)}</figcaption>
+     <ol>${replay.passes.map(([count,change],index)=>`<li>${index?chevron:''}<strong>${count}</strong><span>${dual(change)}</span></li>`).join('')}</ol>
+     ${highlights(replay.highlights)}
+    </figure>`;
+const notes=(items,after,figure)=>items.map(({title,body},i)=>`<section class="scan-note"><h3>${dual(title)}</h3>
+    <div class="prose">${paragraphs(body)}</div>${i===after?figure:''}
+   </section>`).join('\n');
+const {scene,stream,pcb}=puc;
+const iconCard = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22a1 1 0 0 1-1-1V8l6-6h9a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1zM11 6v3m3-3v3m3-3v3"/></svg>`;
+const flowNode=(label,detail)=>`<div class="flow-node"><span>${label}</span><small>${dual(detail)}</small></div>`;
+const streamFlow=`<div class="puc-stream-flow">
+      <div class="route-node is-miss">${iconCard}${dual(stream.retired)}</div>
+      <div class="flow-node worker"><span>${iconComputer}${dual(stream.worker)}</span><small>460800 baud / 16 kHz PCM16</small></div>
+      <div class="route-next" aria-hidden="true">${iconArrowDown}</div>
+      <div class="puc-chip">
+       <div class="chip-title">${dual(stream.chip)}</div>
+       <div class="core-pair">${stream.cores.map(([label,detail])=>flowNode(label,detail)).join('')}</div>
+      </div>
+      <div class="output-bus" aria-hidden="true"><span class="route-stem"></span>${iconArrowDown}${iconArrowDown}</div>
+      <div class="output-pair">${stream.outputs.map(([label,detail])=>flowNode(dual(label),detail)).join('')}</div>
+     </div>`;
+const calls=stream.calls.map(([label,quote],i)=>track(`puc-call-${num(i)}`,dual(label),quote,['试听'+label[0],'Preview '+label[1]])).join('\n');
+const streamMetrics=`<figure class="replay puc-metrics">
+     <figcaption>${dual(stream.metrics.caption)}</figcaption>
+     ${highlights(stream.metrics.highlights)}
+    </figure>`;
+const archiveIndex=archive.items.map(({id,date,title},i)=>`<li><a href="#${id}"><small>${num(i)}</small> <small>${date}</small> <span>${title}</span></a></li>`).join('\n');
+const archiveItems=archive.items.map(({id,date,title,meta,body,links,image,size,caption},i)=>`
+  <section id="${id}" class="scene archive-item">
+   <div>
+    <small class="eyebrow"><span>${num(i)}</span> <span>${date}</span> ${dual(meta)}</small>
+    <h2 class="display">${title}</h2>
+    <div class="prose">${paragraphs(body.map(pair=>pair.map(htmlEscape)))}</div>
+    ${links.length?`<div class="archive-actions">${links.map(([href,label])=>`<a href="${href}" ${external}>${arrow(dual(label))}</a>`).join('\n')}</div>`:''}
+   </div>
+   <figure>
+    <div class="plate archive-shot"><img draggable="false" loading="lazy" width="${size[0]}" height="${size[1]}" src="media/${image}.webp" alt=""></div>
+    <figcaption>${dual(caption)}</figcaption>
+   </figure>
+  </section>`).join('');
+write('index.html',`${head('Leshi Li — '+works.join(', '))}
+<script>
+ const chosenLang = new URLSearchParams(location.search).get('lang');
+ document.documentElement.lang = (chosenLang ? chosenLang === 'en' : !navigator.language.startsWith('zh')) ? 'en' : 'zh-Hans';
+</script>
+<noscript><style>
+ body #stage,body .js,body .mute,body .lang,body #clean,body #to-story,body .back,body .rail,body #start .deck,body .pick-label{display:none}
+ body #start{height:auto;min-height:0;padding-top:6rem}
+ body #start .fallback{display:grid!important;padding:5vw;font-size:10vw}
+ body #case-puc[hidden]{display:block!important}
+ body #case-archive[hidden]{display:block!important}
+ body .track audio{display:block;width:100%}
+ body .track{display:block}
+ body .diagram{position:static}
+</style></noscript>
+</head>
+<body>
+<main>
+<section id="start">
+ <header class="mast">
+  <a href="#home" class="by" id="home-link">Leshi Li</a>
+  <nav>${audioToggle}<button type="button" class="js" id="about-open" aria-haspopup="dialog">${dual(['关于','About'])}</button>${language}</nav>
+ </header>
+ <button type="button" id="stage" aria-describedby="gesture"><canvas aria-hidden="true"></canvas><span class="handle"></span></button>
+ <div class="fallback"><a href="#bopshop">Bop Shop ↓</a><a href="#por-una-cabeza">Por Una Cabeza ↓</a><a href="#earlier-works">Archive ↓</a></div>
+ <footer class="deck">
+  <nav class="works" ${attr(['作品','Works'])}>${works.map((name,i)=>`<button type="button" data-work="${i}" aria-pressed="${i===0}"><small>${num(i)}</small><span>${name}</span></button>`).join('')}</nav>
+  <a class="cover-jump" href="#por-una-cabeza" hidden>${dual(['项目介绍','Project notes'])} ↓</a>
+  <a class="scroll-cue" href="#bopshop" ${attr(['向下滑动并播放 Bop Shop 影片','Scroll down and play the Bop Shop trailer'])}>${dual(['向下滑动','Scroll'])}${iconArrowDown}</a>
+  <button id="go" type="button" hidden><span></span>${chevron}</button>
+ </footer>
+ <p class="sr" id="gesture"></p>
+</section>
+<dialog id="about" ${attr(['关于','About'])}>
+ <header class="mast"><span class="by">Leshi Li</span><button data-close>${dual(['关闭','Close'])} ×</button></header>
+ <section><p>${dual(['我在上海科技大学读计算机，也做游戏。','I study computer science at ShanghaiTech University and make games.'])}</p>
+ <div class="links"><a href="mailto:lilsh2023@shanghaitech.edu.cn">Email ↗</a><a href="https://github.com/LeslieTheMagicStone" ${external}>GitHub ↗</a><a href="https://www.linkedin.com/in/leshi-leslie/" ${external}>LinkedIn ↗</a></div></section>
+</dialog>
+<div id="work" tabindex="-1">
+ <header class="mast rail">
+  <button class="back">← ${dual(['作品','Works'])}</button>
+  <a class="rail-title" href="#bopshop">Bop Shop</a>
+  ${language}
+ </header>
+ <article id="case" class="case">
+  <section class="cinema scene" id="bopshop">
+   <div id="player">
+    <video id="film" playsinline controls preload="none" poster="media/first.jpg" ${attr(['收银员正在打碟，展台实拍与游戏画面','Bop Shop trailer, live play and in-game footage'])} src="media/trailer.mp4"></video>
+   </div>
+   <div class="film-line">
+    <span class="time-tag">PV &nbsp; 00:28</span>
+    <button id="clean" aria-pressed="false" ${attr(['隐藏或显示文字','Hide or show text'])}><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 10Q13-6 25 10Q13 26 1 10Z"/><circle cx="13" cy="10" r="3.4"/><path d="M3 1l20 18" class="strike"/></svg></button>
+    <button id="to-story">${dual(['往下读','Read on'])} ↓</button>
+   </div>
+  </section>
+  <section id="story" class="essay">
+   <div class="essay-body"><h1 class="display">${dual(title)}</h1>
+    <div class="prose">${paragraphs(chapters.story.body)}</div>
+   </div>
+   <figure><img draggable="false" width="1520" height="2027" loading="lazy" src="media/booth.webp" ${attr(['展台上的转盘、纸箱和纸袋','The turntable, box and bag at the booth'])} alt="Bop Shop">
+    <figcaption>${dual(['展台实拍','The checkout counter at the exhibition'])}</figcaption></figure>
+  </section>
+  <section id="in-play" class="split-screen">
+   <figure>
+    <div class="plate"><img draggable="false" src="media/pair.jpg" width="1920" height="1080" loading="lazy" alt=""></div>
+   </figure>
+   <div class="feel">
+    <div><small class="eyebrow">${dual(['设计理念','Design philosophy'])}</small>
+     <p class="feel-lead">${dual(feel[0])}</p></div>
+    <div class="prose">${paragraphs(feel.slice(1))}</div>
+   </div>
+  </section>
+  <section id="design" class="scene">
+   ${headLine('design')}
+   <div class="origin columns">
+    <div><h3>${dual(design.origin)}</h3><p class="prose">${inspiration}</p></div>
+    <div class="prose">${paragraphs(design.prototypes)}</div>
+   </div>
+   <div class="prototypes">${design.images.map(detailFigure).join('\n')}</div>
+   <div class="turn columns">
+    <div><small class="eyebrow">${dual(['核心问题','The question'])}</small>
+     <p class="feel-lead">${dual(design.questions)}</p></div>
+    <p class="prose">${dual(design.turn)}</p>
+   </div>
+   ${iterations(design.iterations)}
+  </section>
+  <section id="scanner" class="scene process">
+   <div class="process-heading">${headLine('scanner')}<span class="machine">NLS-OY10 plus</span></div>
+   <div class="process-text">
+    <div class="diagram" role="group" ${attr(['展台漏扫回放','Replaying missed scans from the booth'])}>
+     <div class="scan-choice">
+      <p class="annotation"><span class="js">${dual(['选一张贴纸，对比两条识别路径。','Pick a sticker to compare both decode paths.'])}</span><noscript>展台实拍的两种识别路径</noscript></p>
+      <div class="pick-label" role="group" ${attr(['切换贴纸','Choose a sticker'])}>${scannerTabs}</div>
+     </div>
+     <div id="scan-result" aria-live="polite" aria-atomic="true">${sample(stickers[0],0)}</div>
+     ${stickers.map((item,i)=>`<template data-sample="${item[0]}">${sample(item,i)}</template>`).join('')}
+    </div>
+    <div class="scan-notes">${notes(scanNotes,1,passResults)}</div>
+   </div>
+  </section>
+  <section id="sound" class="scene">
+   ${headLine('sound')}
+   <div class="sound-layout columns">
+    <div><small class="eyebrow">${dual(['听觉目标','Audio goal'])}</small>
+     <p class="feel-lead">${dual(music.lead)}</p>
+     <div class="tracks">${tracks}</div>
+    </div>
+    <div class="prose">${paragraphs(music.body)}</div>
+   </div>
+  </section>
+  <section id="stickers" class="scene print-gallery">
+   <div class="section-header">${headLine('stickers')}<span class="machine">A4 · Print</span></div>
+   <div class="evolution-grid">${evolutionCards}</div>
+   <div class="box-archive columns">
+    <div>
+     <small class="eyebrow">${dual(boxArchive.eyebrow)}</small>
+     <h3>${dual(boxArchive.title)}</h3>
+     <div class="prose">${paragraphs(boxArchive.body)}</div>
+     <div class="archive-files">${archiveLinks(boxArchive.files)}</div>
+    </div>
+    <figure>
+     <div class="plate archive-plate"><img draggable="false" loading="lazy" src="media/box-transfer.webp" alt="BOPSHOP white UV transfer sheet"></div>
+     <figcaption>${dual(boxArchive.caption)}</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="references" class="scene reference-section">
+   <div class="section-header">${headLine('references')}<span class="machine">PureRef</span></div>
+   <div class="ref-intro">${columns('references')}</div>
+   <div class="reference-grid">${motionFrames}</div>
+  </section>
+  <footer class="closing"><button class="back">← ${dual(['所有作品','All works'])}</button>
+   <a href="#bopshop">${dual(['回到影片','Back to film'])} ↑</a></footer>
+ </article>
+ <article id="case-puc" class="case" hidden>
+  <section id="por-una-cabeza" class="essay">
+   <div class="essay-body">
+    <small class="eyebrow">${dual(puc.eyebrow)}</small>
+    <h1 class="display">${dual(puc.title)}</h1>
+    <div class="prose">${paragraphs(puc.intro)}</div>
+    <a class="under" href="${puc.bilibili}" ${external}>${arrow(dual(puc.trailer))}</a>
+   </div>
+   <figure><img draggable="false" width="1080" height="1376" loading="lazy" src="media/puc-booth.webp" alt="">
+    <figcaption>${dual(puc.booth)}</figcaption></figure>
+  </section>
+  <section id="puc-scene" class="split-screen puc-scene">
+   <figure>
+    <div class="plate"><img draggable="false" width="1920" height="1080" loading="lazy" src="media/puc-desk.webp" alt=""></div>
+    <figcaption>${dual(scene.caption)}</figcaption>
+   </figure>
+   <div class="feel">
+    <div><small class="eyebrow">${dual(scene.eyebrow)}</small>
+     <p class="feel-lead">${dual(scene.lead)}</p></div>
+    <div class="prose">${paragraphs(scene.body)}</div>
+   </div>
+  </section>
+  <section id="puc-stream" class="scene process">
+   <div class="process-heading"><h2 class="display">${dual(stream.title)}</h2><span class="machine">ESP32-S3</span></div>
+   <div class="process-text">
+    <div class="diagram">
+     ${streamFlow}
+     <div class="puc-calls">
+      <p class="annotation">${dual(stream.annotation)}</p>
+      <div class="tracks">${calls}</div>
+     </div>
+    </div>
+    <div class="scan-notes">${notes(stream.notes,0,streamMetrics)}</div>
+   </div>
+  </section>
+  <section id="puc-pcb" class="scene print-gallery">
+   <div class="section-header"><h2 class="display">${dual(pcb.title)}</h2><span class="machine">100 × 75 mm</span></div>
+   <div class="origin columns">
+    <h3>${dual(pcb.origin)}</h3>
+    <div class="prose">${paragraphs(pcb.body)}</div>
+   </div>
+   <div class="puc-board-grid">${pcb.images.map(detailFigure).join('\n')}</div>
+   <div class="box-archive columns">
+    <div>
+     <small class="eyebrow">${dual(pcb.archive.eyebrow)}</small>
+     <h3>${dual(pcb.archive.title)}</h3>
+     <div class="prose">${paragraphs(pcb.archive.body)}</div>
+     <div class="archive-files">${archiveLinks(pcb.archive.files)}</div>
+    </div>
+    <figure>
+     <div class="plate puc-assembly-plate"><img draggable="false" width="1600" height="1200" loading="lazy" src="media/puc-pcb-assembly.webp" alt=""></div>
+     <figcaption>${dual(pcb.archive.caption)}</figcaption>
+    </figure>
+   </div>
+  </section>
+  <section id="puc-tools" class="scene">
+   <h2 class="display">${dual(puc.tools.title)}</h2>
+   ${iterations(puc.tools.iterations)}
+  </section>
+  <footer class="closing"><button class="back">← ${dual(['所有作品','All works'])}</button>
+   <a href="${puc.bilibili}" ${external}>${arrow(dual(['早期 PV','Early PV']))}</a>
+   <a href="#por-una-cabeza">${dual(['回到顶部','Back to top'])} ↑</a></footer>
+ </article>
+ <article id="case-archive" class="case" hidden>
+  <section id="earlier-works" class="essay archive-intro">
+   <div class="essay-body">
+    <small class="eyebrow">${archive.years}</small>
+    <h1 class="display">${dual(archive.title)}</h1>
+    <div class="prose">${paragraphs(archive.intro)}</div>
+   </div>
+   <nav class="archive-index" ${attr(['作品目录','Project index'])}>
+    <ol>${archiveIndex}</ol>
+   </nav>
+  </section>${archiveItems}
+  <footer class="closing"><button class="back">← ${dual(['所有作品','All works'])}</button>
+   <a href="#earlier-works">${dual(['回到顶部','Back to top'])} ↑</a></footer>
+ </article>
+</div>
+</main>
+<script src="type.js"></script>
+<script src="stage.js"></script>
+<script src="site.js"></script>
+</body>
+</html>`);
+
