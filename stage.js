@@ -287,9 +287,10 @@ function endCall(){
 samples.voice.onended=endCall;
 function switchWork(n,gesture=false){
  if(inWork()||$('about').open)return;
- if(gesture&&id===0&&currentHash()==='bopshop'){
+ if(gesture&&(scrollY>0||(id===0&&currentHash()==='bopshop'))){
   scrollTo(0,0);
-  if(document.activeElement===work)art.focus({preventScroll:true})
+  if(document.activeElement===work)art.focus({preventScroll:true});
+  updateDeck()
  }
  cancelSweep();stopSounds();pausePreviews();resetFilm();id=(n+3)%3;drag=null;aim=pos=.54;
  if(id===2)archivePos=archiveTarget=0;
@@ -303,11 +304,13 @@ function switchWork(n,gesture=false){
  }
 }
 function enter(){
- if(inWork()||enteringFilm||$('about').open)return;
+ // Ignore clicks through the hidden deck and Enter after its buttons lose focus.
+ if(deck.inert||inWork()||enteringFilm||$('about').open)return;
  if(id===2){
   showProject();changeAddress('earlier-works',true);
   work.focus({preventScroll:true});return
  }
+ if(id===1&&scrollY>0){scrollTo(0,0);updateDeck()}
  if(activeCall){endCall();return}
  cancelSweep();stopSounds();
  if(id===1){
@@ -373,4 +376,4 @@ for(const b of document.querySelectorAll('[data-work]'))b.onclick=()=>switchWork
 $('home-link').onclick=e=>{e.preventDefault();switchWork(0,true)};
 window.addEventListener('resize',layout);
 document.fonts.ready.then(request);
-motion.addEventListener('change',()=>{if(motion.matches){cancelSweep();aim=pos=.54}request()});
+motion.addEventListener('change',()=>{if(motion.matches){cancelSweep();aim=pos=.54}updateDeck();request()});

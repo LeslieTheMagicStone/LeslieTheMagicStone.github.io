@@ -7,6 +7,7 @@ const coverTitle=document.title;
 const about=$('about');
 const qs=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
+const deck=qs('.deck');
 const previews=all('.track audio');
 const scanButtons=all('.pick-label button');
 let resumeOnReturn=false, away=false, enteringFilm=null;
@@ -147,6 +148,7 @@ function returnHome(fragment=covers[id],update=true){
  work.hidden=true;
  cleanScreen(false);
  scrollTo(0,0);
+ updateDeck();
  switchWork(fragment==='forge'?2:Math.max(0,covers.indexOf(fragment)));
  if(update)changeAddress(fragment,false);
  translate();
@@ -234,7 +236,24 @@ function swipe(area,fn){
  },{passive:true})
 }
 swipe(work,navigateScene);
+function updateDeck(){
+ const span=home.offsetHeight;
+ if(!span){
+  deck.classList.remove('is-hidden');
+  deck.inert=false;
+  deck.style.opacity='';
+  return
+ }
+ const start=span*.02,end=span*.36;
+ const progress=clamp((scrollY-start)/(end-start));
+ const hidden=progress>=1;
+ const alpha=motion.matches?(hidden?0:1):1-progress;
+ deck.classList.toggle('is-hidden',hidden);
+ deck.inert=hidden;
+ deck.style.opacity=hidden?'0':alpha>=.999?'':alpha.toFixed(3);
+}
 function updateReading(){
+ updateDeck();
  if(work.hidden||document.fullscreenElement)return;
  updateTitle();
  if(scrollY<=0&&!enteringFilm){
