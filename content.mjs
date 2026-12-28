@@ -7,14 +7,11 @@ export const lobby = {
   ],
   heading: ['早期作品与实验', 'Earlier Works &amp; Experiments'],
   intro: [
-    '从扔炸弹到挥锤打铁，六个课设、混合现实实验和 Game Jam 作品按时间排在这里。',
-    'Six course projects, mixed reality experiments and game jam entries, from throwing bombs to hammering steel.'
+    '在两项展台主作之外，这里按时间收录了六项课设原型、混合现实实验与 Game Jam 作品。',
+    'Alongside the two exhibition projects, six course prototypes, mixed reality experiments and Game Jam entries arranged chronologically.'
   ]
 };
 export const title = ['收银员正在打碟', 'Bop Shop'];
-export const deck = [
-  ['print/bopshop-slides.pdf', ['Bop Shop 8 页展示稿（PDF）', 'Bop Shop 8-slide deck (PDF)'], 'bopshop-slides.pdf']
-];
 export const intro = [
   ['左手转动蛋糕转盘上的纸箱，右手握着超市扫码枪。屏幕上亮起哪个图案，就把贴着它的那一面转到跟前，踩着拍子扣下扳机。', 'Spin the cardboard box on a cake turntable with your left hand. Hold a supermarket scanner in your right. Turn the matching sticker toward you and pull the trigger on the beat.'],
   ['轮到星星那一拍，右手得伸出去，扫旁边那只纸袋。选菜单、暂停、重来，也都用这把枪，全程不用碰键盘和鼠标。', 'When the star comes up, reach over and scan the paper bag. You can scan your way through the menus, pause and retry without ever touching a keyboard or mouse.']
@@ -307,23 +304,18 @@ export const puc = {
 export const archive = {
   title: ['早期作品', 'Earlier Works'],
   years: '2024 – 2026',
-  intro: [
-    ['从 2024 到 2026 年，除了 Bop Shop 和《一步之遥》，我还做过一批课设原型、混合现实实验和四十八小时 Game Jam 作品。它们体量不大，有的只验证了一个机制，也有不少早期留下的粗糙痕迹。', 'Before and between the two exhibition projects, I built course prototypes, mixed-reality experiments and 48-hour Game Jam entries. They are smaller in scope, and some stopped as soon as a single mechanic worked.'],
-    ['按时间排在一起，正好能看清一条从基础玩法、联机和图形练手，走到空间交互、团队工具链，最后做出完整展台作品的路线。', 'Set in chronological order, they trace the path from early physics and networking exercises to spatial input, procedural geometry and team tooling before taking full builds onto exhibition floors.']
-  ],
+  intro: [lobby.intro],
   items: [
     {
       id: 'arc-rising-ground', date: '2024/03', title: 'Rising Ground',
+      meta: ['个人开发，物理破坏地形游戏', 'Solo, physics terrain-destruction game'],
+      award: null,
+      hook: ['上千块体素方块拼成浮岛，两种炸弹既能炸塌地形也能掀飞角色；重点做了抛物线落点预览、爆炸击退与坑内镜头遮挡处理。', 'An island of over a thousand destructible cubes with two bomb types for blasting terrain and knocking enemies back, with throw-arc preview and crater camera occlusion.'],
+      previewCount: 3,
       shots: [
         ['arc-rising-ground',1256,706,'投掷轨迹与道具','Bomb arc and pickups'],
-        ['arc-rg-02',1256,706,'爆炸与击退','Blast and knockback'],
-        ['arc-rg-03',1256,706,'塌陷的地形','Collapsing terrain']
-      ],
-      meta: ['个人课设原型，Unity 与物理', 'Solo prototype, Unity physics'],
-      caption: ['体素破坏地形、炸弹抛物线与场内敌人、治疗和道具', 'Destructible voxel terrain with bomb arc, enemies, healing pickups and gear'],
-      body: [
-        ['我把上千个方块拼成一座岛。扔出去的两种炸弹都能炸掉一块地形，爆炸的冲力也能把人掀出去。','I built an island out of more than a thousand cubes. Two kinds of bombs blast holes in the ground and knock players off their feet.'],
-        ['扔之前要能看清落点，掉进坑里还要能看见自己。我做了抛物线预览、爆炸受力和坑内的镜头遮挡处理。','I worked on throw previews and blast forces, then adjusted the camera so you could still see yourself at the bottom of a crater.']
+        ['arc-rg-02',1256,706,'整岛方块塌陷破碎','Full voxel island collapse'],
+        ['arc-rg-03',1256,706,'红面上升与爆破','Rising hazard plane and blast']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1458ce7EHh', ['B 站演示', 'Bilibili demo']],
@@ -332,16 +324,14 @@ export const archive = {
     },
     {
       id: 'arc-mana-mingle', date: '2024/06', title: 'Mana Mingle',
+      meta: ['合作项目（主程），多人联机法术对战', 'Team (Lead Programmer), multiplayer spell-duel'],
+      award: null,
+      hook: ['在庭院里拾取漂浮法术卡、消耗法力施放弹道技能并在沙尘缩圈中对抗。用 ScriptableObject 拆解法术、弹道与伤害，并基于 Unity Netcode 实现联机。', 'Pick up floating spell cards in a sunlit courtyard and duel across an expanding dust storm. Modular ScriptableObject spell, projectile and damage architecture on Unity Netcode.'],
+      previewCount: 3,
       shots: [
-        ['arc-mana-mingle',676,380,'庭院里的法术对战','Courtyard spell duel'],
-        ['arc-mm-02',569,320,'俯瞰场地','Arena from above'],
-        ['arc-mm-03',569,320,'第一人称视角','First-person view']
-      ],
-      meta: ['课程合作原型，多人联机', 'Course prototype, multiplayer'],
-      caption: ['第一人称法术对战庭院场景与小地图界面', 'First-person spell arena with HUD and minimap'],
-      body: [
-        ['两队玩家进入同一座庭院，消耗法力，朝对方发射弹道各异的法术。我们用 Unity Netcode for GameObjects 做了联机。','Two teams enter the same courtyard and spend mana on spells with different trajectories. We used Unity Netcode for GameObjects for multiplayer.'],
-        ['我把法术参数、弹道和伤害结算拆开。加新法术时，填好 ScriptableObject，编辑器脚本就会给预制体补上碰撞体。','I separated spell settings, projectile behaviour and damage. To add a spell I could fill in a ScriptableObject and let an editor script set up the prefab colliders.']
+        ['arc-mana-mingle',960,540,'亭中拾取法术卡','Collecting a floating spell card'],
+        ['arc-mm-02',960,540,'庭院沙尘缩圈','Approaching dust storm in the courtyard'],
+        ['arc-mm-03',960,540,'俯瞰城镇广场','Overlooking the courtyard plaza']
       ],
       links: [
         ['https://www.bilibili.com/video/BV16t8ceBEbo', ['B 站演示', 'Bilibili demo']],
@@ -350,17 +340,14 @@ export const archive = {
     },
     {
       id: 'arc-env-secrets', date: '2025/12', title: 'Env Secrets',
+      meta: ['合作项目（程序），HoloLens 混合现实体验', 'Team (Programmer), HoloLens mixed-reality experience'],
+      award: ['国青杯三等奖', 'National Youth Cup 3rd Prize'],
+      hook: ['戴上 HoloLens 看向实体亚克力展柜标签，Vuforia 将浑水与污染物水母叠进盒中；用 MRTK 手部追踪挥出虚拟钓竿，每钓起一只水母就弹出标本卡并让海水变清。', 'Vuforia anchors murky water and pollutant jellyfish inside a physical acrylic case on HoloLens; an MRTK hand-tracked fishing rod pulls specimen cards and clears the water.'],
+      previewCount: 1,
       shots: [
-        ['arc-env-secrets',1440,810,'重金属水母标本卡','Heavy Metals specimen card'],
-        ['arc-es-02',1184,666,'抛出钓线','Casting the line'],
-        ['arc-es-03',1184,666,'钓起水母','Reeling in a jellyfish'],
-        ['arc-es-04',1184,666,'展柜里的海水','Seawater in the display case']
-      ],
-      meta: ['HoloLens 混合现实，国青杯三等奖', 'HoloLens MR, National Youth Cup 3rd Prize'],
-      caption: ['左上为展厅实拍，主画面为 HoloLens 视角下的亚克力展柜、虚拟钓竿与重金属水母标本卡', 'Gallery view at top left with the HoloLens view of the acrylic vitrine, virtual fishing rod and Heavy Metals specimen card'],
-      body: [
-        ['展柜里只放了一只塑料瓶。戴上 HoloLens 看向标签，Vuforia 就把一缸浑水和水母叠在真实的亚克力盒里。','The acrylic case holds a single plastic bottle. Look at the label through HoloLens and Vuforia fills the case with murky water and jellyfish.'],
-        ['我用 MRTK 手部追踪做了钓竿和抛线。钓起代表污染物的水母，就能翻看我做的标本卡，水也会一点点变清。','I built the fishing rod with MRTK hand tracking, simulated the line and made the specimen cards. Each catch identifies a pollutant and clears a little more of the water.']
+        ['arc-env-secrets',1440,810,'HoloLens 展柜视角与重金属水母标本卡','HoloLens vitrine view and Heavy Metals specimen card'],
+        ['arc-es-02',1184,666,'手部追踪抛出钓线','Casting the hand-tracked line'],
+        ['arc-es-04',1184,666,'展柜里的污染物水母','Pollutant jellyfish inside the case']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1DkNN62EUF', ['B 站演示', 'Bilibili demo']]
@@ -368,18 +355,14 @@ export const archive = {
     },
     {
       id: 'arc-exit-code', date: '2026/01', title: 'Exit Code: 1',
-      cover: true,
+      meta: ['合作项目（程序），复古桌面潜入解谜', 'Team (Programmer), retro desktop stealth puzzle'],
+      award: null,
+      hook: ['表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。', 'Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.'],
+      previewCount: 3,
       shots: [
-        ['arc-exit-code-cover',1120,630,'封面海报','Cover'],
-        ['arc-exit-code',1120,630,'对话窗口与雷达','Chat windows and radar'],
-        ['arc-ec-02',1107,623,'入侵模式','Intrusion mode'],
-        ['arc-ec-03',1120,630,'工作桌面','Desktop']
-      ],
-      meta: ['Global Game Jam 2026，48 小时合作', 'Global Game Jam 2026, 48-hour team entry'],
-      caption: ['复古桌面上的多窗口对话、记事本线索与监工雷达', 'Retro desktop workspace with chat windows, notepad clues and patrol radar'],
-      body: [
-        ['被困在电诈园区，你一边装作客服聊天，一边偷偷入侵系统。雷达上监工一靠近，就得赶紧切回去。','Trapped in a scam compound, you sneak into the system between customer service chats. When the supervisor nears you on the radar, switch back to work.'],
-        ['这是我和《一步之遥》美术第一次合作。我做了可拖动的聊天窗口、监工雷达和多结局分支，也负责把美术资源装进界面。','This was my first jam with the artist behind Por Una Cabeza. I built the draggable chat windows, patrol radar and branching endings, and integrated the artwork into the interface.']
+        ['arc-exit-code-cover',1120,630,'封面界面','Cover'],
+        ['arc-exit-code',1120,630,'多窗口对话与监工雷达','Chat windows and patrol radar'],
+        ['arc-ec-02',1107,623,'入侵模式','Intrusion mode']
       ],
       links: [
         ['https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0', ['Global Game Jam 页面', 'Global Game Jam page']]
@@ -387,35 +370,28 @@ export const archive = {
     },
     {
       id: 'arc-forge', date: '2026/03 – 06', title: 'Forge',
-      cover: true,
+      meta: ['合作项目（主程），实体敲击节奏游戏', 'Team (Lead Programmer), physical hammering rhythm game'],
+      award: ['国青杯一等奖', 'National Youth Cup 1st Prize'],
+      hook: ['挥动传感器锤跟着节拍把钢坯锻造成剑。从成品剑刃网格反推钢坯并建立顶点一一对应，踩拍越准形变越完整；配套做了五轨谱面引擎与网页谱面编辑器。', 'Hammer a steel billet into a sword in time with the music using a tracked hammer and pressure pad. Reverse-mapped blade vertices onto the billet for live hit-driven morphing, plus a five-lane engine and web chart editor.'],
+      previewCount: 4,
       shots: [
-        ['arc-forge',1440,810,'封面海报','Cover'],
-        ['arc-forge-02',1280,720,'铁砧上的精准敲击','Perfect strike at the anvil'],
-        ['arc-forge-03',1280,720,'锻造工作台','Forging workbench'],
-        ['arc-forge-04',1280,720,'采矿地图','Mining map']
-      ],
-      meta: ['实体敲击节奏游戏，国青杯一等奖', 'Physical rhythm game, National Youth Cup 1st Prize'],
-      caption: ['跟着节奏落锤，把钢坯一点点锻成剑', 'Hammer a billet into a blade in time with the music'],
-      body: [
-        ['四个人做的打铁音游。队友用摄像头追踪塑料锤，用压力传感器感知敲击。我做了五轨谱面引擎、网页谱面编辑器和铁砧上的锻造表现。','Four of us made a rhythm game about blacksmithing. My teammates tracked a plastic hammer with a camera and sensed strikes with a pressure pad. I built the five-lane chart engine, browser editor and forging visuals.'],
-        ['我从剑刃的网格反推一块钢坯，让两者的顶点一一对应。锤子落在哪儿，哪儿就发热。踩拍越准，剑形就锻得越完整。','I mapped the vertices of each blade onto a steel billet. The metal heats where you strike, and the more precisely you keep time, the more of the blade takes shape.']
+        ['arc-forge',1440,810,'铁匠铺招牌封面','Smithy cover'],
+        ['arc-forge-02',1280,720,'铁砧敲击与火花判定','Anvil strike and sparks'],
+        ['arc-forge-03',1280,720,'铁匠铺工作间','Blacksmith workshop'],
+        ['arc-forge-04',1280,720,'锻成的剑刃','Completed glowing blade']
       ],
       links: []
     },
     {
       id: 'arc-unmoored', date: '2026/07 – 11', title: 'Unmoored',
-      cover: true,
+      meta: ['合作项目（主程），双人连绳协作平台', 'Team (Lead Programmer), tethered co-op platformer'],
+      award: null,
+      hook: ['两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。', 'Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.'],
+      previewCount: 3,
       shots: [
-        ['arc-unmoored',1440,810,'封面海报','Cover'],
+        ['arc-unmoored',1440,810,'开场封面','Cover'],
         ['arc-unmoored-02',1280,720,'双人摆荡','Tethered swing'],
-        ['arc-unmoored-03',1280,720,'涨潮时的支点','Anchor above the tide'],
-        ['arc-unmoored-04',1280,720,'木桥与开关','Bridge and switches']
-      ],
-      meta: ['CiGA Game Jam 2026，48 小时与赛后打磨', 'CiGA Game Jam 2026, 48-hour build and post-jam polish'],
-      caption: ['赶在水面升起前，借队友的绳子荡过缺口', 'Swing across a gap before the tide catches up'],
-      body: [
-        ['两只小动物拴在同一根绳上。一只抓住墙面当支点，另一只借力荡过去，再交换位置。我们三个人花了 48 小时做出第一版。','Two creatures share a rope. One grips a wall so the other can swing across, then they trade places. Three of us built the first version in 48 hours.'],
-        ['我写了九套机关组件，给关卡策划做了量绳长的工具。赛后又修了移动平台带人滑落、碎裂平台重生后沿用上次计时等问题。','I built nine modular obstacles and a rope-length guide for our level designer. After the jam I fixed sliding on moving platforms and timers that carried over when crumbling tiles respawned.']
+        ['arc-unmoored-03',1280,720,'涨潮时的支点','Anchor above the tide']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1GMNu64EKA/', ['B 站 PV', 'Bilibili PV']],

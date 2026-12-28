@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080808">
-<title>Leshi Li — Bop Shop, Por Una Cabeza, Earlier Works</title>
+<title>李乐石 — Bop Shop，一步之遥，早期作品</title>
 <meta name="description" content="Selected works by Leshi Li, including Bop Shop and Por Una Cabeza.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -24,10 +24,10 @@
 </head>
 <body>
 <main>
-<div id="lobby">
- <h1 class="sr">Leshi Li</h1>
+<div id="lobby" tabindex="-1">
+ <h1 class="sr"><span lang="zh-Hans">李乐石</span><span lang="en">Leshi Li</span></h1>
  <header class="mast lobby-head">
-  <a href="#home" class="by" id="home-link">Leshi Li</a>
+  <a href="#home" class="by" id="home-link"><span lang="zh-Hans">李乐石</span><span lang="en">Leshi Li</span></a>
   <nav class="lobby-nav" aria-label="作品" data-en="Works" data-zh="作品">
    <a href="#home" aria-current="true">Bop Shop</a>
    <a href="#phone">Por Una Cabeza</a>
@@ -36,19 +36,15 @@
   </nav>
   <nav class="lobby-tools" aria-label="选项" data-en="Options" data-zh="选项"><button class="mute" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5q4 3.5 0 7M18.5 5.5q7 6.5 0 13"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button><button type="button" class="js" id="about-open" aria-haspopup="dialog"><span lang="zh-Hans">关于</span><span lang="en">About</span></button><button class="lang" type="button" aria-label="切换到英文" data-en="Switch to Chinese" data-zh="切换到英文"><span lang="zh-Hans">EN</span><span lang="en">中文</span></button></nav>
  </header>
- <nav class="fallback"><a href="#bopshop">Bop Shop ↓</a><a href="#por-una-cabeza">Por Una Cabeza ↓</a><a href="#earlier-works">Earlier Works ↓</a></nav>
+ <nav class="fallback"><a href="#bopshop">Bop Shop</a><a href="#por-una-cabeza">Por Una Cabeza</a><a href="#earlier-works">Earlier Works</a></nav>
  <section class="beat" id="beat-bopshop" aria-labelledby="title-bop">
   <div class="toy">
-   <canvas id="stage-bop" tabindex="0" role="button" aria-label="如果把扫码枪当成乐器？拖动或点击试音" data-en="What if a barcode scanner were an instrument? Drag or click to scan" data-zh="如果把扫码枪当成乐器？拖动或点击试音"></canvas><span class="handle" aria-hidden="true"></span>
+   <canvas id="stage-bop" tabindex="0" role="button" aria-label="如果把扫码枪当成乐器？按上下键试音，按回车或空格进入项目" data-en="What if a barcode scanner were an instrument? Use up and down to play, Enter or Space to open the project" data-zh="如果把扫码枪当成乐器？按上下键试音，按回车或空格进入项目"></canvas><span class="handle" aria-hidden="true"></span>
   </div>
   <footer class="beat-foot">
-   <div class="beat-meta"><small>01</small><strong id="title-bop">Bop Shop</strong><span class="beat-role"><span lang="zh-Hans">独立开发，实体扫码枪节奏游戏</span><span lang="en">Solo, physical barcode scanner rhythm game</span></span></div>
-   <span class="beat-hint"><span lang="zh-Hans">拖动或点击试音</span><span lang="en">Drag or click to scan</span></span>
-   <div class="beat-actions">
-    
-    <a class="beat-next" href="#phone">Por Una Cabeza <span aria-hidden="true">↓</span></a>
-    <a class="beat-enter" href="#bopshop"><span lang="zh-Hans">进入项目</span><span lang="en">Open project</span> <span aria-hidden="true">→</span></a>
-   </div>
+   <div class="beat-meta"><strong id="title-bop">Bop Shop</strong><span class="beat-role"><span lang="zh-Hans">独立开发，实体扫码枪节奏游戏</span><span lang="en">Solo, physical barcode scanner rhythm game</span></span></div>
+   
+   <a class="beat-enter" href="#bopshop"><span><span lang="zh-Hans">进入项目</span><span lang="en">Open project</span></span> <span aria-hidden="true">→</span></a>
   </footer>
  </section>
  <section class="beat" id="beat-phone" aria-labelledby="title-phone">
@@ -56,97 +52,202 @@
    <canvas id="stage-phone" tabindex="0" role="button" aria-label="如果游戏给你打来电话？接听" data-en="What if the game called you? Pick up" data-zh="如果游戏给你打来电话？接听"></canvas>
   </div>
   <footer class="beat-foot">
-   <div class="beat-meta"><small>02</small><strong id="title-phone">Por Una Cabeza</strong><span class="beat-role"><span lang="zh-Hans">程序与硬件改造，实体电话叙事游戏</span><span lang="en">Code &amp; hardware, physical telephone mystery</span></span></div>
-   <span id="call-line" hidden role="status"><span lang="zh-Hans">“不要报道希芙拉的案子。”</span><span lang="en">“Don’t report on Sifra’s case.”</span></span>
-   <div class="beat-actions">
-    <button id="phone-call" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 4c-1 .4-1.4 2-1 3.5C4.8 14 10 19.2 16.5 21c1.5.4 3.1 0 3.5-1l1-3-5-2.5-2 2A17 17 0 0 1 7.5 10l2-2Z"/></svg><span><span lang="zh-Hans">接听</span><span lang="en">Pick up</span></span></button>
-    <a class="beat-next" href="#archive"><span lang="zh-Hans">早期作品</span><span lang="en">Earlier</span> <span aria-hidden="true">↓</span></a>
-    <a class="beat-enter" href="#por-una-cabeza"><span lang="zh-Hans">进入项目</span><span lang="en">Open project</span> <span aria-hidden="true">→</span></a>
-   </div>
+   <div class="beat-meta"><strong id="title-phone">Por Una Cabeza</strong><span class="beat-role"><span lang="zh-Hans">程序与硬件改造，实体电话叙事游戏</span><span lang="en">Code &amp; hardware, physical telephone mystery</span></span></div>
+   <span id="call-line" hidden role="status"><span lang="zh-Hans">「不要报道希芙拉的案子。」</span><span lang="en">“Don’t report on Sifra’s case.”</span></span>
+   <a class="beat-enter" href="#por-una-cabeza"><span><span lang="zh-Hans">进入项目</span><span lang="en">Open project</span></span> <span aria-hidden="true">→</span></a>
   </footer>
  </section>
  <section id="beat-archive" aria-labelledby="archive-heading">
   <header class="archive-heading">
    <small class="eyebrow">2024 – 2026</small>
    <h2 class="display" id="archive-heading" tabindex="-1"><span lang="zh-Hans">早期作品与实验</span><span lang="en">Earlier Works &amp; Experiments</span></h2>
-   <p class="prose"><span lang="zh-Hans">从扔炸弹到挥锤打铁，六个课设、混合现实实验和 Game Jam 作品按时间排在这里。</span><span lang="en">Six course projects, mixed reality experiments and game jam entries, from throwing bombs to hammering steel.</span></p>
-   <a class="read-all" href="#earlier-works"><span lang="zh-Hans">按顺序阅读全部六项</span><span lang="en">Read all six in order</span> →</a>
+   <p class="prose"><span lang="zh-Hans">在两项展台主作之外，这里按时间收录了六项课设原型、混合现实实验与 Game Jam 作品。</span><span lang="en">Alongside the two exhibition projects, six course prototypes, mixed reality experiments and Game Jam entries arranged chronologically.</span></p>
   </header>
   <div class="lobby-index">
    <nav class="lobby-archive-list" aria-label="早期作品目录" data-en="Earlier works index" data-zh="早期作品目录">
-    <a href="#arc-rising-ground" class="is-active">
-     <img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rising-ground.webp" alt="">
-     <small>01</small><small class="date">2024/03</small>
-     <strong>Rising Ground</strong><span class="row-meta"><span lang="zh-Hans">个人课设原型，Unity 与物理</span><span lang="en">Solo prototype, Unity physics</span></span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href="#arc-mana-mingle">
-     <img draggable="false" loading="lazy" width="676" height="380" src="media/arc-mana-mingle.webp" alt="">
-     <small>02</small><small class="date">2024/06</small>
-     <strong>Mana Mingle</strong><span class="row-meta"><span lang="zh-Hans">课程合作原型，多人联机</span><span lang="en">Course prototype, multiplayer</span></span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href="#arc-env-secrets">
-     <img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-env-secrets.webp" alt="">
-     <small>03</small><small class="date">2025/12</small>
-     <strong>Env Secrets</strong><span class="row-meta"><span lang="zh-Hans">HoloLens 混合现实，国青杯三等奖</span><span lang="en">HoloLens MR, National Youth Cup 3rd Prize</span></span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href="#arc-exit-code">
-     <img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="">
-     <small>04</small><small class="date">2026/01</small>
-     <strong>Exit Code: 1</strong><span class="row-meta"><span lang="zh-Hans">Global Game Jam 2026，48 小时合作</span><span lang="en">Global Game Jam 2026, 48-hour team entry</span></span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href="#arc-forge">
-     <img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="">
-     <small>05</small><small class="date">2026/03 – 06</small>
-     <strong>Forge</strong><span class="row-meta"><span lang="zh-Hans">实体敲击节奏游戏，国青杯一等奖</span><span lang="en">Physical rhythm game, National Youth Cup 1st Prize</span></span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href="#arc-unmoored">
-     <img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="">
-     <small>06</small><small class="date">2026/07 – 11</small>
-     <strong>Unmoored</strong><span class="row-meta"><span lang="zh-Hans">CiGA Game Jam 2026，48 小时与赛后打磨</span><span lang="en">CiGA Game Jam 2026, 48-hour build and post-jam polish</span></span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>
-   </nav>
-   <figure class="lobby-archive-stage">
-    <div class="plate">
-     <div class="preview-pair is-active" aria-hidden="false">
-      <div><img draggable="false" width="1256" height="706" src="media/arc-rising-ground.webp" alt=""><small><span lang="zh-Hans">实机</span><span lang="en">Gameplay</span></small></div>
-      <div><img draggable="false" width="1256" height="706" src="media/arc-rg-02.webp" alt=""><small><span lang="zh-Hans">细节</span><span lang="en">Detail</span></small></div>
-     </div>
-     <div class="preview-pair" aria-hidden="true">
-      <div><img draggable="false" width="676" height="380" src="media/arc-mana-mingle.webp" alt=""><small><span lang="zh-Hans">实机</span><span lang="en">Gameplay</span></small></div>
-      <div><img draggable="false" width="569" height="320" src="media/arc-mm-02.webp" alt=""><small><span lang="zh-Hans">细节</span><span lang="en">Detail</span></small></div>
-     </div>
-     <div class="preview-pair" aria-hidden="true">
-      <div><img draggable="false" width="1440" height="810" src="media/arc-env-secrets.webp" alt=""><small><span lang="zh-Hans">实机</span><span lang="en">Gameplay</span></small></div>
-      <div><img draggable="false" width="1184" height="666" src="media/arc-es-02.webp" alt=""><small><span lang="zh-Hans">细节</span><span lang="en">Detail</span></small></div>
-     </div>
-     <div class="preview-pair" aria-hidden="true">
-      <div><img draggable="false" width="1120" height="630" src="media/arc-exit-code.webp" alt=""><small><span lang="zh-Hans">实机</span><span lang="en">Gameplay</span></small></div>
-      <div><img draggable="false" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt=""><small><span lang="zh-Hans">封面</span><span lang="en">Cover</span></small></div>
-     </div>
-     <div class="preview-pair" aria-hidden="true">
-      <div><img draggable="false" width="1280" height="720" src="media/arc-forge-02.webp" alt=""><small><span lang="zh-Hans">实机</span><span lang="en">Gameplay</span></small></div>
-      <div><img draggable="false" width="1440" height="810" src="media/arc-forge.webp" alt=""><small><span lang="zh-Hans">封面</span><span lang="en">Cover</span></small></div>
-     </div>
-     <div class="preview-pair" aria-hidden="true">
-      <div><img draggable="false" width="1280" height="720" src="media/arc-unmoored-02.webp" alt=""><small><span lang="zh-Hans">实机</span><span lang="en">Gameplay</span></small></div>
-      <div><img draggable="false" width="1440" height="810" src="media/arc-unmoored.webp" alt=""><small><span lang="zh-Hans">封面</span><span lang="en">Cover</span></small></div>
+    <div class="archive-row is-active" data-index="0">
+     <button type="button" class="row-select" aria-pressed="true" tabindex="0">
+      <strong>Rising Ground</strong><small class="date">2024/03</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta"><span lang="zh-Hans">个人开发，物理破坏地形游戏</span><span lang="en">Solo, physics terrain-destruction game</span></span></span>
+     </button>
+     <div class="row-mobile">
+      <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Rising Ground，投掷轨迹与道具" data-en="Rising Ground, Bomb arc and pickups" data-zh="Rising Ground，投掷轨迹与道具"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，整岛方块塌陷破碎" data-en="Rising Ground, Full voxel island collapse" data-zh="Rising Ground，整岛方块塌陷破碎"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，红面上升与爆破" data-en="Rising Ground, Rising hazard plane and blast" data-zh="Rising Ground，红面上升与爆破"></button></div>
+      </div>
+      <p class="row-hook"><span lang="zh-Hans">上千块体素方块拼成浮岛，两种炸弹既能炸塌地形也能掀飞角色；重点做了抛物线落点预览、爆炸击退与坑内镜头遮挡处理。</span><span lang="en">An island of over a thousand destructible cubes with two bomb types for blasting terrain and knocking enemies back, with throw-arc preview and crater camera occlusion.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV1458ce7EHh" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/LeslieTheMagicStone/rising-ground" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-rising-ground"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
      </div>
     </div>
-    <figcaption>
-     <div aria-hidden="false"><small>2024/03</small><strong>Rising Ground</strong><p><span lang="zh-Hans">体素破坏地形、炸弹抛物线与场内敌人、治疗和道具</span><span lang="en">Destructible voxel terrain with bomb arc, enemies, healing pickups and gear</span></p></div>
-     <div aria-hidden="true"><small>2024/06</small><strong>Mana Mingle</strong><p><span lang="zh-Hans">第一人称法术对战庭院场景与小地图界面</span><span lang="en">First-person spell arena with HUD and minimap</span></p></div>
-     <div aria-hidden="true"><small>2025/12</small><strong>Env Secrets</strong><p><span lang="zh-Hans">左上为展厅实拍，主画面为 HoloLens 视角下的亚克力展柜、虚拟钓竿与重金属水母标本卡</span><span lang="en">Gallery view at top left with the HoloLens view of the acrylic vitrine, virtual fishing rod and Heavy Metals specimen card</span></p></div>
-     <div aria-hidden="true"><small>2026/01</small><strong>Exit Code: 1</strong><p><span lang="zh-Hans">复古桌面上的多窗口对话、记事本线索与监工雷达</span><span lang="en">Retro desktop workspace with chat windows, notepad clues and patrol radar</span></p></div>
-     <div aria-hidden="true"><small>2026/03 – 06</small><strong>Forge</strong><p><span lang="zh-Hans">跟着节奏落锤，把钢坯一点点锻成剑</span><span lang="en">Hammer a billet into a blade in time with the music</span></p></div>
-     <div aria-hidden="true"><small>2026/07 – 11</small><strong>Unmoored</strong><p><span lang="zh-Hans">赶在水面升起前，借队友的绳子荡过缺口</span><span lang="en">Swing across a gap before the tide catches up</span></p></div>
-     <a class="preview-open" href="#arc-rising-ground"><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span> →</a>
-    </figcaption>
+    <div class="archive-row" data-index="1">
+     <button type="button" class="row-select" aria-pressed="false" tabindex="-1">
+      <strong>Mana Mingle</strong><small class="date">2024/06</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta"><span lang="zh-Hans">合作项目（主程），多人联机法术对战</span><span lang="en">Team (Lead Programmer), multiplayer spell-duel</span></span></span>
+     </button>
+     <div class="row-mobile">
+      <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Mana Mingle，亭中拾取法术卡" data-en="Mana Mingle, Collecting a floating spell card" data-zh="Mana Mingle，亭中拾取法术卡"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，庭院沙尘缩圈" data-en="Mana Mingle, Approaching dust storm in the courtyard" data-zh="Mana Mingle，庭院沙尘缩圈"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，俯瞰城镇广场" data-en="Mana Mingle, Overlooking the courtyard plaza" data-zh="Mana Mingle，俯瞰城镇广场"></button></div>
+      </div>
+      <p class="row-hook"><span lang="zh-Hans">在庭院里拾取漂浮法术卡、消耗法力施放弹道技能并在沙尘缩圈中对抗。用 ScriptableObject 拆解法术、弹道与伤害，并基于 Unity Netcode 实现联机。</span><span lang="en">Pick up floating spell cards in a sunlit courtyard and duel across an expanding dust storm. Modular ScriptableObject spell, projectile and damage architecture on Unity Netcode.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV16t8ceBEbo" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/LeslieTheMagicStone/mana-mingle" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-mana-mingle"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    </div>
+    <div class="archive-row" data-index="2">
+     <button type="button" class="row-select" aria-pressed="false" tabindex="-1">
+      <strong>Env Secrets</strong><small class="date">2025/12</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta"><span lang="zh-Hans">合作项目（程序），HoloLens 混合现实体验</span><span lang="en">Team (Programmer), HoloLens mixed-reality experience</span></span><span class="award-tag"><span lang="zh-Hans">国青杯三等奖</span><span lang="en">National Youth Cup 3rd Prize</span></span></span>
+     </button>
+     <div class="row-mobile">
+      <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
+       
+      </div>
+      <p class="row-hook"><span lang="zh-Hans">戴上 HoloLens 看向实体亚克力展柜标签，Vuforia 将浑水与污染物水母叠进盒中；用 MRTK 手部追踪挥出虚拟钓竿，每钓起一只水母就弹出标本卡并让海水变清。</span><span lang="en">Vuforia anchors murky water and pollutant jellyfish inside a physical acrylic case on HoloLens; an MRTK hand-tracked fishing rod pulls specimen cards and clears the water.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV1DkNN62EUF" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-env-secrets"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    </div>
+    <div class="archive-row" data-index="3">
+     <button type="button" class="row-select" aria-pressed="false" tabindex="-1">
+      <strong>Exit Code: 1</strong><small class="date">2026/01</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta"><span lang="zh-Hans">合作项目（程序），复古桌面潜入解谜</span><span lang="en">Team (Programmer), retro desktop stealth puzzle</span></span></span>
+     </button>
+     <div class="row-mobile">
+      <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Exit Code: 1，封面界面" data-en="Exit Code: 1, Cover" data-zh="Exit Code: 1，封面界面"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，多窗口对话与监工雷达" data-en="Exit Code: 1, Chat windows and patrol radar" data-zh="Exit Code: 1，多窗口对话与监工雷达"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，入侵模式" data-en="Exit Code: 1, Intrusion mode" data-zh="Exit Code: 1，入侵模式"></button></div>
+      </div>
+      <p class="row-hook"><span lang="zh-Hans">表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。</span><span lang="en">Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.</span></p>
+      <div class="stage-actions">
+       <a href="https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0" target="_blank" rel="noopener noreferrer">Global Game Jam <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-exit-code"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    </div>
+    <div class="archive-row" data-index="4">
+     <button type="button" class="row-select" aria-pressed="false" tabindex="-1">
+      <strong>Forge</strong><small class="date">2026/03 – 06</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta"><span lang="zh-Hans">合作项目（主程），实体敲击节奏游戏</span><span lang="en">Team (Lead Programmer), physical hammering rhythm game</span></span><span class="award-tag"><span lang="zh-Hans">国青杯一等奖</span><span lang="en">National Youth Cup 1st Prize</span></span></span>
+     </button>
+     <div class="row-mobile">
+      <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Forge，铁匠铺招牌封面" data-en="Forge, Smithy cover" data-zh="Forge，铁匠铺招牌封面"></button><button type="button" aria-pressed="false" aria-label="Forge，铁砧敲击与火花判定" data-en="Forge, Anvil strike and sparks" data-zh="Forge，铁砧敲击与火花判定"></button><button type="button" aria-pressed="false" aria-label="Forge，铁匠铺工作间" data-en="Forge, Blacksmith workshop" data-zh="Forge，铁匠铺工作间"></button><button type="button" aria-pressed="false" aria-label="Forge，锻成的剑刃" data-en="Forge, Completed glowing blade" data-zh="Forge，锻成的剑刃"></button></div>
+      </div>
+      <p class="row-hook"><span lang="zh-Hans">挥动传感器锤跟着节拍把钢坯锻造成剑。从成品剑刃网格反推钢坯并建立顶点一一对应，踩拍越准形变越完整；配套做了五轨谱面引擎与网页谱面编辑器。</span><span lang="en">Hammer a steel billet into a sword in time with the music using a tracked hammer and pressure pad. Reverse-mapped blade vertices onto the billet for live hit-driven morphing, plus a five-lane engine and web chart editor.</span></p>
+      <div class="stage-actions">
+       
+       <a class="preview-open" href="#arc-forge"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    </div>
+    <div class="archive-row" data-index="5">
+     <button type="button" class="row-select" aria-pressed="false" tabindex="-1">
+      <strong>Unmoored</strong><small class="date">2026/07 – 11</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta"><span lang="zh-Hans">合作项目（主程），双人连绳协作平台</span><span lang="en">Team (Lead Programmer), tethered co-op platformer</span></span></span>
+     </button>
+     <div class="row-mobile">
+      <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Unmoored，开场封面" data-en="Unmoored, Cover" data-zh="Unmoored，开场封面"></button><button type="button" aria-pressed="false" aria-label="Unmoored，双人摆荡" data-en="Unmoored, Tethered swing" data-zh="Unmoored，双人摆荡"></button><button type="button" aria-pressed="false" aria-label="Unmoored，涨潮时的支点" data-en="Unmoored, Anchor above the tide" data-zh="Unmoored，涨潮时的支点"></button></div>
+      </div>
+      <p class="row-hook"><span lang="zh-Hans">两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。</span><span lang="en">Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV1GMNu64EKA/" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站 PV</span><span lang="en">Bilibili PV</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/LeslieTheMagicStone/unmoored" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-unmoored"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+    </div>
+   </nav>
+   <figure class="lobby-archive-stage">
+    <div class="preview-gallery">
+       <div class="preview-frames"><img draggable="false" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Rising Ground，投掷轨迹与道具" data-en="Rising Ground, Bomb arc and pickups" data-zh="Rising Ground，投掷轨迹与道具"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，整岛方块塌陷破碎" data-en="Rising Ground, Full voxel island collapse" data-zh="Rising Ground，整岛方块塌陷破碎"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，红面上升与爆破" data-en="Rising Ground, Rising hazard plane and blast" data-zh="Rising Ground，红面上升与爆破"></button></div>
+      </div>
+    <div class="preview-gallery" hidden>
+       <div class="preview-frames"><img draggable="false" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Mana Mingle，亭中拾取法术卡" data-en="Mana Mingle, Collecting a floating spell card" data-zh="Mana Mingle，亭中拾取法术卡"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，庭院沙尘缩圈" data-en="Mana Mingle, Approaching dust storm in the courtyard" data-zh="Mana Mingle，庭院沙尘缩圈"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，俯瞰城镇广场" data-en="Mana Mingle, Overlooking the courtyard plaza" data-zh="Mana Mingle，俯瞰城镇广场"></button></div>
+      </div>
+    <div class="preview-gallery" hidden>
+       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
+       
+      </div>
+    <div class="preview-gallery" hidden>
+       <div class="preview-frames"><img draggable="false" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Exit Code: 1，封面界面" data-en="Exit Code: 1, Cover" data-zh="Exit Code: 1，封面界面"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，多窗口对话与监工雷达" data-en="Exit Code: 1, Chat windows and patrol radar" data-zh="Exit Code: 1，多窗口对话与监工雷达"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，入侵模式" data-en="Exit Code: 1, Intrusion mode" data-zh="Exit Code: 1，入侵模式"></button></div>
+      </div>
+    <div class="preview-gallery" hidden>
+       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Forge，铁匠铺招牌封面" data-en="Forge, Smithy cover" data-zh="Forge，铁匠铺招牌封面"></button><button type="button" aria-pressed="false" aria-label="Forge，铁砧敲击与火花判定" data-en="Forge, Anvil strike and sparks" data-zh="Forge，铁砧敲击与火花判定"></button><button type="button" aria-pressed="false" aria-label="Forge，铁匠铺工作间" data-en="Forge, Blacksmith workshop" data-zh="Forge，铁匠铺工作间"></button><button type="button" aria-pressed="false" aria-label="Forge，锻成的剑刃" data-en="Forge, Completed glowing blade" data-zh="Forge，锻成的剑刃"></button></div>
+      </div>
+    <div class="preview-gallery" hidden>
+       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
+       <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Unmoored，开场封面" data-en="Unmoored, Cover" data-zh="Unmoored，开场封面"></button><button type="button" aria-pressed="false" aria-label="Unmoored，双人摆荡" data-en="Unmoored, Tethered swing" data-zh="Unmoored，双人摆荡"></button><button type="button" aria-pressed="false" aria-label="Unmoored，涨潮时的支点" data-en="Unmoored, Anchor above the tide" data-zh="Unmoored，涨潮时的支点"></button></div>
+      </div>
+    <figcaption><div class="stage-caption" aria-hidden="false">
+      <p class="stage-hook"><span lang="zh-Hans">上千块体素方块拼成浮岛，两种炸弹既能炸塌地形也能掀飞角色；重点做了抛物线落点预览、爆炸击退与坑内镜头遮挡处理。</span><span lang="en">An island of over a thousand destructible cubes with two bomb types for blasting terrain and knocking enemies back, with throw-arc preview and crater camera occlusion.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV1458ce7EHh" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/LeslieTheMagicStone/rising-ground" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-rising-ground"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+     <div class="stage-caption" aria-hidden="true" inert>
+      <p class="stage-hook"><span lang="zh-Hans">在庭院里拾取漂浮法术卡、消耗法力施放弹道技能并在沙尘缩圈中对抗。用 ScriptableObject 拆解法术、弹道与伤害，并基于 Unity Netcode 实现联机。</span><span lang="en">Pick up floating spell cards in a sunlit courtyard and duel across an expanding dust storm. Modular ScriptableObject spell, projectile and damage architecture on Unity Netcode.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV16t8ceBEbo" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/LeslieTheMagicStone/mana-mingle" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-mana-mingle"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+     <div class="stage-caption" aria-hidden="true" inert>
+      <p class="stage-hook"><span lang="zh-Hans">戴上 HoloLens 看向实体亚克力展柜标签，Vuforia 将浑水与污染物水母叠进盒中；用 MRTK 手部追踪挥出虚拟钓竿，每钓起一只水母就弹出标本卡并让海水变清。</span><span lang="en">Vuforia anchors murky water and pollutant jellyfish inside a physical acrylic case on HoloLens; an MRTK hand-tracked fishing rod pulls specimen cards and clears the water.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV1DkNN62EUF" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-env-secrets"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+     <div class="stage-caption" aria-hidden="true" inert>
+      <p class="stage-hook"><span lang="zh-Hans">表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。</span><span lang="en">Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.</span></p>
+      <div class="stage-actions">
+       <a href="https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0" target="_blank" rel="noopener noreferrer">Global Game Jam <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-exit-code"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+     <div class="stage-caption" aria-hidden="true" inert>
+      <p class="stage-hook"><span lang="zh-Hans">挥动传感器锤跟着节拍把钢坯锻造成剑。从成品剑刃网格反推钢坯并建立顶点一一对应，踩拍越准形变越完整；配套做了五轨谱面引擎与网页谱面编辑器。</span><span lang="en">Hammer a steel billet into a sword in time with the music using a tracked hammer and pressure pad. Reverse-mapped blade vertices onto the billet for live hit-driven morphing, plus a five-lane engine and web chart editor.</span></p>
+      <div class="stage-actions">
+       
+       <a class="preview-open" href="#arc-forge"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div>
+     <div class="stage-caption" aria-hidden="true" inert>
+      <p class="stage-hook"><span lang="zh-Hans">两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。</span><span lang="en">Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.</span></p>
+      <div class="stage-actions">
+       <a href="https://www.bilibili.com/video/BV1GMNu64EKA/" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站 PV</span><span lang="en">Bilibili PV</span> <span aria-hidden="true">↗</span></a>
+<a href="https://github.com/LeslieTheMagicStone/unmoored" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+       <a class="preview-open" href="#arc-unmoored"><span><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span></span> <span aria-hidden="true">→</span></a>
+      </div>
+     </div></figcaption>
    </figure>
   </div>
  </section>
 </div>
+<div id="scan-wipe" hidden aria-hidden="true"></div>
 <dialog id="about" aria-label="关于" data-en="About" data-zh="关于">
- <header class="mast"><span class="by">Leshi Li</span><button data-close><span lang="zh-Hans">关闭</span><span lang="en">Close</span> ×</button></header>
+ <header class="mast"><span class="by"><span lang="zh-Hans">李乐石</span><span lang="en">Leshi Li</span></span><button data-close><span lang="zh-Hans">关闭</span><span lang="en">Close</span> ×</button></header>
  <section><p><span lang="zh-Hans">我在上海科技大学读计算机，也做游戏。</span><span lang="en">I study computer science at ShanghaiTech University and make games.</span></p>
  <div class="links"><a href="mailto:lilsh2023@shanghaitech.edu.cn">Email ↗</a><a href="https://github.com/LeslieTheMagicStone" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/leshi-leslie/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></section>
 </dialog>
@@ -172,7 +273,6 @@
    <div class="essay-body"><small class="eyebrow"><span lang="zh-Hans">怎么玩</span><span lang="en">How to Play</span></small><h1 class="display"><span lang="zh-Hans">收银员正在打碟</span><span lang="en">Bop Shop</span></h1>
     <div class="prose"><p><span lang="zh-Hans">左手转动蛋糕转盘上的纸箱，右手握着超市扫码枪。屏幕上亮起哪个图案，就把贴着它的那一面转到跟前，踩着拍子扣下扳机。</span><span lang="en">Spin the cardboard box on a cake turntable with your left hand. Hold a supermarket scanner in your right. Turn the matching sticker toward you and pull the trigger on the beat.</span></p>
 <p><span lang="zh-Hans">轮到星星那一拍，右手得伸出去，扫旁边那只纸袋。选菜单、暂停、重来，也都用这把枪，全程不用碰键盘和鼠标。</span><span lang="en">When the star comes up, reach over and scan the paper bag. You can scan your way through the menus, pause and retry without ever touching a keyboard or mouse.</span></p></div>
-    <div class="archive-files"><a class="archive-link" href="print/bopshop-slides.pdf" target="_blank" rel="noopener noreferrer"><span><strong><span lang="zh-Hans">Bop Shop 8 页展示稿（PDF）</span><span lang="en">Bop Shop 8-slide deck (PDF)</span></strong><small>bopshop-slides.pdf</small></span><span aria-hidden="true">↗</span></a></div>
    </div>
    <figure><img draggable="false" width="1520" height="2027" loading="lazy" src="media/booth.webp" aria-label="展台上的转盘、纸箱和纸袋" data-en="The turntable, box and bag at the booth" data-zh="展台上的转盘、纸箱和纸袋" alt="Bop Shop">
     <figcaption><span lang="zh-Hans">展台实拍</span><span lang="en">The checkout counter at the exhibition</span></figcaption></figure>
@@ -610,7 +710,7 @@
    <a class="closing-next" href="#phone"><small><span lang="zh-Hans">下一幕</span><span lang="en">Next on home</span></small><span class="bridge-title">Por Una Cabeza</span><span class="bridge-arrow" aria-hidden="true">↓</span></a>
    <div class="closing-bar">
     <button class="back" type="button">← <span lang="zh-Hans">返回首页</span><span lang="en">Back to home</span></button>
-    <a href="print/bopshop-slides.pdf" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">展示稿 PDF</span><span lang="en">Slide deck PDF</span> <span aria-hidden="true">↗</span></a>
+    
     <a href="#bopshop"><span lang="zh-Hans">回到影片</span><span lang="en">Back to film</span> ↑</a>
    </div>
   </footer>
@@ -786,184 +886,165 @@
    <div class="essay-body">
     <small class="eyebrow">2024 – 2026</small>
     <h1 class="display"><span lang="zh-Hans">早期作品</span><span lang="en">Earlier Works</span></h1>
-    <div class="prose"><p><span lang="zh-Hans">从 2024 到 2026 年，除了 Bop Shop 和《一步之遥》，我还做过一批课设原型、混合现实实验和四十八小时 Game Jam 作品。它们体量不大，有的只验证了一个机制，也有不少早期留下的粗糙痕迹。</span><span lang="en">Before and between the two exhibition projects, I built course prototypes, mixed-reality experiments and 48-hour Game Jam entries. They are smaller in scope, and some stopped as soon as a single mechanic worked.</span></p>
-<p><span lang="zh-Hans">按时间排在一起，正好能看清一条从基础玩法、联机和图形练手，走到空间交互、团队工具链，最后做出完整展台作品的路线。</span><span lang="en">Set in chronological order, they trace the path from early physics and networking exercises to spatial input, procedural geometry and team tooling before taking full builds onto exhibition floors.</span></p></div>
+    <div class="prose"><p><span lang="zh-Hans">在两项展台主作之外，这里按时间收录了六项课设原型、混合现实实验与 Game Jam 作品。</span><span lang="en">Alongside the two exhibition projects, six course prototypes, mixed reality experiments and Game Jam entries arranged chronologically.</span></p></div>
    </div>
    <nav class="archive-index" aria-label="作品目录" data-en="Project index" data-zh="作品目录">
-    <ol><li><a href="#arc-rising-ground"><small>01</small> <small>2024/03</small> <span>Rising Ground</span></a></li>
-<li><a href="#arc-mana-mingle"><small>02</small> <small>2024/06</small> <span>Mana Mingle</span></a></li>
-<li><a href="#arc-env-secrets"><small>03</small> <small>2025/12</small> <span>Env Secrets</span></a></li>
-<li><a href="#arc-exit-code"><small>04</small> <small>2026/01</small> <span>Exit Code: 1</span></a></li>
-<li><a href="#arc-forge"><small>05</small> <small>2026/03 – 06</small> <span>Forge</span></a></li>
-<li><a href="#arc-unmoored"><small>06</small> <small>2026/07 – 11</small> <span>Unmoored</span></a></li></ol>
+    <ol><li><a href="#arc-rising-ground"><small>2024/03</small> <span>Rising Ground</span></a></li>
+<li><a href="#arc-mana-mingle"><small>2024/06</small> <span>Mana Mingle</span></a></li>
+<li><a href="#arc-env-secrets"><small>2025/12</small> <span>Env Secrets</span></a></li>
+<li><a href="#arc-exit-code"><small>2026/01</small> <span>Exit Code: 1</span></a></li>
+<li><a href="#arc-forge"><small>2026/03 – 06</small> <span>Forge</span></a></li>
+<li><a href="#arc-unmoored"><small>2026/07 – 11</small> <span>Unmoored</span></a></li></ol>
    </nav>
   </section>
   <section id="arc-rising-ground" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>01</span> <span>2024/03</span> <span lang="zh-Hans">个人课设原型，Unity 与物理</span><span lang="en">Solo prototype, Unity physics</span></small>
+     <small class="eyebrow"><span>2024/03</span> <span lang="zh-Hans">个人开发，物理破坏地形游戏</span><span lang="en">Solo, physics terrain-destruction game</span></small>
      <h2 class="display">Rising Ground</h2>
      <div class="archive-actions"><a href="https://www.bilibili.com/video/BV1458ce7EHh" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/LeslieTheMagicStone/rising-ground" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">GitHub 仓库</span><span lang="en">GitHub repository</span> <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="prose"><p><span lang="zh-Hans">我把上千个方块拼成一座岛。扔出去的两种炸弹都能炸掉一块地形，爆炸的冲力也能把人掀出去。</span><span lang="en">I built an island out of more than a thousand cubes. Two kinds of bombs blast holes in the ground and knock players off their feet.</span></p>
-<p><span lang="zh-Hans">扔之前要能看清落点，掉进坑里还要能看见自己。我做了抛物线预览、爆炸受力和坑内的镜头遮挡处理。</span><span lang="en">I worked on throw previews and blast forces, then adjusted the camera so you could still see yourself at the bottom of a crater.</span></p></div>
+    <p class="prose"><span lang="zh-Hans">上千块体素方块拼成浮岛，两种炸弹既能炸塌地形也能掀飞角色；重点做了抛物线落点预览、爆炸击退与坑内镜头遮挡处理。</span><span lang="en">An island of over a thousand destructible cubes with two bomb types for blasting terrain and knocking enemies back, with throw-arc preview and crater camera occlusion.</span></p>
    </header>
    <div class="contact-grid shots-3">
     <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rising-ground.webp" alt=""></div>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"></div>
      <figcaption><small>01</small> <span lang="zh-Hans">投掷轨迹与道具</span><span lang="en">Bomb arc and pickups</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt=""></div>
-     <figcaption><small>02</small> <span lang="zh-Hans">爆炸与击退</span><span lang="en">Blast and knockback</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"></div>
+     <figcaption><small>02</small> <span lang="zh-Hans">整岛方块塌陷破碎</span><span lang="en">Full voxel island collapse</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt=""></div>
-     <figcaption><small>03</small> <span lang="zh-Hans">塌陷的地形</span><span lang="en">Collapsing terrain</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
+     <figcaption><small>03</small> <span lang="zh-Hans">红面上升与爆破</span><span lang="en">Rising hazard plane and blast</span></figcaption>
     </figure>
    </div>
   </section>
   <section id="arc-mana-mingle" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>02</span> <span>2024/06</span> <span lang="zh-Hans">课程合作原型，多人联机</span><span lang="en">Course prototype, multiplayer</span></small>
+     <small class="eyebrow"><span>2024/06</span> <span lang="zh-Hans">合作项目（主程），多人联机法术对战</span><span lang="en">Team (Lead Programmer), multiplayer spell-duel</span></small>
      <h2 class="display">Mana Mingle</h2>
      <div class="archive-actions"><a href="https://www.bilibili.com/video/BV16t8ceBEbo" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/LeslieTheMagicStone/mana-mingle" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">GitHub 仓库</span><span lang="en">GitHub repository</span> <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="prose"><p><span lang="zh-Hans">两队玩家进入同一座庭院，消耗法力，朝对方发射弹道各异的法术。我们用 Unity Netcode for GameObjects 做了联机。</span><span lang="en">Two teams enter the same courtyard and spend mana on spells with different trajectories. We used Unity Netcode for GameObjects for multiplayer.</span></p>
-<p><span lang="zh-Hans">我把法术参数、弹道和伤害结算拆开。加新法术时，填好 ScriptableObject，编辑器脚本就会给预制体补上碰撞体。</span><span lang="en">I separated spell settings, projectile behaviour and damage. To add a spell I could fill in a ScriptableObject and let an editor script set up the prefab colliders.</span></p></div>
+    <p class="prose"><span lang="zh-Hans">在庭院里拾取漂浮法术卡、消耗法力施放弹道技能并在沙尘缩圈中对抗。用 ScriptableObject 拆解法术、弹道与伤害，并基于 Unity Netcode 实现联机。</span><span lang="en">Pick up floating spell cards in a sunlit courtyard and duel across an expanding dust storm. Modular ScriptableObject spell, projectile and damage architecture on Unity Netcode.</span></p>
    </header>
    <div class="contact-grid shots-3">
     <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="676" height="380" src="media/arc-mana-mingle.webp" alt=""></div>
-     <figcaption><small>01</small> <span lang="zh-Hans">庭院里的法术对战</span><span lang="en">Courtyard spell duel</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"></div>
+     <figcaption><small>01</small> <span lang="zh-Hans">亭中拾取法术卡</span><span lang="en">Collecting a floating spell card</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="569" height="320" src="media/arc-mm-02.webp" alt=""></div>
-     <figcaption><small>02</small> <span lang="zh-Hans">俯瞰场地</span><span lang="en">Arena from above</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"></div>
+     <figcaption><small>02</small> <span lang="zh-Hans">庭院沙尘缩圈</span><span lang="en">Approaching dust storm in the courtyard</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="569" height="320" src="media/arc-mm-03.webp" alt=""></div>
-     <figcaption><small>03</small> <span lang="zh-Hans">第一人称视角</span><span lang="en">First-person view</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
+     <figcaption><small>03</small> <span lang="zh-Hans">俯瞰城镇广场</span><span lang="en">Overlooking the courtyard plaza</span></figcaption>
     </figure>
    </div>
   </section>
   <section id="arc-env-secrets" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>03</span> <span>2025/12</span> <span lang="zh-Hans">HoloLens 混合现实，国青杯三等奖</span><span lang="en">HoloLens MR, National Youth Cup 3rd Prize</span></small>
+     <small class="eyebrow"><span>2025/12</span> <span lang="zh-Hans">合作项目（程序），HoloLens 混合现实体验</span><span lang="en">Team (Programmer), HoloLens mixed-reality experience</span><span class="award-tag"><span lang="zh-Hans">国青杯三等奖</span><span lang="en">National Youth Cup 3rd Prize</span></span></small>
      <h2 class="display">Env Secrets</h2>
      <div class="archive-actions"><a href="https://www.bilibili.com/video/BV1DkNN62EUF" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站演示</span><span lang="en">Bilibili demo</span> <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="prose"><p><span lang="zh-Hans">展柜里只放了一只塑料瓶。戴上 HoloLens 看向标签，Vuforia 就把一缸浑水和水母叠在真实的亚克力盒里。</span><span lang="en">The acrylic case holds a single plastic bottle. Look at the label through HoloLens and Vuforia fills the case with murky water and jellyfish.</span></p>
-<p><span lang="zh-Hans">我用 MRTK 手部追踪做了钓竿和抛线。钓起代表污染物的水母，就能翻看我做的标本卡，水也会一点点变清。</span><span lang="en">I built the fishing rod with MRTK hand tracking, simulated the line and made the specimen cards. Each catch identifies a pollutant and clears a little more of the water.</span></p></div>
+    <p class="prose"><span lang="zh-Hans">戴上 HoloLens 看向实体亚克力展柜标签，Vuforia 将浑水与污染物水母叠进盒中；用 MRTK 手部追踪挥出虚拟钓竿，每钓起一只水母就弹出标本卡并让海水变清。</span><span lang="en">Vuforia anchors murky water and pollutant jellyfish inside a physical acrylic case on HoloLens; an MRTK hand-tracked fishing rod pulls specimen cards and clears the water.</span></p>
    </header>
-   <div class="contact-grid shots-4">
+   <div class="contact-grid shots-3">
     <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-env-secrets.webp" alt=""></div>
-     <figcaption><small>01</small> <span lang="zh-Hans">重金属水母标本卡</span><span lang="en">Heavy Metals specimen card</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
+     <figcaption><small>01</small> <span lang="zh-Hans">HoloLens 展柜视角与重金属水母标本卡</span><span lang="en">HoloLens vitrine view and Heavy Metals specimen card</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1184" height="666" src="media/arc-es-02.webp" alt=""></div>
-     <figcaption><small>02</small> <span lang="zh-Hans">抛出钓线</span><span lang="en">Casting the line</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1184" height="666" src="media/arc-es-02.webp" alt="Casting the hand-tracked line" aria-label="手部追踪抛出钓线" data-en="Casting the hand-tracked line" data-zh="手部追踪抛出钓线"></div>
+     <figcaption><small>02</small> <span lang="zh-Hans">手部追踪抛出钓线</span><span lang="en">Casting the hand-tracked line</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1184" height="666" src="media/arc-es-03.webp" alt=""></div>
-     <figcaption><small>03</small> <span lang="zh-Hans">钓起水母</span><span lang="en">Reeling in a jellyfish</span></figcaption>
-    </figure>
-<figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1184" height="666" src="media/arc-es-04.webp" alt=""></div>
-     <figcaption><small>04</small> <span lang="zh-Hans">展柜里的海水</span><span lang="en">Seawater in the display case</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1184" height="666" src="media/arc-es-04.webp" alt="Pollutant jellyfish inside the case" aria-label="展柜里的污染物水母" data-en="Pollutant jellyfish inside the case" data-zh="展柜里的污染物水母"></div>
+     <figcaption><small>03</small> <span lang="zh-Hans">展柜里的污染物水母</span><span lang="en">Pollutant jellyfish inside the case</span></figcaption>
     </figure>
    </div>
   </section>
   <section id="arc-exit-code" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>04</span> <span>2026/01</span> <span lang="zh-Hans">Global Game Jam 2026，48 小时合作</span><span lang="en">Global Game Jam 2026, 48-hour team entry</span></small>
+     <small class="eyebrow"><span>2026/01</span> <span lang="zh-Hans">合作项目（程序），复古桌面潜入解谜</span><span lang="en">Team (Programmer), retro desktop stealth puzzle</span></small>
      <h2 class="display">Exit Code: 1</h2>
      <div class="archive-actions"><a href="https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">Global Game Jam 页面</span><span lang="en">Global Game Jam page</span> <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="prose"><p><span lang="zh-Hans">被困在电诈园区，你一边装作客服聊天，一边偷偷入侵系统。雷达上监工一靠近，就得赶紧切回去。</span><span lang="en">Trapped in a scam compound, you sneak into the system between customer service chats. When the supervisor nears you on the radar, switch back to work.</span></p>
-<p><span lang="zh-Hans">这是我和《一步之遥》美术第一次合作。我做了可拖动的聊天窗口、监工雷达和多结局分支，也负责把美术资源装进界面。</span><span lang="en">This was my first jam with the artist behind Por Una Cabeza. I built the draggable chat windows, patrol radar and branching endings, and integrated the artwork into the interface.</span></p></div>
+    <p class="prose"><span lang="zh-Hans">表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。</span><span lang="en">Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.</span></p>
    </header>
-   <div class="contact-grid shots-4">
+   <div class="contact-grid shots-3">
     <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt=""></div>
-     <figcaption><small>01</small> <span lang="zh-Hans">封面海报</span><span lang="en">Cover</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"></div>
+     <figcaption><small>01</small> <span lang="zh-Hans">封面界面</span><span lang="en">Cover</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt=""></div>
-     <figcaption><small>02</small> <span lang="zh-Hans">对话窗口与雷达</span><span lang="en">Chat windows and radar</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"></div>
+     <figcaption><small>02</small> <span lang="zh-Hans">多窗口对话与监工雷达</span><span lang="en">Chat windows and patrol radar</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt=""></div>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
      <figcaption><small>03</small> <span lang="zh-Hans">入侵模式</span><span lang="en">Intrusion mode</span></figcaption>
-    </figure>
-<figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-ec-03.webp" alt=""></div>
-     <figcaption><small>04</small> <span lang="zh-Hans">工作桌面</span><span lang="en">Desktop</span></figcaption>
     </figure>
    </div>
   </section>
   <section id="arc-forge" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>05</span> <span>2026/03 – 06</span> <span lang="zh-Hans">实体敲击节奏游戏，国青杯一等奖</span><span lang="en">Physical rhythm game, National Youth Cup 1st Prize</span></small>
+     <small class="eyebrow"><span>2026/03 – 06</span> <span lang="zh-Hans">合作项目（主程），实体敲击节奏游戏</span><span lang="en">Team (Lead Programmer), physical hammering rhythm game</span><span class="award-tag"><span lang="zh-Hans">国青杯一等奖</span><span lang="en">National Youth Cup 1st Prize</span></span></small>
      <h2 class="display">Forge</h2>
      
     </div>
-    <div class="prose"><p><span lang="zh-Hans">四个人做的打铁音游。队友用摄像头追踪塑料锤，用压力传感器感知敲击。我做了五轨谱面引擎、网页谱面编辑器和铁砧上的锻造表现。</span><span lang="en">Four of us made a rhythm game about blacksmithing. My teammates tracked a plastic hammer with a camera and sensed strikes with a pressure pad. I built the five-lane chart engine, browser editor and forging visuals.</span></p>
-<p><span lang="zh-Hans">我从剑刃的网格反推一块钢坯，让两者的顶点一一对应。锤子落在哪儿，哪儿就发热。踩拍越准，剑形就锻得越完整。</span><span lang="en">I mapped the vertices of each blade onto a steel billet. The metal heats where you strike, and the more precisely you keep time, the more of the blade takes shape.</span></p></div>
+    <p class="prose"><span lang="zh-Hans">挥动传感器锤跟着节拍把钢坯锻造成剑。从成品剑刃网格反推钢坯并建立顶点一一对应，踩拍越准形变越完整；配套做了五轨谱面引擎与网页谱面编辑器。</span><span lang="en">Hammer a steel billet into a sword in time with the music using a tracked hammer and pressure pad. Reverse-mapped blade vertices onto the billet for live hit-driven morphing, plus a five-lane engine and web chart editor.</span></p>
    </header>
    <div class="contact-grid shots-4">
     <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-forge.webp" alt=""></div>
-     <figcaption><small>01</small> <span lang="zh-Hans">封面海报</span><span lang="en">Cover</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"></div>
+     <figcaption><small>01</small> <span lang="zh-Hans">铁匠铺招牌封面</span><span lang="en">Smithy cover</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt=""></div>
-     <figcaption><small>02</small> <span lang="zh-Hans">铁砧上的精准敲击</span><span lang="en">Perfect strike at the anvil</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"></div>
+     <figcaption><small>02</small> <span lang="zh-Hans">铁砧敲击与火花判定</span><span lang="en">Anvil strike and sparks</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt=""></div>
-     <figcaption><small>03</small> <span lang="zh-Hans">锻造工作台</span><span lang="en">Forging workbench</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"></div>
+     <figcaption><small>03</small> <span lang="zh-Hans">铁匠铺工作间</span><span lang="en">Blacksmith workshop</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt=""></div>
-     <figcaption><small>04</small> <span lang="zh-Hans">采矿地图</span><span lang="en">Mining map</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
+     <figcaption><small>04</small> <span lang="zh-Hans">锻成的剑刃</span><span lang="en">Completed glowing blade</span></figcaption>
     </figure>
    </div>
   </section>
   <section id="arc-unmoored" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>06</span> <span>2026/07 – 11</span> <span lang="zh-Hans">CiGA Game Jam 2026，48 小时与赛后打磨</span><span lang="en">CiGA Game Jam 2026, 48-hour build and post-jam polish</span></small>
+     <small class="eyebrow"><span>2026/07 – 11</span> <span lang="zh-Hans">合作项目（主程），双人连绳协作平台</span><span lang="en">Team (Lead Programmer), tethered co-op platformer</span></small>
      <h2 class="display">Unmoored</h2>
      <div class="archive-actions"><a href="https://www.bilibili.com/video/BV1GMNu64EKA/" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">B 站 PV</span><span lang="en">Bilibili PV</span> <span aria-hidden="true">↗</span></a>
 <a href="https://github.com/LeslieTheMagicStone/unmoored" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">GitHub 仓库</span><span lang="en">GitHub repository</span> <span aria-hidden="true">↗</span></a></div>
     </div>
-    <div class="prose"><p><span lang="zh-Hans">两只小动物拴在同一根绳上。一只抓住墙面当支点，另一只借力荡过去，再交换位置。我们三个人花了 48 小时做出第一版。</span><span lang="en">Two creatures share a rope. One grips a wall so the other can swing across, then they trade places. Three of us built the first version in 48 hours.</span></p>
-<p><span lang="zh-Hans">我写了九套机关组件，给关卡策划做了量绳长的工具。赛后又修了移动平台带人滑落、碎裂平台重生后沿用上次计时等问题。</span><span lang="en">I built nine modular obstacles and a rope-length guide for our level designer. After the jam I fixed sliding on moving platforms and timers that carried over when crumbling tiles respawned.</span></p></div>
+    <p class="prose"><span lang="zh-Hans">两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。</span><span lang="en">Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.</span></p>
    </header>
-   <div class="contact-grid shots-4">
+   <div class="contact-grid shots-3">
     <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-unmoored.webp" alt=""></div>
-     <figcaption><small>01</small> <span lang="zh-Hans">封面海报</span><span lang="en">Cover</span></figcaption>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"></div>
+     <figcaption><small>01</small> <span lang="zh-Hans">开场封面</span><span lang="en">Cover</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt=""></div>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"></div>
      <figcaption><small>02</small> <span lang="zh-Hans">双人摆荡</span><span lang="en">Tethered swing</span></figcaption>
     </figure>
 <figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt=""></div>
+     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
      <figcaption><small>03</small> <span lang="zh-Hans">涨潮时的支点</span><span lang="en">Anchor above the tide</span></figcaption>
-    </figure>
-<figure>
-     <div class="archive-shot"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-04.webp" alt=""></div>
-     <figcaption><small>04</small> <span lang="zh-Hans">木桥与开关</span><span lang="en">Bridge and switches</span></figcaption>
     </figure>
    </div>
   </section>

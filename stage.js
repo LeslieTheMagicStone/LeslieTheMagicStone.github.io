@@ -5,29 +5,44 @@ const choose=(zh,english)=>en()?english:zh;
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
 const lobby=$('lobby'),work=$('work'),film=$('film');
 const articles=[$('case'),$('case-puc'),$('case-archive')];
-const callButton=$('phone-call');
 const paper='#f6f6f3';
-const bands=['beep','bag_catch','folk_scan','star_short'];
+const bands=['conga','cowbell','clap','star_collect'];
 const samples={};
 let muted=false,activeCall=false,lingerTimer;
 for(const key of [...bands,'ring','voice']){
  const clip=samples[key]=new Audio();
- clip.preload='none';clip.src='media/'+key+'.wav';
- clip.volume=({ring:.18,beep:.3,voice:.86})[key]||.47;
+ clip.preload=bands.includes(key)?'auto':'none';clip.src='media/'+key+'.wav';
+ clip.volume=({ring:.18,voice:.86,conga:.57,cowbell:.46,clap:.48,star_collect:.58})[key];
 }
 function sound(key){
  if(muted||document.hidden||lobby.hidden)return;
  pauseFilms();pausePreviews();
  const clip=samples[key];
+ clip.muted=false;
  clip.currentTime=0;
  clip.play().catch(error=>{if(key==='voice'&&error.name!=='AbortError')endCall()})
 }
+// WebKit can grant playback per element. Start the selected sample in the
+// gesture and prime the other pads silently before the first touch move.
+let primed=false;
+function startFader(band){
+ sound(bands[band]);
+ if(muted||primed)return;
+ primed=true;
+ for(const key of bands){
+  const pad=samples[key];
+  if(key===bands[band]||!pad.paused)continue;
+  pad.muted=true;
+  pad.play().then(()=>{
+   if(pad.muted){pad.pause();pad.currentTime=0;pad.muted=muted}
+  }).catch(()=>{pad.muted=muted;primed=false})
+ }
+}
 function stageText(){
  const label=activeCall?choose('挂断','Hang up'):choose('接听','Pick up');
- callButton.querySelector('span').textContent=label;
- callButton.setAttribute('aria-pressed',String(activeCall));
  $('call-line').hidden=!activeCall;
  const canvas=$('stage-phone');
+ canvas.setAttribute('aria-pressed',String(activeCall));
  canvas.setAttribute('aria-label',activeCall?label:en()?canvas.dataset.en:canvas.dataset.zh)
 }
 function endCall(){
@@ -35,9 +50,9 @@ function endCall(){
  samples.voice.pause();samples.ring.pause();
  stageText();phone.request()
 }
-function stopSounds(){
+function stopSounds(keepTails=false){
  if(activeCall)endCall();
- for(const clip of Object.values(samples))clip.pause()
+ for(const [key,clip] of Object.entries(samples))if(!keepTails||!bands.includes(key))clip.pause()
 }
 function pickup(){
  if(activeCall){endCall();return}
@@ -45,7 +60,6 @@ function pickup(){
  if(muted)setSound(false);
  activeCall=true;sound('voice');stageText();phone.request()
 }
-callButton.onclick=pickup;
 samples.voice.onended=()=>{
  if(activeCall&&samples.voice.ended)lingerTimer=setTimeout(endCall,1300)
 };
@@ -69,8 +83,10 @@ function createStage(canvas,isPhone){
  const image=new Image();
  image.onload=request;
  image.src=isPhone?'media/phone.png':'media/scanner.png';
- let w,h,dpr,portrait,s,center,scan,drag=null;
- let aim=.54,pos=.54,liftK=0,last=0,sweep=null,frame=0;
+ const handle=toy.querySelector('.handle');
+ let w,h,dpr,portrait,s,center,scan,handsetBox,drag=null;
+ let hovering=false,hoverK=0;
+ let aim=.54,pos=.54,liftK=0,last=0,introStart=null,frame=0;
  let visible=false,needsIntro=!isPhone,ringStart=0,wakeup=0;
 
  function layout(){
@@ -83,21 +99,31 @@ function createStage(canvas,isPhone){
   portrait=w/h<.93;
   const foot=toy.nextElementSibling.offsetTop;
   const rail=lobby.querySelector('.lobby-head').offsetHeight;
-  const bottom=foot-(isPhone&&w<=1080?56:14);
+  const bottom=foot-(isPhone&&w<=1200?46:14);
   const top=rail+12;
   // Fit both extremes of the scanner travel, or the whole ringing phone
   // and type group, into the space between the two HTML control bands.
   const span=isPhone?(portrait?(en()?1200:1070):660):(portrait?816:754);
   s=Math.max(.1,Math.min(w/(portrait?748:1530),(bottom-top)/span,isPhone?1.45:1.12));
   center=(top+bottom)/2-(isPhone||portrait?0:50*s);
-  scan=portrait?{x:-337,y:en()?-246:-223,a:350,b:en()?158:166}:
+  scan=portrait?{x:-337,y:en()?-246:-223,a:331,b:en()?158:166}:
     {x:-643,y:-181,a:en()?680:617,b:en()?222:209};
-  if(!isPhone){
-   const handle=toy.querySelector('.handle');
-   handle.style.left=(w/2+(portrait?144:387)*s)+'px';
-   handle.style.top=(center+(portrait?-119:-31)*s)+'px';
-   handle.style.width=(portrait?166:271)*s+'px';
-   handle.style.height=(portrait?209:240)*s+'px'
+  if(isPhone){
+   const size=portrait?472:476;
+   handsetBox={size,high:size*1005/1400,left:portrait?-267:-719,top:portrait?(en()?-568:-503):-158}
+  }else{
+   scan.rail=scan.x+scan.a+(portrait?23:48);
+   scan.lens=portrait?43:(en()?194:118);
+   const width=Math.max(44,64*s);
+   handle.style.left=(w/2+scan.rail*s-width/2)+'px';
+   handle.style.top=(center+scan.y*s)+'px';
+   handle.style.width=width+'px';
+   handle.style.height=scan.b*s+'px';
+   // A separate hit area on the portrait grip leaves the lens clickable.
+   handle.style.setProperty('--grip-x',width/2+(157-scan.rail)*s+'px');
+   handle.style.setProperty('--grip-y',(36-scan.y)*s+'px');
+   handle.style.setProperty('--grip-width',portrait?143*s+'px':'0px');
+   handle.style.setProperty('--grip-height',196*s+'px')
   }
   request()
  }
@@ -164,37 +190,56 @@ function createStage(canvas,isPhone){
   // Mouth of the glass at the left contour, measured on the 1280 × 1151 matte.
   const nozzleU=9/1280,nozzleV=280/1151;
   const drawW=portrait?326:568,drawH=drawW*1151/1280;
-  const beamX=portrait?43:(en()?194:118);
+  const beamX=scan.lens;
   if(image.naturalWidth)ctx.drawImage(image,beamX-nozzleU*drawW,beam-nozzleV*drawH,drawW,drawH);
-  ctx.save();
-  ctx.beginPath();ctx.rect(x-42,beam-54,beamX-x+42,108);ctx.clip();
-  ctx.shadowColor='#ff1400';ctx.shadowBlur=(13+18*pulse)*s*dpr;ctx.fillStyle='#ff1906';
-  const outer=4.3+6*pulse,inner=1.3+2*pulse;
-  ctx.fillRect(x,beam-outer/2,beamX-x,outer);
-  ctx.shadowBlur=6*s*dpr;ctx.fillStyle='#fff2da';
-  ctx.fillRect(x,beam-inner/2,beamX-x,inner);ctx.restore();
-  glow(beamX,beam,17+10*pulse,.84)
+  // Four marks stay stationary while the optical cut follows the beam.
+  const pixel=1/(s*dpr),rail=Math.round(scan.rail/pixel)*pixel;
+  const line=Math.max(1,Math.round(dpr))*pixel;
+  ctx.fillStyle='rgba(246,246,243,.42)';
+  ctx.fillRect(rail,y,line,b);
+  for(let i=0;i<bands.length;i++){
+   const hot=i===Math.floor(p*bands.length),length=Math.min(portrait?17:26,(hot?17:11)*Math.max(1,.64/s));
+   ctx.fillStyle=hot?paper:'rgba(246,246,243,.55)';
+   ctx.fillRect(rail-length,Math.round((y+b*(i+.5)/bands.length)/pixel)*pixel,length,line)
+  }
+  const radius=19+7*pulse;
+  const laser=ctx.createLinearGradient(0,beam-radius,0,beam+radius);
+  laser.addColorStop(0,'rgba(255,12,0,0)');
+  laser.addColorStop(.38,'rgba(255,12,0,'+(.22+.14*pulse)+')');
+  laser.addColorStop(.5,'#ff1a06');
+  laser.addColorStop(.62,'rgba(255,12,0,'+(.22+.14*pulse)+')');
+  laser.addColorStop(1,'rgba(255,12,0,0)');
+  ctx.fillStyle=laser;
+  ctx.fillRect(x,beam-radius,beamX-x,radius*2);
+  const outer=Math.max(2*line,3.8+pulse),inner=Math.max(line,1.15+pulse*.65);
+  ctx.fillStyle='#ff1a06';ctx.fillRect(x,beam-outer/2,beamX-x,outer);
+  ctx.fillStyle='#fff2da';ctx.fillRect(x,beam-inner/2,beamX-x,inner);
+  glow(beamX,beam,16+10*pulse,.8+.15*pulse);
+  const pip=Math.max(4.5,2.75/s);
+  glow(rail,beam,pip*(3.6+pulse),.86);
+  ctx.fillStyle='#ff2035';ctx.beginPath();ctx.arc(rail,beam,pip,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=paper;ctx.fillRect(rail-pip*1.65,beam-line,pip*3.3,2*line)
  }
 
  function handset(p,k,time,ring,speak){
-  const size=portrait?472:476,high=size*1005/1400;
-  const left=portrait?-267:-719,top=portrait?(en()?-568:-503):-158;
+  const {size,high,left,top}=handsetBox;
   const shake=ring*2.5;
   // The base, earpiece and lamp share a single local coordinate system.
   ctx.save();
-  ctx.translate(left+size/2+shake*Math.sin(time*.073),top+high/2-6*k+shake*Math.cos(time*.095));
-  ctx.rotate(-.018*k);ctx.scale(1+.03*k,1+.03*k);
+  ctx.translate(left+size/2+shake*Math.sin(time*.073),top+high/2-6*k-3.5*hoverK/s+shake*Math.cos(time*.095));
+  ctx.rotate(-.018*k-.012*hoverK);ctx.scale(1+.03*k,1+.03*k);
   ctx.translate(-size/2,-high/2);
   if(image.naturalWidth){
    ctx.drawImage(image,0,0,size,high);
    const ledU=608.28/1400,ledV=226.8/1005;
-   const light=k*.84+ring*.94;
+   const light=Math.min(1,k*.84+ring*.98);
    if(light>0)glow(ledU*size,ledV*high,28+16*light,light)
   }
   ctx.translate(size*.987,high*.213);
   ctx.fillStyle=paper;
   for(let i=-1;i<=1;i++){
-   const z=70+ring*15+(5+15*speak)*k;
+   const z=63+ring*(22+6*Math.abs(i))+(8+15*speak)*k;
+   ctx.globalAlpha=.49+Math.min(1,ring+k)*.51;
    ctx.beginPath();ctx.moveTo(15,i*13-2.5);ctx.lineTo(z,i*41-8);ctx.lineTo(z,i*41+8);ctx.lineTo(15,i*13+2.5);ctx.fill()
   }
   ctx.restore();
@@ -232,38 +277,35 @@ function createStage(canvas,isPhone){
   if(!frame&&visible&&!document.hidden&&!lobby.hidden&&!$('about').open)frame=requestAnimationFrame(draw)
  }
  function intro(){
-  needsIntro=false;pos=aim=.95;sweep={start:null,trigger:false};request()
+  needsIntro=false;pos=aim=.95;introStart=null;request()
  }
  function trigger(){
   if(isPhone){pickup();return}
-  needsIntro=false;
-  sweep={start:null,trigger:true};
-  sound(bands[Math.floor(aim*4)]);request()
+  openProject('bopshop',true)
  }
  function draw(t){
   frame=0;
   if(!visible||document.hidden||lobby.hidden||!s||$('about').open)return;
   if(needsIntro)intro();
+  // Only the slow breathing glow moves at rest. Track the fader at full rate.
+  const hoverTarget=hovering&&(!isPhone||!activeCall)?1:0;
+  if(!isPhone&&introStart===false&&!drag&&pos===aim&&hoverK===hoverTarget&&t-last<40){request();return}
   const dt=Math.min(55,t-last||16);last=t;
-  let pulse=0;
-  if(sweep&&image.naturalWidth){
-   sweep.start??=t;
-   const elapsed=t-sweep.start;
-   if(sweep.trigger){
-    const u=clamp(elapsed/280);
-    pulse=Math.sin(u*Math.PI);
-    pos=aim+(.5-aim)*pulse*.55+Math.sin(u*Math.PI*2)*.14*pulse;
-    if(u===1){sweep=null;pos=aim}
-   }else if(elapsed<110)pos=.95;
+  hoverK+=(hoverTarget-hoverK)*(1-Math.exp(-dt/80));
+  if(Math.abs(hoverK-hoverTarget)<.002)hoverK=hoverTarget;
+  if(!isPhone&&introStart!==false&&image.naturalWidth){
+   introStart??=t;
+   const elapsed=t-introStart;
+   if(elapsed<110)pos=.95;
    else if(elapsed<560){
     const u=(elapsed-110)/450,k=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
     pos=.95-.9*k
    }else if(elapsed<660)pos=.05;
    else if(elapsed<980)pos=.05+.49*(1-Math.pow(1-(elapsed-660)/320,3));
-   else{pos=aim=.54;sweep=null}
+   else{pos=aim=.54;introStart=false}
   }else{
    pos+=(aim-pos)*(1-Math.exp(-dt/52));
-   if(Math.abs(pos-aim)<.001)pos=aim;
+   if(Math.abs(pos-aim)<.001)pos=aim
   }
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
   ctx.translate(w*.5,center);ctx.scale(s,s);
@@ -272,14 +314,16 @@ function createStage(canvas,isPhone){
    liftK+=(targetK-liftK)*(1-Math.exp(-dt/75));
    if(Math.abs(liftK-targetK)<.002)liftK=targetK;
    const phase=Math.max(0,t-ringStart)%3400;
-   const ringing=!activeCall&&phase<1200;
-   const ring=ringing?Math.sin(phase*Math.PI/1200)*Math.sin(phase*.016)**2:0;
+   const burst=phase<380?phase:phase>=570&&phase<950?phase-570:-1;
+   const ring=!activeCall&&burst>=0?Math.sin(burst*Math.PI/380):0;
    const speak=activeCall&&!samples.voice.paused ? .45+.55*Math.sin(t*.014)**2 : 0;
    handset(pos,liftK,t,ring,speak);
-   if(ringing||activeCall||liftK!==targetK)request();
-   else if(!activeCall&&!wakeup)wakeup=setTimeout(()=>{wakeup=0;request()},3400-phase)
-  }else scanner(pos,pulse);
-  if((sweep&&image.naturalWidth)||pos!==aim)request()
+   if(phase<950||activeCall||liftK!==targetK||hoverK!==hoverTarget||pos!==aim)request();
+   else if(!wakeup)wakeup=setTimeout(()=>{wakeup=0;request()},3400-phase)
+  }else{
+   scanner(pos,.3+.17*Math.sin(t*.0024)+hoverK*.44);
+   request()
+  }
  }
 
  function setVisible(on){
@@ -289,36 +333,52 @@ function createStage(canvas,isPhone){
    restartRing()
   }else{
    clearTimeout(wakeup);wakeup=0;
+   cancelAnimationFrame(frame);frame=0;
    if(isPhone)endCall();
-   drag=null;sweep=null;pos=aim=.54
+   drag=null;introStart=false;pos=aim=.54;hovering=false;hoverK=0;canvas.style.cursor=''
   }
  }
  function syncVisibility(){
   const rect=canvas.getBoundingClientRect();
-  setVisible(rect.bottom>0&&rect.top<innerHeight)
+  setVisible(!lobby.hidden&&rect.bottom>0&&rect.top<innerHeight)
  }
- const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries)setVisible(!lobby.hidden&&entry.isIntersecting&&entry.intersectionRatio>0)
- },{threshold:[0,.001]});
+ const observer=new IntersectionObserver(syncVisibility,{threshold:[0,.001]});
  observer.observe(canvas);
 
  function nudge(direction){
-  sweep=null;needsIntro=false;
-  aim=clamp(aim+direction*.15,.04,.96);request()
+  if(isPhone)aim=clamp(aim+direction*.15,.04,.96);
+  else{
+   introStart=false;needsIntro=false;
+   const index=clamp(Math.floor(aim*bands.length)+direction,0,bands.length-1);
+   aim=(index+.5)/bands.length;sound(bands[index])
+  }
+  request()
  }
  function move(e){
   if(e.pointerType!=='mouse'&&!drag||drag&&drag.pointer!==e.pointerId)return;
-  if(!drag&&sweep?.trigger)return;
   const rect=canvas.getBoundingClientRect();
-  const y=(e.clientY-rect.top-center)/s;
-  sweep=null;needsIntro=false;
-  aim=isPhone?clamp(.54+y/(portrait?660:540),.08,.95):clamp((y-scan.y)/scan.b,.04,.96);
-  if(drag){
-   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(Math.hypot(dx,dy)>8)drag.moved=true;
-   const band=Math.floor(aim*4);
-   if(!isPhone&&drag.moved&&Math.abs(dy)>Math.abs(dx)&&band!==drag.band){
-    sound(bands[band]);drag.band=band
+  const x=(e.clientX-rect.left-w/2)/s,y=(e.clientY-rect.top-center)/s;
+  if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8)drag.moved=true;
+  if(isPhone){
+   const {left,top,size,high}=handsetBox;
+   hovering=e.pointerType==='mouse'&&x>=left&&x<=left+size&&y>=top&&y<=top+high;
+   canvas.style.cursor=hovering?'pointer':'';
+   aim=clamp(.54+y/(portrait?660:540),.08,.95)
+  }else{
+   const width=portrait?326:568;
+   hovering=e.target!==handle&&x>=scan.lens&&x<scan.lens+width&&
+    y>scan.y+pos*scan.b-width*.22&&y<scan.y+pos*scan.b+width*.65;
+   const overBars=x>=scan.x&&x<=scan.x+scan.a&&y>=scan.y&&y<=scan.y+scan.b;
+   if(drag?.fader||drag?.moved||(!drag&&overBars)){
+    needsIntro=false;introStart=false;
+    aim=clamp(drag?.grip?drag.origin+(e.clientY-drag.y)/(s*scan.b):(y-scan.y)/scan.b,.02,.98);
+    if(drag){
+     pos=aim;
+     const band=Math.floor(aim*bands.length);
+     if(drag.band===null)startFader(band);
+     else if(band!==drag.band)sound(bands[band]);
+     drag.band=band
+    }
    }
   }
   request()
@@ -328,22 +388,30 @@ function createStage(canvas,isPhone){
   if(!e.isPrimary||e.button!==0)return;
   suppressClick=false;
   e.target.setPointerCapture(e.pointerId);
-  drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,band:-1};
+  const fader=e.target===handle;
+  drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,band:null,fader,
+   grip:fader&&e.clientX>handle.getBoundingClientRect().right,origin:pos};
   move(e)
  };
  toy.onpointermove=move;
  toy.onpointerup=e=>{
   if(!drag||drag.pointer!==e.pointerId)return;
-  suppressClick=drag.moved;drag=null;
-  if(suppressClick&&e.pointerType!=='mouse'){aim=.54;request()}
+  suppressClick=drag.fader||drag.moved;drag=null
  };
- toy.onpointercancel=()=>{drag=null;aim=.54;request()};
- toy.onpointerleave=()=>{if(!drag&&!sweep){aim=.54;request()}};
- toy.onclick=e=>{if(!suppressClick||e.detail===0)trigger()};
+ toy.onpointercancel=()=>{suppressClick=true;drag=null;hovering=false;request()};
+ toy.onpointerleave=()=>{
+  hovering=false;canvas.style.cursor='';
+  if(isPhone&&!drag)aim=.54;
+  request()
+ };
+ canvas.onclick=e=>{if(!suppressClick||e.detail===0)trigger()};
  canvas.onkeydown=e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();nudge(e.key==='ArrowUp'?-1:1)}
-  if(e.key==='Enter'&&!e.repeat){e.preventDefault();trigger()}
+  if(e.key==='Enter'||e.key===' '){
+   e.preventDefault();
+   if(!e.repeat)trigger()
+  }
  };
  return {layout,request,setVisible,syncVisibility,intro,restartRing}
 }

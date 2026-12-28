@@ -1,6 +1,6 @@
 // Run node build.mjs after editing content.mjs. The generated page works over file://.
 import {writeFileSync} from 'node:fs';
-import {works, lobby, title, deck, chapters, loop, levels, feel, design, hardware, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
+import {works, lobby, title, chapters, loop, levels, feel, design, hardware, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
 const write = (name, data) => writeFileSync(new URL(name, import.meta.url), data);
 const htmlEscape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const dual = ([zh,en]) => zh===en ? zh : `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
@@ -140,17 +140,23 @@ const streamMetrics=`<figure class="replay puc-metrics">
      <figcaption>${dual(stream.metrics.caption)}</figcaption>
      ${highlights(stream.metrics.highlights)}
     </figure>`;
-const archiveIndex=archive.items.map(({id,date,title},i)=>`<li><a href="#${id}"><small>${num(i)}</small> <small>${date}</small> <span>${title}</span></a></li>`).join('\n');
-const shotImage = ([file,width,height],lazy=true)=>`<img draggable="false"${lazy?' loading="lazy"':''} width="${width}" height="${height}" src="media/${file}.webp" alt="">`;
-const archiveItems=archive.items.map(({id,date,title,meta,body,links,shots},i)=>`
+const author=dual(['李乐石','Leshi Li']);
+const awardTag=award=>award?`<span class="award-tag">${dual(award)}</span>`:'';
+const archiveIndex=archive.items.map(({id,date,title})=>`<li><a href="#${id}"><small>${date}</small> <span>${title}</span></a></li>`).join('\n');
+const shotImage=([file,width,height,zh,en],lazy=true)=>`<img draggable="false"${lazy?' loading="lazy"':''} width="${width}" height="${height}" src="media/${file}.webp" alt="${en}" ${attr([zh,en])}>`;
+const projectLinks=(links,compact=false)=>links.map(([href,label])=>{
+ const short=label[0]==='GitHub 仓库'?'GitHub':label[0]==='Global Game Jam 页面'?'Global Game Jam':null;
+ return `<a href="${href}" ${external}>${arrow(compact&&short?short:dual(label))}</a>`
+}).join('\n');
+const archiveItems=archive.items.map(({id,date,title,meta,award,hook,links,shots})=>`
   <section id="${id}" class="scene archive-item">
    <header class="archive-header">
     <div>
-     <small class="eyebrow"><span>${num(i)}</span> <span>${date}</span> ${dual(meta)}</small>
+     <small class="eyebrow"><span>${date}</span> ${dual(meta)}${awardTag(award)}</small>
      <h2 class="display">${title}</h2>
-     ${links.length?`<div class="archive-actions">${links.map(([href,label])=>`<a href="${href}" ${external}>${arrow(dual(label))}</a>`).join('\n')}</div>`:''}
+     ${links.length?`<div class="archive-actions">${projectLinks(links)}</div>`:''}
     </div>
-    <div class="prose">${paragraphs(body.map(pair=>pair.map(htmlEscape)))}</div>
+    <p class="prose">${dual(hook)}</p>
    </header>
    <div class="contact-grid shots-${shots.length}">
     ${shots.map((shot,j)=>`<figure>
@@ -163,34 +169,47 @@ const coverPaths=['home','phone','archive'];
 const projectPaths=['bopshop','por-una-cabeza','earlier-works'];
 const earlier=dual(['早期作品','Earlier']);
 const stageLabels=[
- ['如果把扫码枪当成乐器？拖动或点击试音','What if a barcode scanner were an instrument? Drag or click to scan'],
+ ['如果把扫码枪当成乐器？按上下键试音，按回车或空格进入项目','What if a barcode scanner were an instrument? Use up and down to play, Enter or Space to open the project'],
  ['如果游戏给你打来电话？接听','What if the game called you? Pick up']
 ];
-const callIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 4c-1 .4-1.4 2-1 3.5C4.8 14 10 19.2 16.5 21c1.5.4 3.1 0 3.5-1l1-3-5-2.5-2 2A17 17 0 0 1 7.5 10l2-2Z"/></svg>`;
+const forward=label=>`<span>${dual(label)}</span> <span aria-hidden="true">→</span>`;
 const beats=['bop','phone'].map((name,i)=>`<section class="beat" id="beat-${i?'phone':'bopshop'}" aria-labelledby="title-${name}">
   <div class="toy">
    <canvas id="stage-${name}" tabindex="0" role="button" ${attr(stageLabels[i])}></canvas>${i?'':'<span class="handle" aria-hidden="true"></span>'}
   </div>
   <footer class="beat-foot">
-   <div class="beat-meta"><small>${num(i)}</small><strong id="title-${name}">${works[i]}</strong><span class="beat-role">${dual(lobby.roles[i])}</span></div>
-   ${i?`<span id="call-line" hidden role="status">${dual(['“不要报道希芙拉的案子。”', '“Don’t report on Sifra’s case.”'])}</span>`:`<span class="beat-hint">${dual(['拖动或点击试音','Drag or click to scan'])}</span>`}
-   <div class="beat-actions">
-    ${i?`<button id="phone-call" type="button" aria-pressed="false">${callIcon}<span>${dual(['接听','Pick up'])}</span></button>`:''}
-    <a class="beat-next" href="#${coverPaths[i+1]}">${i?earlier:works[1]} <span aria-hidden="true">↓</span></a>
-    <a class="beat-enter" href="#${projectPaths[i]}">${dual(['进入项目','Open project'])} <span aria-hidden="true">→</span></a>
-   </div>
+   <div class="beat-meta"><strong id="title-${name}">${works[i]}</strong><span class="beat-role">${dual(lobby.roles[i])}</span></div>
+   ${i?`<span id="call-line" hidden role="status">${dual(['「不要报道希芙拉的案子。」', '“Don’t report on Sifra’s case.”'])}</span>`:''}
+   <a class="beat-enter" href="#${projectPaths[i]}">${forward(['进入项目','Open project'])}</a>
   </footer>
  </section>`).join('\n ');
-const lobbyRows=archive.items.map(({id,date,title,meta,shots,cover},i)=>`<a href="#${id}"${i===0?' class="is-active"':''}>
-     ${shotImage(shots[cover?1:0])}
-     <small>${num(i)}</small><small class="date">${date}</small>
-     <strong>${title}</strong><span class="row-meta">${dual(meta)}</span><span class="row-arrow" aria-hidden="true">→</span>
-    </a>`).join('\n    ');
-const lobbyPlates=archive.items.map(({shots,cover},i)=>`<div class="preview-pair${i?'':' is-active'}" aria-hidden="${i!==0}">
-      <div>${shotImage(shots[cover?1:0],false)}<small>${dual(['实机','Gameplay'])}</small></div>
-      <div>${shotImage(shots[cover?0:1],false)}<small>${dual(cover?['封面','Cover']:['细节','Detail'])}</small></div>
+const gallery=({shots,previewCount,title},hidden=false)=>{
+ const frames=shots.slice(0,previewCount);
+ const steps=frames.map((shot,i)=>`<button type="button" aria-pressed="${i===0}" ${attr([title+'，'+shot[3],title+', '+shot[4]])}></button>`).join('');
+ return `<div class="preview-gallery"${hidden?' hidden':''}>
+       <div class="preview-frames">${frames.map((shot,i)=>shotImage(shot,i!==0)).join('')}</div>
+       ${frames.length>1?`<div class="preview-steps">${steps}</div>`:''}
+      </div>`
+};
+const stageCaption=({id,hook,links},mobile=false)=>`<p class="${mobile?'row':'stage'}-hook">${dual(hook)}</p>
+      <div class="stage-actions">
+       ${projectLinks(links,true)}
+       <a class="preview-open" href="#${id}">${forward(['查看这一项','Open entry'])}</a>
+      </div>`;
+const lobbyRows=archive.items.map((item,i)=>`<div class="archive-row${i===0?' is-active':''}" data-index="${i}">
+     <button type="button" class="row-select" aria-pressed="${i===0}" tabindex="${i===0?0:-1}">
+      <strong>${item.title}</strong><small class="date">${item.date}</small><span class="row-arrow" aria-hidden="true">→</span>
+      <span class="row-info"><span class="row-meta">${dual(item.meta)}</span>${awardTag(item.award)}</span>
+     </button>
+     <div class="row-mobile">
+      ${gallery(item)}
+      ${stageCaption(item,true)}
+     </div>
+    </div>`).join('\n    ');
+const lobbyPlates=archive.items.map((item,i)=>gallery(item,i!==0)).join('\n    ');
+const lobbyCaptions=archive.items.map((item,i)=>`<div class="stage-caption" aria-hidden="${i!==0}"${i?' inert':''}>
+      ${stageCaption(item)}
      </div>`).join('\n     ');
-const lobbyCaptions=archive.items.map(({title,date,caption},i)=>`<div aria-hidden="${i!==0}"><small>${date}</small><strong>${title}</strong><p>${dual(caption)}</p></div>`).join('\n     ');
 const closingLabels=[['下一幕','Next on home'],['下一幕','Next on home'],['回到第一幕','Back to top']];
 function closing(i){
  const next=(i+1)%3;
@@ -199,12 +218,12 @@ function closing(i){
    <a class="closing-next" href="#${coverPaths[next]}"><small>${dual(closingLabels[i])}</small><span class="bridge-title">${title}</span><span class="bridge-arrow" aria-hidden="true">${next?"↓":"↑"}</span></a>
    <div class="closing-bar">
     <button class="back" type="button">← ${dual(['返回首页','Back to home'])}</button>
-    ${i===0?`<a href="print/bopshop-slides.pdf" ${external}>${arrow(dual(['展示稿 PDF','Slide deck PDF']))}</a>`:i===1?`<a href="${puc.bilibili}" ${external}>${arrow(dual(['早期 PV','Early PV']))}</a>`:''}
+    ${i===1?`<a href="${puc.bilibili}" ${external}>${arrow(dual(['早期 PV','Early PV']))}</a>`:''}
     <a href="#${projectPaths[i]}">${dual(i?['回到顶部','Back to top']:['回到影片','Back to film'])} ↑</a>
    </div>
   </footer>`
 }
-write('index.html',`${head('Leshi Li — '+works.join(', '))}
+write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品')}
 <script>
  const chosenLang = new URLSearchParams(location.search).get('lang');
  document.documentElement.lang = (chosenLang ? chosenLang === 'en' : !navigator.language.startsWith('zh')) ? 'en' : 'zh-Hans';
@@ -221,10 +240,10 @@ write('index.html',`${head('Leshi Li — '+works.join(', '))}
 </head>
 <body>
 <main>
-<div id="lobby">
- <h1 class="sr">Leshi Li</h1>
+<div id="lobby" tabindex="-1">
+ <h1 class="sr">${author}</h1>
  <header class="mast lobby-head">
-  <a href="#home" class="by" id="home-link">Leshi Li</a>
+  <a href="#home" class="by" id="home-link">${author}</a>
   <nav class="lobby-nav" ${attr(['作品','Works'])}>
    <a href="#home" aria-current="true">Bop Shop</a>
    <a href="#phone">Por Una Cabeza</a>
@@ -233,33 +252,28 @@ write('index.html',`${head('Leshi Li — '+works.join(', '))}
   </nav>
   <nav class="lobby-tools" ${attr(['选项','Options'])}>${audioToggle}<button type="button" class="js" id="about-open" aria-haspopup="dialog">${dual(['关于','About'])}</button>${language}</nav>
  </header>
- <nav class="fallback">${projectPaths.map((path,i)=>`<a href="#${path}">${works[i]} ↓</a>`).join('')}</nav>
+ <nav class="fallback">${projectPaths.map((path,i)=>`<a href="#${path}">${works[i]}</a>`).join('')}</nav>
  ${beats}
  <section id="beat-archive" aria-labelledby="archive-heading">
   <header class="archive-heading">
    <small class="eyebrow">${archive.years}</small>
    <h2 class="display" id="archive-heading" tabindex="-1">${dual(lobby.heading)}</h2>
    <p class="prose">${dual(lobby.intro)}</p>
-   <a class="read-all" href="#earlier-works">${dual(['按顺序阅读全部六项','Read all six in order'])} →</a>
   </header>
   <div class="lobby-index">
    <nav class="lobby-archive-list" ${attr(['早期作品目录','Earlier works index'])}>
     ${lobbyRows}
    </nav>
    <figure class="lobby-archive-stage">
-    <div class="plate">
-     ${lobbyPlates}
-    </div>
-    <figcaption>
-     ${lobbyCaptions}
-     <a class="preview-open" href="#${archive.items[0].id}">${dual(['查看这一项','Open entry'])} →</a>
-    </figcaption>
+    ${lobbyPlates}
+    <figcaption>${lobbyCaptions}</figcaption>
    </figure>
   </div>
  </section>
 </div>
+<div id="scan-wipe" hidden aria-hidden="true"></div>
 <dialog id="about" ${attr(['关于','About'])}>
- <header class="mast"><span class="by">Leshi Li</span><button data-close>${dual(['关闭','Close'])} ×</button></header>
+ <header class="mast"><span class="by">${author}</span><button data-close>${dual(['关闭','Close'])} ×</button></header>
  <section><p>${dual(['我在上海科技大学读计算机，也做游戏。','I study computer science at ShanghaiTech University and make games.'])}</p>
  <div class="links"><a href="mailto:lilsh2023@shanghaitech.edu.cn">Email ↗</a><a href="https://github.com/LeslieTheMagicStone" ${external}>GitHub ↗</a><a href="https://www.linkedin.com/in/leshi-leslie/" ${external}>LinkedIn ↗</a></div></section>
 </dialog>
@@ -284,7 +298,6 @@ write('index.html',`${head('Leshi Li — '+works.join(', '))}
    <div class="essay">
    <div class="essay-body"><small class="eyebrow">${dual(chapters.story.name)}</small><h1 class="display">${dual(title)}</h1>
     <div class="prose">${paragraphs(chapters.story.body)}</div>
-    <div class="archive-files">${archiveLinks(deck)}</div>
    </div>
    <figure><img draggable="false" width="1520" height="2027" loading="lazy" src="media/booth.webp" ${attr(['展台上的转盘、纸箱和纸袋','The turntable, box and bag at the booth'])} alt="Bop Shop">
     <figcaption>${dual(['展台实拍','The checkout counter at the exhibition'])}</figcaption></figure>
@@ -463,4 +476,3 @@ write('index.html',`${head('Leshi Li — '+works.join(', '))}
 <script src="site.js"></script>
 </body>
 </html>`);
-
