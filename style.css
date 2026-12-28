@@ -63,11 +63,8 @@ small,.machine,.time-tag{font:400 var(--t-meta)/1.4 var(--mono);font-variant-num
 .cover-jump{margin-left:auto;margin-right:clamp(26px,3.5vw,80px);color:var(--dim)}
 .scroll-cue{color:var(--dim);font:400 var(--t-note)/1.45 var(--sans);white-space:nowrap}
 .scroll-cue:is(:hover,:focus-visible){color:var(--ink)}
-.scroll-cue svg{width:1.5em;height:1.5em}
+.scroll-cue svg{width:1.5em;height:1.5em;animation:nudgeDown 2.8s ease-in-out infinite}
 @keyframes nudgeDown{0%,65%,100%{transform:translateY(0)}82%{transform:translateY(3px)}}
-@media (prefers-reduced-motion:no-preference){
- .scroll-cue svg{animation:nudgeDown 2.8s ease-in-out infinite}
-}
 body:has(dialog[open]){overflow:hidden;overscroll-behavior:none}
 #work{position:relative;outline:none}
 .rail{position:sticky;background:var(--bg);top:0;z-index:4;transition:transform .22s,opacity .22s}
@@ -433,7 +430,4 @@ dialog[open]{display:grid;grid-template-rows:var(--rail) 1fr var(--rail);animati
 @media (max-width:390px) and (orientation:landscape){
  .deck .scroll-cue{font-size:var(--t-meta);gap:.2em}
  #scanner .route-node{padding:5px 4px;gap:4px;font-size:11px}
-}
-@media (prefers-reduced-motion:reduce){
- *,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }

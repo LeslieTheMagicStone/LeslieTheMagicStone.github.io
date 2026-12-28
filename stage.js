@@ -13,7 +13,6 @@ const years=articles[2].querySelector('.archive-intro .eyebrow').textContent;
 const sans=getComputedStyle(document.documentElement).getPropertyValue('--sans');
 let archivePos=0,archiveTarget=0;
 const coverJump=document.querySelector('.cover-jump'),scrollCue=document.querySelector('.scroll-cue'),railTitle=document.querySelector('.rail-title');
-const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
 const paper='#f7f7f4';
 let id=0, w,h,dpr,portrait,s,scan,drag=null,muted=false,activeCall=false;
@@ -145,7 +144,7 @@ function scanner(p){
 }
 
 function handset(p,k,time){
- const ring=motion.matches||samples.ring.paused?0:Math.pow(Math.sin(time*.016),2);
+ const ring=samples.ring.paused?0:Math.pow(Math.sin(time*.016),2);
  let energy=ring*Math.sin(time*.067);
  let lift=(p-.54)*52+energy*4-k*48;
  let swing=(p-.54)*.085+k*.055;
@@ -190,7 +189,7 @@ function selectTick(index){
  request()
 }
 function drawArchive(dt){
- archivePos+=(archiveTarget-archivePos)*(motion.matches?1:1-Math.exp(-dt/72));
+ archivePos+=(archiveTarget-archivePos)*(1-Math.exp(-dt/72));
  if(Math.abs(archivePos-archiveTarget)<.002)archivePos=archiveTarget;
  else request();
  const width=rulerWidth(),size=Math.min(w*.2,h*.215,205);
@@ -225,7 +224,7 @@ function drawArchive(dt){
 
 function cancelSweep(){sweep=null}
 function queueIntroSweep(){
- if(id!==0||motion.matches||inWork()||$('about').open)return;
+ if(id!==0||inWork()||$('about').open)return;
  sweep={start:null};pos=aim=.95;request()
 }
 function draw(t){
@@ -246,7 +245,7 @@ function draw(t){
    }else{pos=aim=.54;sweep=null}
   }else pos=.95;
  }else{
-  pos+=(aim-pos)*(motion.matches?1:1-Math.exp(-dt/52));
+  pos+=(aim-pos)*(1-Math.exp(-dt/52));
   if(Math.abs(pos-aim)<.001)pos=aim;
  }
  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
@@ -254,7 +253,7 @@ function draw(t){
  ctx.translate(w*.5,h*.5);ctx.scale(s,s);
  if(id===1)handset(pos,activeCall?1:0,t);
  else scanner(pos);
- if(sweep||pos!==aim||(id===1&&!motion.matches&&!samples.ring.paused))request()
+ if(sweep||pos!==aim||(id===1&&!samples.ring.paused))request()
 }
 function stageText(){
  const prompts=[
@@ -300,7 +299,7 @@ function switchWork(n,gesture=false){
   changeAddress(covers[id],false);
   updateTitle();
   if(id===1)sound('ring');
-  if(!motion.matches)canvas.animate([{opacity:.1},{opacity:1}],{duration:235});
+  canvas.animate([{opacity:.1},{opacity:1}],{duration:235});
  }
 }
 function enter(){
@@ -376,4 +375,3 @@ for(const b of document.querySelectorAll('[data-work]'))b.onclick=()=>switchWork
 $('home-link').onclick=e=>{e.preventDefault();switchWork(0,true)};
 window.addEventListener('resize',layout);
 document.fonts.ready.then(request);
-motion.addEventListener('change',()=>{if(motion.matches){cancelSweep();aim=pos=.54}updateDeck();request()});

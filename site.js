@@ -125,7 +125,7 @@ function toggleFilm(){
 }
 function scrollToSection(fragment,instant=false){
  const target=$(fragment);
- target?.scrollIntoView({behavior:instant||motion.matches?'instant':'smooth',block:'start'});
+ target?.scrollIntoView({behavior:instant?'instant':'smooth',block:'start'});
 }
 function enterFilm(){
  resetFilm();cleanScreen(false);
@@ -137,8 +137,7 @@ function enterFilm(){
  work.focus({preventScroll:true});
  // Chrome needs a painted frame after a quick return to the cover. A pause still keeps the destination.
  const scroll=()=>{if(id===0&&currentHash()==='bopshop')scrollToSection('bopshop')};
- if(motion.matches)scroll();
- else requestAnimationFrame(()=>requestAnimationFrame(scroll))
+ requestAnimationFrame(()=>requestAnimationFrame(scroll))
 }
 function showProject(){
  work.hidden=false;
@@ -202,10 +201,8 @@ function selectLabel(i){
  // Keep the choices in reach when the result would fall below a short screen.
  const offset=qs('.diagram').getBoundingClientRect().top-qs('.rail').offsetHeight-12;
  const clipped=qs('.decode-flow').getBoundingClientRect().bottom-innerHeight+12;
- if(offset>0&&clipped>0)scrollBy({top:Math.min(offset,clipped),behavior:motion.matches?'instant':'smooth'});
- if(!motion.matches){
-  for(const img of all('.capture img'))img.animate([{opacity:.55},{opacity:1}],{duration:180})
- }
+ if(offset>0&&clipped>0)scrollBy({top:Math.min(offset,clipped),behavior:'smooth'});
+ for(const img of all('.capture img'))img.animate([{opacity:.55},{opacity:1}],{duration:180})
 }
 for(const [i,b] of scanButtons.entries())b.onclick=()=>selectLabel(i);
 
@@ -247,7 +244,7 @@ function updateDeck(){
  const start=span*.02,end=span*.36;
  const progress=clamp((scrollY-start)/(end-start));
  const hidden=progress>=1;
- const alpha=motion.matches?(hidden?0:1):1-progress;
+ const alpha=1-progress;
  deck.classList.toggle('is-hidden',hidden);
  deck.inert=hidden;
  deck.style.opacity=hidden?'0':alpha>=.999?'':alpha.toFixed(3);
