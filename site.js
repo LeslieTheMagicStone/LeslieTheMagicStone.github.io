@@ -1,21 +1,22 @@
 'use strict';
 
-// The story remains a reading shortcut outside the film-to-split-screen cycle.
-const scenes=articles.map(article=>[...article.querySelectorAll(':scope > section:not(#story)')].map(section=>section.id));
-const projectFor=fragment=>fragment==='story'?0:scenes.findIndex(list=>list.includes(fragment));
+const scenes=articles.map(article=>[...article.querySelectorAll(':scope > section')].map(section=>section.id));
+const canonical=fragment=>fragment==='in-play'?'levels':fragment;
+const projectFor=fragment=>scenes.findIndex(list=>list.includes(canonical(fragment)));
 const coverTitle=document.title;
 const about=$('about');
 const qs=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
 const previews=all('.track audio');
+const films=[film,$('puc-film')].filter(Boolean);
 const scanButtons=all('.pick-label button');
 const head=qs('.lobby-head'),railTitle=qs('.rail-title');
 const beats=all('#lobby > section'),navLinks=all('.lobby-nav a');
 const covers=navLinks.map(a=>a.hash.slice(1));
 const rows=all('.lobby-archive-list a');
-const plates=all('.lobby-archive-stage img'),captions=all('.lobby-archive-stage figcaption div');
+const plates=all('.preview-pair'),captions=all('.lobby-archive-stage figcaption div');
 const previewLink=qs('.preview-open');
-let id=0,visibleBeat=0,resumeOnReturn=false,away=false;
+let id=0,visibleBeat=0,resumeFilm=null;
 let lobbyReturnScroll=0,enteredProject=-1,writingHash=false;
 const inWork=()=>!work.hidden;
 const currentHash=()=>location.hash.slice(1);
@@ -53,7 +54,7 @@ function translate(){
 }
 function readingAnchor(){
  const rail=(inWork()?qs('.rail'):head).offsetHeight;
- const blocks=inWork()?articles[id].querySelectorAll('section, .feel, .origin, .prototypes, .turn, .process-text, .replay, .sound-layout, .tracks, .track, .evolution-grid, .box-archive, .puc-board-grid, .archive-index, figure, .prose p, .closing'):
+ const blocks=inWork()?articles[id].querySelectorAll('section, .essay-body, .loop-grid, .signs, .sign-zone, .levels-copy, .shift-head, .shift-grid, .shift-grid>div, .trick, .deception, .deception>div, .feel, .origin, .lenses, .lenses>div, .prototypes, .hardware, .hardware>div, .process-text, .replay, .sound-layout, .tracks, .track, .evolution-grid, .box-archive, .puc-board-grid, .archive-index, .archive-header, .contact-grid, .archive-shot, .reference-grid, figure, figcaption, .prose, p, .closing'):
   [...beats,...rows];
  // Ignore the pinned diagram while the notes beside it keep scrolling.
  const line=Math.max(rail,innerHeight*.3);
@@ -61,6 +62,7 @@ function readingAnchor(){
  for(const el of blocks){
   const top=el.getBoundingClientRect().top;
   if(el.parentElement===articles[id]&&Math.abs(top-rail)<2)return el;
+  if(!el.getClientRects().length)continue;
   if(top>line||top<best)continue;
   const diagram=el.closest('.diagram');
   if(diagram&&getComputedStyle(diagram).position==='sticky')continue;
@@ -85,6 +87,7 @@ function showEntry(index){
  for(const [i,row] of rows.entries()){
   row.classList.toggle('is-active',i===index);
   plates[i].classList.toggle('is-active',i===index);
+  plates[i].setAttribute('aria-hidden',String(i!==index));
   captions[i].setAttribute('aria-hidden',String(i!==index))
  }
  previewLink.href=rows[index].hash
@@ -107,17 +110,28 @@ function updateSound(){
  }
 }
 function setSound(silent){
- muted=silent;film.muted=silent;
+ muted=silent;
+ for(const video of films)video.muted=silent;
  for(const a of [...Object.values(samples),...previews])a.muted=silent;
  if(muted){stopSounds();pausePreviews()}
  updateSound()
 }
 for(const b of all('.mute'))b.onclick=()=>setSound(!muted);
-film.addEventListener('volumechange',()=>{if(muted!==film.muted)setSound(film.muted)});
+
 function pausePreviews(except){
  for(const clip of previews)if(clip!==except)clip.pause()
 }
-film.addEventListener('play',()=>{if(!film.paused){stopSounds();pausePreviews()}});
+function pauseFilms(except){
+ resumeFilm=null;
+ for(const video of films)if(video!==except)video.pause()
+}
+for(const video of films){
+ video.addEventListener('volumechange',()=>{if(muted!==video.muted)setSound(video.muted)});
+ video.addEventListener('play',()=>{
+  if(video.paused)return;
+  pauseFilms(video);stopSounds();pausePreviews()
+ })
+}
 for(const clip of previews){
  const row=clip.closest('.track');
  const button=row.querySelector('button');
@@ -126,12 +140,12 @@ for(const clip of previews){
  button.onclick=()=>{
   if(!clip.paused){clip.pause();return}
   // Cancel pending plays synchronously so the latest tap wins.
-  pausePreviews(clip);
+  pausePreviews(clip);pauseFilms();stopSounds();
   clip.play().catch(showState)
  };
  clip.addEventListener('play',()=>{
   if(clip.paused)return;
-  pausePreviews(clip);stopSounds();film.pause();resumeOnReturn=false;
+  pausePreviews(clip);stopSounds();pauseFilms();
   if(muted)setSound(false);
   showState()
  });
@@ -141,20 +155,37 @@ for(const clip of previews){
  });
  clip.addEventListener('ended',()=>{clip.currentTime=0;showState()})
 }
-function resetFilm(){
- resumeOnReturn=false;away=false;
- film.pause();
- if(film.readyState>0&&film.currentTime>0)film.currentTime=0
+function resetFilms(){
+ pauseFilms();
+ for(const video of films)if(video.readyState>0&&video.currentTime>0)video.currentTime=0
 }
-function playFilm(){
- stopSounds();pausePreviews();
- if(film.networkState===HTMLMediaElement.NETWORK_EMPTY)film.load();
- film.play().catch(error=>{
-  if(error.name==='NotAllowedError'&&!away&&inWork())film.focus({preventScroll:true})
+function inView(video){
+ const rect=video.getBoundingClientRect();
+ const rail=document.body.classList.contains('quiet')?0:qs('.rail').offsetHeight;
+ const visible=Math.min(innerHeight,rect.bottom)-Math.max(rail,rect.top);
+ return rect.height>0&&visible>Math.min(innerHeight,rect.height)*.18
+}
+function playFilm(video){
+ stopSounds();pausePreviews();pauseFilms(video);
+ if(video.networkState===HTMLMediaElement.NETWORK_EMPTY)video.load();
+ video.play().catch(error=>{
+  if(error.name==='NotAllowedError'&&inView(video))video.focus({preventScroll:true})
  })
+}
+function syncFilms(){
+ if(document.fullscreenElement&&!document.hidden)return;
+ if(document.body.classList.contains('quiet')&&!inView(film))cleanScreen(false);
+ for(const video of films){
+  if(!video.paused&&(document.hidden||!inView(video))){
+   resumeFilm=video;video.pause();
+   if(video===film)cleanScreen(false)
+  }
+ }
+ if(!document.hidden&&resumeFilm&&inView(resumeFilm))playFilm(resumeFilm)
 }
 function scrollToSection(fragment,instant=false){
  const target=$(fragment);
+ if(!target)return;
  target.scrollIntoView({behavior:instant?'instant':'smooth',block:'start'});
  if(!instant)return;
  // A cold link can be laid out once in a fallback face before the local fonts load.
@@ -165,27 +196,29 @@ function scrollToSection(fragment,instant=false){
  })
 }
 function openProject(fragment,gesture=false){
+ fragment=canonical(fragment);
  const project=projectFor(fragment);
+ if(project<0)return;
  if(gesture){
   if(!inWork()){
    lobbyReturnScroll=scrollY;enteredProject=project;
    changeAddress(covers[visibleBeat],false,{scroll:lobbyReturnScroll})
   }else enteredProject=-1
  }
- stopSounds();pausePreviews();resetFilm();cleanScreen(false);
+ stopSounds();pausePreviews();resetFilms();cleanScreen(false);
  bop.setVisible(false);phone.setVisible(false);
  id=project;
  lobby.hidden=true;work.hidden=false;
  articles.forEach((article,i)=>article.hidden=i!==id);
  translate();
  scrollTo(0,0);
- if(gesture&&fragment==='bopshop')playFilm();
+ if(gesture&&fragment==='bopshop')playFilm(film);
  if(gesture)changeAddress(fragment,true,{enteredProject,lobbyReturnScroll});
  if(fragment!==scenes[id][0])scrollToSection(fragment,true);
  work.focus({preventScroll:true});updateReading()
 }
 function showLobby(index,y){
- resetFilm();pausePreviews();stopSounds();cleanScreen(false);
+ resetFilms();pausePreviews();stopSounds();cleanScreen(false);
  work.hidden=true;lobby.hidden=false;
  translate();
  scrollTo(0,y??beats[index].offsetTop);
@@ -193,18 +226,22 @@ function showLobby(index,y){
  bop.syncVisibility();phone.syncVisibility();
  updateLobby();
 }
+function focusBeat(index){
+ [$('home-link'),$('stage-phone'),$('archive-heading')][index].focus({preventScroll:true})
+}
 function returnHome(){
  const y=enteredProject===id?lobbyReturnScroll:undefined;
  showLobby(id,y);
  changeAddress(covers[visibleBeat],false,{scroll:scrollY});
- $('home-link').focus({preventScroll:true})
+ focusBeat(visibleBeat)
 }
 function followURL(){
  if(writingHash)return;
- const fragment=currentHash();
+ const fragment=canonical(currentHash());
  const lang=new URLSearchParams(location.search).get('lang');
  if(lang)document.documentElement.lang=lang==='en'?'en':'zh-Hans';
  if(about.open)about.close();
+ if(fragment!==currentHash())changeAddress(fragment);
  const project=projectFor(fragment);
  if(project>=0){
   enteredProject=history.state?.enteredProject??-1;
@@ -222,12 +259,20 @@ for(const a of all('#lobby a[href^="#"],#work a[href^="#"]')){
  a.onclick=e=>{
   if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   e.preventDefault();
-  const fragment=a.hash.slice(1);
+  const fragment=canonical(a.hash.slice(1));
   const index=covers.indexOf(fragment);
   if(index>=0){
-   if(index===1&&!muted&&!activeCall)sound('ring');
-   changeAddress(fragment,true,null);
-   beats[index].scrollIntoView({behavior:'smooth',block:'start'})
+   if(inWork()){
+    // A hidden lobby reports zero for every beat.
+    lobby.hidden=false;
+    showLobby(index,beats[index].offsetTop);
+    changeAddress(fragment,true,{scroll:beats[index].offsetTop});
+    focusBeat(index)
+   }else{
+    changeAddress(fragment,true,{scroll:beats[index].offsetTop});
+    beats[index].scrollIntoView({behavior:'smooth',block:'start'})
+   }
+   if(index===1&&!muted&&!activeCall){phone.restartRing();sound('ring')}
   }else if(!inWork()||projectFor(fragment)!==id){
    openProject(fragment,true)
   }else{
@@ -236,16 +281,9 @@ for(const a of all('#lobby a[href^="#"],#work a[href^="#"]')){
  }
 }
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden){
-  stopSounds();pausePreviews();
-  if(!film.paused)resumeOnReturn=true;
-  film.pause()
- }else{
-  if(resumeOnReturn&&!away&&inWork()){
-   resumeOnReturn=false;playFilm()
-  }
-  bop.request();phone.request()
- }
+ if(document.hidden){stopSounds();pausePreviews()}
+ else{bop.request();phone.request()}
+ syncFilms()
 });
 
 function selectLabel(i){
@@ -265,30 +303,6 @@ for(const [i,b] of scanButtons.entries())b.onclick=()=>selectLabel(i);
 $('about-open').onclick=()=>{stopSounds();about.showModal()};
 about.onclose=()=>{bop.request();phone.request()};
 for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close();
-function navigateScene(dir){
- const sections=scenes[id];
- const at=sections.map(s=>$(s).getBoundingClientRect().top);
- let i=0;
- for(let j=1;j<at.length;j++)if(at[j]<=innerHeight*.34)i=j;
- const fragment=sections[(Math.max(i,0)+dir+sections.length)%sections.length];
- changeAddress(fragment,false);scrollToSection(fragment)
-}
-function swipe(area,fn){
- let point;
- area.addEventListener('touchstart',e=>{
-  // The archive index spans a full column. Keep horizontal swipes usable over its links.
-  const control=e.target.closest('button,video,input,a:not(#case-archive a)');
-  point=e.touches.length!==1||control?null:e.touches[0]
- },{passive:true});
- area.addEventListener('touchcancel',()=>{point=null},{passive:true});
- area.addEventListener('touchend',e=>{
-  if(!point)return;
-  const dx=e.changedTouches[0].clientX-point.clientX,dy=e.changedTouches[0].clientY-point.clientY;
-  if(Math.abs(dx)>64&&Math.abs(dy)<Math.abs(dx)*.6)fn(-Math.sign(dx));
-  point=null;
- },{passive:true})
-}
-swipe(work,navigateScene);
 function updateLobby(){
  const phoneY=beats[1].getBoundingClientRect().top;
  const archiveY=beats[2].getBoundingClientRect().top;
@@ -305,16 +319,7 @@ function updateLobby(){
 }
 function updateReading(){
  if(!inWork()){updateLobby();return}
- if(document.fullscreenElement||id!==0)return;
- const rect=film.getBoundingClientRect();
- const far=rect.bottom<rect.height*.18||rect.top>innerHeight-rect.height*.18;
- if(away===far)return;
- away=far;
- if(away){
-  resumeOnReturn=!film.paused;film.pause();cleanScreen(false)
- }else if(resumeOnReturn&&!document.hidden){
-  resumeOnReturn=false;playFilm()
- }
+ syncFilms()
 }
 addEventListener('scroll',updateReading,{passive:true});
 addEventListener('resize',updateReading);
@@ -337,10 +342,10 @@ document.addEventListener('keydown',e=>{
  }
  if(key==='m'){setSound(!muted);return}
  if(inWork()){
+  const video=films.find(inView);
   if(e.key==='Escape'){if(document.body.classList.contains('quiet'))cleanScreen();else returnHome()}
-  if(id===0&&key==='n'&&!away)cleanScreen();
-  if(direction&&e.target!==film){e.preventDefault();navigateScene(direction)}
-  if(id===0&&e.code==='Space'&&!native&&!away){e.preventDefault();if(film.paused)playFilm();else film.pause()}
+  if(video===film&&key==='n'&&!e.repeat)cleanScreen();
+  if(video&&e.code==='Space'&&!native&&!e.repeat){e.preventDefault();if(video.paused)playFilm(video);else video.pause()}
   return
  }
  if(e.key==='Escape'&&activeCall)endCall()

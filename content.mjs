@@ -7,74 +7,87 @@ export const lobby = {
   ],
   heading: ['早期作品与实验', 'Earlier Works &amp; Experiments'],
   intro: [
-    '这六项课设、混合现实实验和 48 小时 Game Jam 作品，有些做在两款展览游戏之前，有些做在两者之间。最早我在屏幕上调炸弹的抛物线、做多人联机，后来试着用塑料锤打铁，也给队友写了谱面和搭关工具。',
-    'I made these course prototypes, a mixed reality experiment and 48-hour game jam entries before and between the two exhibition games. I went from tuning bomb arcs and multiplayer networking to experimenting with physical input and writing tools for my teammates.'
+    '从扔炸弹到挥锤打铁，六个课设、混合现实实验和 Game Jam 作品按时间排在这里。',
+    'Six course projects, mixed reality experiments and game jam entries, from throwing bombs to hammering steel.'
   ]
 };
 export const title = ['收银员正在打碟', 'Bop Shop'];
 export const intro = [
-  ['纸箱底下藏着一个转盘。左手转箱子，右手握扫码枪，收银台就成了打碟台。', 'A turntable sits under a cardboard box. Your left hand spins the box. Your right holds a barcode scanner. The checkout counter becomes a DJ booth.'],
-  ['屏幕上亮起一个小人。把印着它的那一面转到跟前，踩着拍子扣下扳机。扫中了，小人就从箱子上跳进袋里。轮到星星，右手得伸出去，扫旁边那只纸袋。', 'A character lights up on screen. Find its face on the box, spin it toward you and pull the trigger on the beat. The character jumps into the bag. When the star appears, reach across the counter and scan the paper bag itself.'],
-  ['我想，玩音游时能进入心流，有一部分靠的是动作之间的流动性。右手扣扳机只用一瞬，左手却能把两拍连起来。红三角刚扫过，顺着转盘的惯性一带，下一面就到了跟前。', 'Part of what gets me into a flow state in rhythm games is how fluidly one movement leads into the next. My right hand only needs an instant to pull the trigger. My left hand connects the beats. As the scanner catches the red triangle, a nudge keeps the box turning and brings the next face into view.']
+  ['左手转动蛋糕转盘上的纸箱，右手握着超市扫码枪。屏幕上亮起哪个图案，就把贴着它的那一面转到跟前，踩着拍子扣下扳机。', 'Spin the cardboard box on a cake turntable with your left hand. Hold a supermarket scanner in your right. Turn the matching sticker toward you and pull the trigger on the beat.'],
+  ['轮到星星那一拍，右手得伸出去，扫旁边那只纸袋。选菜单、暂停、重来，也都用这把枪，全程不用碰键盘和鼠标。', 'When the star comes up, reach over and scan the paper bag. You can scan your way through the menus, pause and retry without ever touching a keyboard or mouse.']
 ];
-export const feel = [
-  ['玩《蔚蓝》的时候，光是让 Madeline 漫无目的地跑来跑去，我就很开心。', 'Sometimes I play Celeste just to run back and forth as Madeline. I’m perfectly happy going nowhere.'],
-  ['我喜欢她加速、急停时的手感，还有落地那一下的动画和声音。连暂停都让我印象很深。按下去，低通滤波让音乐一下子变得闷闷的。画面停了，我还觉得自己在那座山上。', 'I love how she builds up speed and how it looks and sounds when she lands. Even when I hit pause and a low-pass filter muffles the music, I still feel like I’m on that mountain.'],
-  ['我希望自己做的每个游戏，哪怕把目标和分数都拿掉，光是动一动也能这么舒服。Bop Shop 里，玩家握着一把真的扫码枪。稍微瞄偏就得重扫，或者每次扣下扳机，游戏回应的快慢都不一样，手上的节奏就断了。', 'I want the simplest action in every game I make to feel that good, even without a goal or a score. That matters even more when you’re holding a real scanner. Having to aim twice or getting a different delay with every squeeze can throw you off the beat.']
+export const loop = [
+  [['看提示','Read the Cue'],['看箱子上方的图案图标，盯着彩色包络线往箱子缩紧。','Check the shape icon above the box and watch the colored outline shrink onto the box.']],
+  [['转箱踩拍扫','Spin and Scan on Beat'],['左手把对应贴纸转到正前方，等包络线贴上箱子那一拍扣下扳机。','Turn the box until the right sticker faces you, then pull the trigger when the outline meets the box.']],
+  [['攒起欢呼人群','Build the Crowd'],['每扫中一拍，小人跳进纸袋里，收银台后的观众也越聚越多。','Each hit sends a character into the paper bag and adds dancers to the crowd behind the counter.']]
 ];
-export const design = {
-  origin: ['从扫条码发声，到翻箱子找码', 'From scanning sound to turning the box'],
-  inspiration: 'https://www.youtube.com/watch?v=bOfpQt4KFCc',
-  lead: [
-    '看完 ELECTRONICOS FANTASTICOS! 的 {video}，我也想拿扫码枪玩音乐。可做了两版，才发现我一直在琢磨扫到以后响什么，没想过扫之前手在干什么。',
-    'After watching ELECTRONICOS FANTASTICOS! play {video}, I wanted to make music with a scanner too. Two prototypes in, I realised I’d spent all my time on the sound after a scan. What were my hands doing before it?'
+export const levels = {
+  intro: ['前五章够展台上的人玩完一轮，排队的人也不用等太久。还想挑战的话，第六到十章的返场里，拍子更密，箱子还会假转。','Chapters 1 to 5 give booth visitors a complete run without holding up the line. Chapters 6 to 10, the Encore, add faster patterns and fake box turns.'],
+  shift: [
+    [['找拍子','Find the Beat'],['先连扫九次圆形，等三角形出现再学转箱。','Nine circles give you time to find the beat before the triangle asks you to turn.']],
+    [['跟住拍子','Hold the Beat'],['多了方块这一面，左手得提前动起来。','Square adds a third face. Start each turn a little earlier.']],
+    [['箱子和纸袋','Two Boxes'],['箱子上只扫圆形，看到星星就伸手去扫纸袋。','Back to circles on the box. Reach across to the bag for the star.']],
+    [['连扫两拍','Double Up'],['两层包络线相隔一拍收紧，在箱子和纸袋间连扫两次。','Two outlines close a beat apart for quick double scans on the box and bag.']],
+    [['完整轮班','Full Shift'],['四面和纸袋都用上了。屏幕里的箱子开始提前转向下一面。','All four faces and the bag come into play. The box turns early to show what’s next.']]
   ],
-  prototypes: [
-    ['第一版叫《条码钢琴》。我把琴键排成一长条连续的条码，玩家抽爵士大师卡、组牌、扫着弹。光是教和弦就够费劲了。换成鼠标划过琴键，居然也一样好玩。那我还要这把枪干嘛？', 'In Barcode Piano, I turned a keyboard into one long barcode. You built a deck of jazz masters and scanned across the keys to play. Teaching the chords took ages. Then I tried it with a mouse. It was just as much fun. Why bother with the scanner?'],
-    ['第二版《午夜补给站》里，玩家扫大、中、小三种商品，给顾客编一段节奏。有次我先写好谱面让人跟着扫，反倒比请人现场创作好玩得多。', 'In Midnight Shop, you scanned small, medium and large items to compose a rhythm for each customer. I wrote a pattern for people to play back and it felt much better than making one up on the spot. I kept the prewritten charts.']
+  trick: [
+    ['有一次，提示还没出来，屏幕里的箱子就转错了面。我跟着转了过去，赶在拍子落下前又拧了回来。救回这一拍挺好玩，我就把这个 bug 留到了返场。','Once, a bug made the box turn to the wrong face before the cue. I followed it, then spun back just in time. Saving that beat felt so good I kept the trick for the Encore.'],
+    ['用鼠标玩时，屏幕里的箱子归你转，骗不到你。手里有个真箱子，你就得自己拿主意，跟着转，还是等图标亮起来？','With a mouse you rotate the on-screen box yourself, so the trick only works with the scanner. With a real box under your hand, do you copy the turn or wait for the icon?']
   ],
-  images: [
-    ['proto-piano', ['第一代原型：扫连续条码弹爵士，因为换鼠标也能玩而砍掉', 'Prototype 1: a barcode-piano jazz game, cut because a mouse could replace the scanner']],
-    ['proto-midnight', ['第二代原型《午夜补给站》：扫小/中/大三种商品拼 1/2/4 拍节奏，之后转向预设谱面', 'Prototype 2 (Midnight Shop): scanning small, medium and large items to compose 1/2/4-beat rhythms before moving to prewritten charts']]
-  ],
-  questions: ['什么玩法非得用扫码枪？路过的人看一眼，能不能就看懂，也想上手？', 'What can you only play with a scanner? Could someone walking by get it at a glance and want a turn?'],
-  turn: ['我想起在超市自助结账时，光是把东西翻来翻去、找到条码、对准枪口，就占了我一半的工夫。我给纸箱四面各贴了一个码。左手一转，右手一扫，这游戏一下就对了。', 'I thought about the self-checkout. Half the job comes before the beep. You turn the groceries over, find the code and line it up with the scanner. I put a different code on each side of a box. One spin with my left hand, one scan with my right, and it clicked.'],
-  iterations: [
-    {
-      title: ['全程不碰键鼠，放弃方向键映射', 'Hands off the keyboard, no D-pad metaphor'],
-      body: [
-        ['最初试玩时，整局手里都握着扫码枪，唯独失败重来、暂停和选菜单得放下枪去碰键鼠，节奏一下就断了。我先改掉了所有只有一步的界面——重来、过章、通关，全部改成扫箱子上任意图案继续，再加一秒防误触，挡掉收尾时的惯性扫码。', 'In the first playtest, you held the scanner for the whole song—until retry, pause or the menu forced you to put it down and reach for a mouse. I fixed every single-step screen first: retry, chapter clear and the finale all became “scan any side to continue”, with a brief lockout to catch follow-through scans.'],
-        ['到了主菜单和暂停这类多选项界面，我下意识照搬了传统手柄逻辑：把箱面、纸袋和暂停贴分别映射成上、下、确认、返回，用来挪动光标。可拿到一把陌生外设，玩家根本记不住哪个形状代表「下」，拿扫码枪一格格移光标也格外别扭。', 'For multi-option screens like the menu and pause, my first instinct was a gamepad layout: map the faces, the bag and the pause sticker to up, down, confirm and back to move a cursor. On an unfamiliar device, nobody could remember which shape meant “down”, and nudging a highlight bar with a scanner felt painfully indirect.'],
-        ['回头一数，主菜单总共才四个选项，暂停页也只有三个，根本没必要模拟方向键。我干脆砍掉光标，把贴纸图标直接贴到对应选项旁边——看见哪个扫哪个，零学习成本，从开机到通关彻底告别键鼠。', 'Then I counted. The menu only had four options, and pause had three. There was no reason to fake a D-pad at all. I dropped the cursor and placed a sticker icon right next to each option—scan the shape you see, trigger that action straight away. From boot to finish, you never touch a keyboard or mouse.']
-      ]
-    },
-    {
-      title: ['删掉耦合的提示，统一成一句话', 'Cutting redundant cues down to one rule'],
-      body: [
-        ['我想让人从开工一口气玩到收摊，中间不插选关，重试和转场都尽量快。可节奏一快，画面里的两套提示就打起了架：黄色包络线往里收，上方图标还有三个点在倒数。两边都在报时，眼睛根本来不及两边看。', 'I wanted the whole shift to play in one run, with quick retries, short transitions and no level select along the way. At speed, two cues competed for attention: a yellow outline shrank around the box while three dots counted down above the icon. Both told you when to scan, and there was no time to watch both.'],
-        ['我干脆删掉三个点，让箱子跟着节拍轻轻弹。现在在展台只要一句话就能说清：<strong>「包络线贴到箱子就按」</strong>。', 'I took the dots out and gave the box a little bounce on each beat. Now I can explain the timing in one line: <strong>“Press when the envelope reaches the box.”</strong>']
-      ]
-    },
-    {
-      title: ['展台当场闪购的蛋糕转盘', 'A cake turntable ordered mid-exhibition'],
-      body: [
-        ['一开始我得挨个提醒玩家，左手边的箱子可以转。有个玩家问，底下垫个转盘呢？我当场打开美团闪购，下单了一个蛋糕转盘。', 'At first I had to tell people they could turn the box on their left. One player asked if I’d tried putting it on a spinning plate. I ordered a cake turntable through Meituan Flash Delivery right there at the booth.'],
-        ['同一个箱子，搁桌上谁也不敢乱动，搁转盘上就想拨一下。它替我教了第一步，手感还真有点像在搓唱片。', 'On the table, people hesitated to move the box. On the turntable, it begged for a spin. That took care of the first lesson, and now it even felt a little like scratching a record.']
-      ]
-    }
+  feints: [
+    [['建立信任','Build trust'],['第 5 到 7 章有 5 次提前转箱，每次都和下一拍的图标一致。慢慢地，左手就敢跟着转了。','In Chapters 5 to 7, all five early turns match the next cue. You learn to move before the icon appears.']],
+    [['打破习惯','Break the habit'],['第 8 到 10 章混入 9 次假转箱。跟错了，就得赶在拍子落下前转回来。','Chapters 8 to 10 slip in nine feints. Follow one and you have to spin back before the beat lands.']]
   ]
 };
+export const feel = [
+  ['玩《蔚蓝》的时候，光是让 Madeline 跑来跑去我就很开心。加速、急停，落地那一下的动画和声音，哪怕拿掉目标，我也想再跳一次。','Sometimes I play Celeste just to run back and forth as Madeline. The way she accelerates, stops short and lands makes me want to jump again, even with nowhere to go.'],
+  ['我想把这种手感留在两拍之间。右手扣扳机只用一瞬，左手却能顺着转盘的惯性，把下一面带到跟前。要是瞄偏一点就得按停箱子重扫，这点流动性就没了。','I wanted that feeling between beats. A squeeze takes an instant, but my left hand can ride the momentum of the turntable right into the next scan. If I have to stop the box and aim twice, that flow disappears.']
+];
+export const design = {
+  origin: ['创造性误用','Creative Misuse'],
+  inspiration: 'https://www.youtube.com/watch?v=bOfpQt4KFCc',
+  lead: [
+    '看和田永（Ei Wada）和 ELECTRONICOS FANTASTICOS! 演奏 {video} 时，扫过条纹，音乐就出来了。我也想拿扫码枪玩音乐。大家一上手就知道怎么握、往哪儿瞄，可谁会想到拿它打碟？',
+    'In {video}, Ei Wada and ELECTRONICOS FANTASTICOS! make music by scanning stripes. I liked the surprise of playing a checkout tool like an instrument. You already know how to hold it and where to aim.'
+  ],
+  turn: ['在超市自助结账，最费工夫的其实是「滴」之前那几下，翻过来，找到条码，对准枪口。我把条码贴到纸箱四面，试着把找码的动作也踩进拍子里。','At the self-checkout, half the work comes before the beep. You turn the groceries over, find the code and line up the scanner. I put a code on each side of a box to bring that search into the rhythm.'],
+  lenses: [
+    [['节奏天国','Rhythm Heaven Fever'],['跟着提示一问一答，左手转，右手扫。两次没过可以先跳过，最后再回来补这一关。','I split the call and response between two hands. Spin, then scan. After two failed attempts you can skip a stage and replay it at the finale.']],
+    [['太鼓达人','Taiko no Tatsujin'],['连击越长，观众跳得越起劲。重来时观众都还在，新手也能慢慢攒满一屋子人。','Streaks bring out livelier dances. The crowd stays through retries, so even a beginner can fill the room.']],
+    [['Pikuniku','Pikuniku'],['箱子转得再快，靠轮廓也能分清是哪一面。第一章里，小人咿咿呀呀地帮你数拍。','Simple silhouettes stay readable through a fast spin. Wordless chirps call out the beat in Chapter 1.']],
+    [['蔚蓝','Celeste'],['跑出平台边缘还能起跳。受这点宽容启发，我给早扫和晚扫都留了余地，第一关让人边试边学。','Coyote time inspired a little leeway for early and late scans. The opening teaches timing through play, without instructions.']]
+  ],
+  images: [
+    ['proto-piano',['条码钢琴','Barcode Piano'],['抽爵士大师卡，扫一排琴键弹和弦。教和弦花了好久，换鼠标划过琴键，居然也一样好玩。','You drew jazz cards and scanned a row of keys to play chords. The chords took ages to teach, and a mouse was just as much fun.']],
+    ['proto-midnight',['午夜补给站','Midnight Shop'],['小、中、大三种商品各占一、二、四拍。试玩时我写好一段节奏让大家跟着扫，反倒比现场即兴更受欢迎。','Small, medium and large items added one, two or four beats. In playtests people preferred following a pattern I wrote to improvising their own.']]
+  ],
+  iterations: [
+    {title:['看见哪个就扫哪个','Scan the menu'],body:[
+      ['失败重来还得放下枪去摸鼠标，我就把菜单全改成扫码操作。起初沿用手柄方向键，没人记得哪个图案代表「下」。主菜单才四项，干脆把贴纸图标直接放在选项旁。','Reaching for a mouse to retry broke the rhythm, so I moved every menu onto the scanner. Nobody remembered which shape meant “down” on my makeshift D-pad. With only four options, I could put a sticker icon next to each one.']
+    ]},
+    {title:['只看一条线','One cue for timing'],body:[
+      ['图标上方原来还有三个点倒数。慢的时候能看清，快起来就不知道该盯着点还是箱子。我删掉了三个点，展台上只用说一句「线贴到箱子就按」。','Three dots counted down above the icon. At speed, people had to choose between watching the dots and the box. I cut the dots. Now I just say, “Pull when the outline meets the box.”']
+    ]},
+    {title:['在展台下单的蛋糕转盘','A cake turntable at the booth'],body:[
+      ['纸箱直接搁在桌上，谁都不敢乱动。有位玩家问，底下垫个转盘呢？我当场下单了一个蛋糕转盘。还是那个箱子，放上去，路过的人就想伸手拨一下。','Nobody wanted to move a cardboard box sitting on the table. A visitor suggested putting it on a turntable, so I ordered one for cakes right there at the booth. Same box, but now people reached out to give it a spin.']
+    ]}
+  ]
+};
+export const hardware = [
+  [['光学传感器','Optical Sensor'],['漏扫时传回一帧原图，让游戏从局部条纹认出贴纸。','A missed scan sends a raw camera frame so the game can decode a partial barcode.']],
+  [['扳机与漏扫反馈','Trigger &amp; Fast Miss'],['把超时从 3 秒缩到 100 毫秒，打开漏扫通知。没扫中也能在这一拍得到回应。','I cut the timeout from 3 seconds to 100 ms and enabled miss signals so even a missed pull gets a response on beat.']],
+  [['扫码枪蜂鸣器','Scanner Buzzer'],['关掉开机声，扫码的「滴」也交给游戏播放，跟着音乐走。','I silenced the startup chime and let the game play the beep in time with the music.']],
+  [['USB 串口模式','USB Serial Mode'],['从模拟键盘切到 USB 串口，游戏就能给枪发指令，也能收图。','Switching from keyboard mode to USB serial lets the game send commands and receive camera frames.']]
+];
 export const music = {
-  lead: ['我想让人跟着鼓点晃，也能听清扫码的「滴」和小人落袋的「扑通」。', 'I wanted a beat you could nod to, with room for the beep and the thump of a landing.'],
+  lead: ['1974 年，超市收银台第一次扫出商品条码。我把店里的声音也放回了 70 年代。','The first supermarket barcode scan was in 1974. That gave me a decade for the sound of the shop.'],
   tracks: [
-    ['开场铺垫，弹跳合成贝斯与电钢', 'Bouncy synth bass &amp; electric piano'],
-    ['切分鼓点与律动推进', 'Tight funk pocket &amp; syncopated groove']
+    ['弹跳的合成贝斯与电钢','Bouncy synth bass and electric piano'],
+    ['切分鼓点','Syncopated drums']
   ],
   body: [
-    ['1974 年，超市收银台第一次扫出了商品条码。我把美术、界面和声音都定在了那个年代，想要一点 70 年代杂货店里轻松、诙谐的烟火气。', 'The first supermarket barcode scan happened in 1974. That gave me a decade for the art, the interface and the sound. I wanted the easy humour of a neighbourhood grocery store in the ’70s.'],
-    ['我用 Suno 生成了几版，挑了 120 BPM 的 Electro-Funk 和 Nu-Disco，带一点 Future Funk 的明亮劲儿。我没在编曲上花太多时间。挑的时候就听四四拍的鼓够不够清楚，弹跳的合成贝斯和切分的电钢和弦，玩完了还会不会在脑子里转。高频留一点空，扫码和小人的声音才冒得出来。', 'I generated tracks in Suno and picked a mix of Electro-Funk and Nu-Disco at 120 BPM, with a little of the brightness of Future Funk. I spent more time choosing than arranging. Could I follow the drums in 4/4? Did the springy synth bass and syncopated electric piano keep my head bobbing? I left room up top for the scanner and the characters.'],
-    ['我把更多时间花在了 29 条音效上。《节奏天国》里，出手和接住各有一下。我也把这两个落点拆开，借了点《Pikuniku》里短音的俏皮劲。', 'I spent more time on the 29 sound effects. In Rhythm Heaven, the throw and the catch each get a sound. I gave the jump and the landing their own accents, with a bit of the mischief I love in Pikuniku’s short chirps.'],
-    ['按暂停，磁带慢下来，停住。大厅音乐隔着 1,200 Hz 的低通滤波器，闷闷地响起来。继续时有半秒钟越转越快的倒带声，正好把你送回这一段的开头。', 'Hit pause and the tape slows to a stop. The lobby music comes through a 1,200 Hz low-pass filter, slightly muffled. Hit resume and a half-second rewind speeds up as the game winds back to the start of the phrase.']
+    ['我从 Suno 生成的几版里挑了 120 BPM 的 Electro-Funk 和 Nu-Disco。四四拍的鼓点得足够清楚，高频还要留点空，让扫码的「滴」冒出来。','I chose 120 BPM Electro-Funk and Nu-Disco tracks from a set I generated in Suno. I listened for a clear 4/4 pulse and enough space up top for the scanner beep.'],
+    ['29 条音效里，我花时间最多的是小人起跳和落袋这两下。像抛球和接球，扳机一扣，听见它跳起来，隔一下才听见纸袋里一声「扑通」。','Of the 29 effects, I spent the most time on the jump and the landing. They work like a throw and a catch. Pull the trigger and you hear the character spring off the box, then a soft thump as it lands in the bag.']
   ]
 };
 export const evolution = {
@@ -82,7 +95,7 @@ export const evolution = {
     {file: 'evo-v1', step: 'V1', title: ['单图形加短条码', 'Plain shape + short barcode'], body: ['一开始用的是标准短条码。枪凑近一点，或是箱子一斜，就容易漏读。', 'Started with a standard short barcode. Move close or tilt the box and it was easy to miss.']},
     {file: 'evo-v2', step: 'V2', title: ['一半图标，一半条码', 'Half icon, half barcode'], body: ['试过几轮配色和排版，选了左图标、右长条的版本，像张 70 年代的杂货贴。', 'After testing layouts and colours, I put the icon on the left and tall bars on the right like a ’70s grocery label.']},
     {file: 'evo-v3', step: 'V3', title: ['给图形加上表情', 'Adding character faces'], body: ['点上眼睛，几何图形就成了住在箱子里的小人，纸箱也从道具变成了角色。', 'A pair of eyes turned each geometric shape into a character living on the box.']},
-    {final: true, step: 'FINAL', title: ['六款加高重复条纹', 'Six tall repeated-bar stickers'], body: ['四面小人贴箱侧，星星贴纸袋，黑白暂停贴箱顶；条纹加高并横向重复五遍，大幅放宽瞄准。', 'Four characters for the box, star for the bag, pause on the lid—bars stretched tall and repeated five times for forgiving aim.']}
+    {final: true, step: 'FINAL', title: ['六款加高重复条纹', 'Six tall repeated-bar stickers'], body: ['条纹拉高，横向重复五遍。转箱时只要抓到其中一段，就有机会认出贴纸。', 'I stretched the bars taller and repeated them five times so even a glimpse could be enough to identify the sticker.']}
   ]
 };
 export const boxArchive = {
@@ -93,36 +106,25 @@ export const boxArchive = {
     ['下面两份原大印稿都按 100% 尺寸排版，可直接送印或在家打印复现同一套道具。', 'Both sheets are laid out at 100% print scale so the full box and sticker set can be reproduced directly.']
   ],
   files: [
-    ['print/labels-a4.pdf', ['六款贴纸 A4 彩印稿', 'Six stickers — A4 colour sheet'], 'labels-a4.pdf'],
-    ['print/white-transfer-a4.pdf', ['箱体白墨水晶贴 A4 专色稿', 'Box UV transfers — A4 white-ink sheet'], 'white-transfer-a4.pdf']
+    ['print/labels-a4.pdf', ['六款贴纸 A4 彩印稿', 'A4 colour sheet for six stickers'], 'labels-a4.pdf'],
+    ['print/white-transfer-a4.pdf', ['箱体白墨水晶贴 A4 专色稿', 'A4 white-ink UV transfers'], 'white-transfer-a4.pdf']
   ],
-  caption: ['A4 白墨专色转印原稿（三箱份，深底仅作网页预览）', 'A4 white-ink UV transfer sheet (three boxes; dark ground for screen preview)']
+  caption: ['A4 白墨专色转印原稿（三箱份，深底仅作网页预览）', 'A4 white-ink UV transfer sheet (three boxes, dark ground for screen preview)']
 };
 export const scanNotes = [
-  {
-    title: ['让左手接着转', 'Keeping the box in motion'],
-    body: [
-      ['最早我直接用扫码枪自带的条码识别。想把整条码收进镜头，右手得往后撤很远。箱子一转，哪怕只缺一截，也容易扫不出来。要是每次都得先按停箱子再瞄准，转盘就白加了。', 'My first prototype used the scanner’s built-in barcode reader. I had to pull my right hand way back to fit the entire code in view. As the box turned, losing even one end could spoil the scan. What was the point of a turntable if you had to stop it to aim?'],
-      ['我只需要区分六张贴纸，能不能只认局部？我给每张贴纸设计了一组独有的条纹，横着重复印五遍。枪读不出编号时，游戏就取回一张 160 × 120 的灰度图，沿几条线比对条纹的宽窄。瞄偏了，只拍到一角，也有机会认出是哪一张。', 'With just six stickers to tell apart, I figured a fragment might be enough. I designed a distinct pattern of bars for each sticker and repeated it five times across the label. When the scanner returns no code, the game takes a 160 × 120 grayscale frame and compares the widths of the bars along several lines. You can be off-centre and still get a read.']
-    ]
-  },
-  {
-    title: ['把没扫出来的那一枪留下来', 'Keeping the misses'],
-    body: [
-      ['展台上每次漏扫，我都让游戏存下枪拍到的画面。三天攒了 2,196 张。我挑出其中 172 张能从外形认出贴纸的，逐张标好答案，留着每次改完程序重放。', 'I saved a frame every time the scanner missed at the booth. In three days I had 2,196. I labelled 172 where I could tell the sticker by sight and replayed them after each change.'],
-      ['有些图里条纹很清楚，一斜过来却近宽远窄。我先顺着倾角找条纹，校正透视和局部明暗，再用整张图复核。我用同一批 92,400 张模拟压力图比较三版的读对率，又拿 37,200 张常规图复测。', 'Even in sharp shots, a tilt made the near bars look wider. I followed the angle, corrected for perspective and uneven light, then checked the match against the whole frame. I compared the percentage of correct reads on the same 92,400 simulated stress frames, then checked each version against a standard set of 37,200.']
-    ]
-  },
-  {
-    title: ['判分和反馈，我分开调', 'Scoring and feedback'],
-    body: [
-      ['图难认，不能算玩家慢了。扫码枪一报漏读，游戏就记下音乐播到了哪儿。等后台认出贴纸，再按记下的时间判分。', 'A tricky scan shouldn’t cost you a beat. When the scanner reports a missed read, I save the song position. Once the game identifies the sticker in the background, it scores the hit against that saved time.'],
-      ['可要是小人一会儿跳得早，一会儿跳得晚，就算每拍都得了分，手上还是觉得别扭。我让识别得快的那几枪稍等一下，尽量让扣扳机到小人跳起、音效响起的间隔保持一致。', 'Even when the score was right, the jump felt off if the timing changed from beat to beat. I held the faster reads back a little so the jump and its sound would follow each pull of the trigger more consistently.']
-    ]
-  }
+  {title:['只拍到一角，能认出来吗？','How much of a code is enough?'],body:[
+    ['要把整条码收进镜头，右手得往后撤很远，箱子一转还是容易漏读。只要能分清这六张贴纸，能不能看一小段就认出来？','I had to pull my hand way back to fit the whole barcode in view. Even then, a turn could cut off one end. With just six stickers to tell apart, could I get by with a fragment?'],
+    ['我给每张贴纸设计了不同的条纹。枪读不出编号时，电脑就从 160 × 120 的灰度图里找出几行条纹，比对每一根的宽窄。','I gave each sticker a distinct pattern. When the scanner returns no number, the computer compares bar widths along several lines of the 160 × 120 grayscale frame.']
+  ]},
+  {title:['把漏扫留下来','Replaying missed scans'],body:[
+    ['三天展览存下 2,196 张漏扫图。我挑出能凭外形认出的 172 张，逐张标好答案。斜着拍，条纹会近宽远窄。我顺着倾角找条纹，校正透视和明暗，再用整张图复核。这 172 张里，最后找回了 163 张。','I saved 2,196 misses over three days and labelled the 172 stickers I could identify by sight. At an angle, the near bars looked wider. I followed the tilt, corrected for perspective and light, then checked the match against the full frame. That recovered 163 of the 172 labelled misses.']
+  ]},
+  {title:['判分和反馈分开调','Scoring and feedback'],body:[
+    ['图难认，不能算玩家慢了。我在枪报漏读时记下音乐的位置，等认出贴纸再按那个时间判分。读得快的那几枪稍等一下，让小人每次都在扣扳机后差不多同一刻跳起。','A difficult image shouldn’t cost you a beat. I score against the song position saved when the scanner reported the miss. I hold faster reads back a little so the jump and its sound follow each trigger pull by a consistent interval.']
+  ]}
 ];
 export const replay = {
-  caption: ['92,400 张斜拍、反光与大幅偏移压力测试', '92,400 stress frames — tilt, glare &amp; heavy offset'],
+  caption: ['同一批 92,400 张模拟压力图的读对率', 'Correct reads on the same 92,400 simulated stress frames'],
   passes: [
     ['44.6%', ['初版局部识别', 'Initial decoder']],
     ['75.1%', ['倾角、透视与明暗校正', 'Tilt, perspective &amp; light']],
@@ -144,9 +146,10 @@ export const observations = [
   ['右图这一拍，谱面要的是红三角，镜头对着的却是暂停键。识别时我只让程序看图，不拿谱面猜答案。', 'In the shot on the right, the chart called for a red triangle but the scanner was pointing at pause. The decoder only sees the image. It never gets to peek at the chart.']
 ];
 export const chapters = {
-  story: {name: ['转一面，扫一拍', 'Spin, then scan'], body: intro},
-  design: {name: ['玩法怎么长出来的', 'How the gameplay took shape']},
-  scanner: {name: ['扫码枪看见了什么？', 'What the scanner sees']},
+  story: {name: ['怎么玩', 'How to Play'], body: intro},
+  levels: {name: ['关卡与欺骗','Levels &amp; Deception']},
+  design: {name: ['灵感、参考与迭代', 'Inspiration and Iteration']},
+  scanner: {name: ['硬件重配与残码识别', 'Hardware &amp; Partial Decoding']},
   sound: {name: ['声音与配乐', 'Music &amp; sound']},
   stickers: {name: ['贴纸与纸箱', 'Stickers &amp; box']},
   references: {name: ['参考图板', 'Visual references'], body: [
@@ -181,7 +184,7 @@ export const puc = {
     ['这是一款五人合作的实体外设叙事解谜游戏，先后在 ChinaJoy 2026、北京机核 BOOOM 和上海漕河泾展出。我在课程原型后期作为程序加入团队，接手日常玩法更新后，把重心放在了展会稳定性和电话机硬件的彻底重写上。', 'Por Una Cabeza is a five-person physical-controller mystery shown at ChinaJoy 2026, Gcores BOOOM in Beijing and Caohejing in Shanghai. I joined as a programmer late in the course prototype, took over ongoing gameplay updates, and then focused on making the build and hardware survive multi-day exhibitions.'],
     ['把展机搬到现场，才发现桌上跑得通的原型和能连转三天的机器完全是两回事。下面记录了我去掉 SD 卡、改写串口实时音频流、自研双层载板，以及拆分重构整套工程工具链的过程。', 'Taking a desk prototype onto an exhibition floor exposes every weak joint. What follows covers dropping the SD card, streaming audio live over USB serial, designing a two-layer carrier board, and splitting the Unity codebase into a maintainable pipeline.']
   ],
-  trailer: ['在 B 站观看早期课程 PV', 'Watch early course trailer on Bilibili'],
+  trailer: ['课程早期原型宣传片（拍摄于我加入并重构硬件与代码之前），用于展示核心拨号与叙事氛围','Early course-prototype trailer recorded before I joined to rebuild the hardware and codebase, shown for dialing flow and tone'],
   booth: ['北京机核 BOOOM 展台实拍，老式电话机与开场界面', 'The telephone and opening screen at Gcores BOOOM in Beijing'],
   scene: {
     caption: ['1975 年布宜诺斯艾利斯的深夜报社桌面，电话、稿纸与打字机', 'A 1975 Buenos Aires newsroom desk at night: telephone, proofs and typewriter'],
@@ -307,12 +310,17 @@ export const archive = {
   ],
   items: [
     {
-      id: 'arc-rising-ground', date: '2024.03', title: 'Rising Ground', image: 'arc-rising-ground', size: [1256, 706],
+      id: 'arc-rising-ground', date: '2024/03', title: 'Rising Ground',
+      shots: [
+        ['arc-rising-ground',1256,706,'投掷轨迹与道具','Bomb arc and pickups'],
+        ['arc-rg-02',1256,706,'爆炸与击退','Blast and knockback'],
+        ['arc-rg-03',1256,706,'塌陷的地形','Collapsing terrain']
+      ],
       meta: ['个人课设原型，Unity 与物理', 'Solo prototype, Unity physics'],
       caption: ['体素破坏地形、炸弹抛物线与场内敌人、治疗和道具', 'Destructible voxel terrain with bomb arc, enemies, healing pickups and gear'],
       body: [
-        ['最早一批 Unity 练手项目之一。整块场地由上千个独立方块拼出，玩家扔出两种炸弹炸塌地形、借爆炸冲击和道具在不断塌陷的岛上立足。', 'One of my earliest Unity prototypes. The arena is built from over a thousand individual cubes that break apart under two bomb types, turning the shrinking island into a physics platformer.'],
-        ['这个项目主要把基础物理手感摸了一遍：网格地形批量生成与局部销毁、爆炸范围受力计算、实时抛物线落点预测，以及人物钻进深坑后的镜头遮挡处理。', 'It was my first pass at core gameplay feel: grid generation and destruction, explosion impulse math, live throw trajectory previews and camera occlusion handling inside deep craters.']
+        ['我把上千个方块拼成一座岛。扔出去的两种炸弹都能炸掉一块地形，爆炸的冲力也能把人掀出去。','I built an island out of more than a thousand cubes. Two kinds of bombs blast holes in the ground and knock players off their feet.'],
+        ['扔之前要能看清落点，掉进坑里还要能看见自己。我做了抛物线预览、爆炸受力和坑内的镜头遮挡处理。','I worked on throw previews and blast forces, then adjusted the camera so you could still see yourself at the bottom of a crater.']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1458ce7EHh', ['B 站演示', 'Bilibili demo']],
@@ -320,12 +328,17 @@ export const archive = {
       ]
     },
     {
-      id: 'arc-mana-mingle', date: '2024.06', title: 'Mana Mingle', image: 'arc-mana-mingle', size: [676, 380],
+      id: 'arc-mana-mingle', date: '2024/06', title: 'Mana Mingle',
+      shots: [
+        ['arc-mana-mingle',676,380,'庭院里的法术对战','Courtyard spell duel'],
+        ['arc-mm-02',569,320,'俯瞰场地','Arena from above'],
+        ['arc-mm-03',569,320,'第一人称视角','First-person view']
+      ],
       meta: ['课程合作原型，多人联机', 'Course prototype, multiplayer'],
       caption: ['第一人称法术对战庭院场景与小地图界面', 'First-person spell arena with HUD and minimap'],
       body: [
-        ['用 Unity Netcode for GameObjects 做的第一人称多人法术对战原型。玩家选定阵营进入同一座庭院，消耗法力值释放不同弹道技能互相对抗。', 'A first-person multiplayer spell-duel prototype built on Unity Netcode for GameObjects. Players join a shared courtyard and trade projectile spells around a mana resource.'],
-        ['这是我第一次认真考虑代码扩展性：把法术配置、投射物行为和伤害结算拆成独立模块，通过 ScriptableObject 配置新技能，顺手写了 Unity 编辑器脚本自动补齐碰撞体并统一预制体结构。', 'This was my first attempt at extensible architecture: splitting spells, projectiles and damage handling into decoupled components driven by ScriptableObjects, backed by a Unity editor script that generates colliders and keeps prefabs consistent.']
+        ['两队玩家进入同一座庭院，消耗法力，朝对方发射弹道各异的法术。我们用 Unity Netcode for GameObjects 做了联机。','Two teams enter the same courtyard and spend mana on spells with different trajectories. We used Unity Netcode for GameObjects for multiplayer.'],
+        ['我把法术参数、弹道和伤害结算拆开。加新法术时，填好 ScriptableObject，编辑器脚本就会给预制体补上碰撞体。','I separated spell settings, projectile behaviour and damage. To add a spell I could fill in a ScriptableObject and let an editor script set up the prefab colliders.']
       ],
       links: [
         ['https://www.bilibili.com/video/BV16t8ceBEbo', ['B 站演示', 'Bilibili demo']],
@@ -333,46 +346,73 @@ export const archive = {
       ]
     },
     {
-      id: 'arc-env-secrets', date: '2025.12', title: 'Env Secrets', image: 'arc-env-secrets', size: [1440, 810],
+      id: 'arc-env-secrets', date: '2025/12', title: 'Env Secrets',
+      shots: [
+        ['arc-env-secrets',1440,810,'重金属水母标本卡','Heavy Metals specimen card'],
+        ['arc-es-02',1184,666,'抛出钓线','Casting the line'],
+        ['arc-es-03',1184,666,'钓起水母','Reeling in a jellyfish'],
+        ['arc-es-04',1184,666,'展柜里的海水','Seawater in the display case']
+      ],
       meta: ['HoloLens 混合现实，国青杯三等奖', 'HoloLens MR, National Youth Cup 3rd Prize'],
       caption: ['左上为展厅实拍，主画面为 HoloLens 视角下的亚克力展柜、虚拟钓竿与重金属水母标本卡', 'Gallery view at top left with the HoloLens view of the acrylic vitrine, virtual fishing rod and Heavy Metals specimen card'],
       body: [
-        ['第一次彻底离开键鼠和平面显示器。展厅展柜里放着一只普通塑料瓶，戴上 HoloLens 对准标签后，Vuforia 会在真实亚克力盒里叠出一缸浑浊海水和游动的水母。', 'My first project away from keyboards and flat monitors. A real acrylic case holds an ordinary plastic bottle; through HoloLens, Vuforia anchors murky water and swimming jellyfish inside the box.'],
-        ['我负责 MRTK 手部追踪驱动的虚拟钓竿、绳索抛投物理，以及收集双酚 A、邻苯二甲酸酯和重金属三类污染水母后的标本卡片与水体渐清反馈。也是从这里开始，我发现自己更着迷让真实物件直接参与交互。', 'I implemented the MRTK hand-tracked fishing rod, rope physics for casting and retrieval, specimen cards for three marine pollutants and the water clearing as they are removed. It sparked my interest in bringing physical objects directly into play.']
+        ['展柜里只放了一只塑料瓶。戴上 HoloLens 看向标签，Vuforia 就把一缸浑水和水母叠在真实的亚克力盒里。','The acrylic case holds a single plastic bottle. Look at the label through HoloLens and Vuforia fills the case with murky water and jellyfish.'],
+        ['我用 MRTK 手部追踪做了钓竿和抛线。钓起代表污染物的水母，就能翻看我做的标本卡，水也会一点点变清。','I built the fishing rod with MRTK hand tracking, simulated the line and made the specimen cards. Each catch identifies a pollutant and clears a little more of the water.']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1DkNN62EUF', ['B 站演示', 'Bilibili demo']]
       ]
     },
     {
-      id: 'arc-exit-code', date: '2026.01', title: 'Exit Code: 1', image: 'arc-exit-code', size: [1120, 630],
+      id: 'arc-exit-code', date: '2026/01', title: 'Exit Code: 1',
+      cover: true,
+      shots: [
+        ['arc-exit-code-cover',1120,630,'封面海报','Cover'],
+        ['arc-exit-code',1120,630,'对话窗口与雷达','Chat windows and radar'],
+        ['arc-ec-02',1107,623,'入侵模式','Intrusion mode'],
+        ['arc-ec-03',1120,630,'工作桌面','Desktop']
+      ],
       meta: ['Global Game Jam 2026，48 小时合作', 'Global Game Jam 2026, 48-hour team entry'],
       caption: ['复古桌面上的多窗口对话、记事本线索与监工雷达', 'Retro desktop workspace with chat windows, notepad clues and patrol radar'],
       body: [
-        ['在 2026 年 Global Game Jam 四十八小时里完成的作品，也是我和《一步之遥》美术的第一次合作。玩家被困在电诈园区的旧电脑前，要在装作正常聊天的客服模式与偷偷入侵系统的黑客模式之间来回切换。', 'Built in 48 hours for Global Game Jam 2026, and my first collaboration with the artist behind Por Una Cabeza. Trapped at an old workstation, you flip between a cover chat job and a hacking mode while dodging a patrolling supervisor.'],
-        ['核心潜行小游戏借鉴了《星露谷物语》的钓鱼判定思路，我主要负责多窗口拖拽对话、监工雷达预警、多结局分支以及大量美术预制体和界面的快速整合。', 'The hacking minigame borrows its tension bar from Stardew Valley fishing. I handled the draggable chat windows, patrol radar warnings, branching endings and rapid integration of art prefabs under a tight jam deadline.']
+        ['被困在电诈园区，你一边装作客服聊天，一边偷偷入侵系统。雷达上监工一靠近，就得赶紧切回去。','Trapped in a scam compound, you sneak into the system between customer service chats. When the supervisor nears you on the radar, switch back to work.'],
+        ['这是我和《一步之遥》美术第一次合作。我做了可拖动的聊天窗口、监工雷达和多结局分支，也负责把美术资源装进界面。','This was my first jam with the artist behind Por Una Cabeza. I built the draggable chat windows, patrol radar and branching endings, and integrated the artwork into the interface.']
       ],
       links: [
         ['https://globalgamejam.org/games/2026/exit-code1yichangtuichu-0', ['Global Game Jam 页面', 'Global Game Jam page']]
       ]
     },
     {
-      id: 'arc-forge', date: '2026.03 – 06', title: 'Forge', image: 'arc-forge', size: [1440, 810],
+      id: 'arc-forge', date: '2026/03 – 06', title: 'Forge',
+      cover: true,
+      shots: [
+        ['arc-forge',1440,810,'封面海报','Cover'],
+        ['arc-forge-02',1280,720,'铁砧上的精准敲击','Perfect strike at the anvil'],
+        ['arc-forge-03',1280,720,'锻造工作台','Forging workbench'],
+        ['arc-forge-04',1280,720,'采矿地图','Mining map']
+      ],
       meta: ['实体敲击节奏游戏，国青杯一等奖', 'Physical rhythm game, National Youth Cup 1st Prize'],
-      caption: ['铁匠铺开场场景，高音与低音谱号拼出的 Forge 招牌', 'Blacksmith workshop title screen, with treble and bass clefs forming the Forge sign'],
+      caption: ['跟着节奏落锤，把钢坯一点点锻成剑', 'Hammer a billet into a blade in time with the music'],
       body: [
-        ['四人合作的打铁节奏游戏，也是我第一次尝试把物理外设和音游结合起来。队友负责塑料锤上的颜色标记追踪与压力传感器，我负责五轨 JSON 谱面引擎、浏览器端可视化谱面编辑器，以及铁砧上的核心锻造表现。', 'A four-person blacksmithing rhythm game and my first attempt at pairing a physical input with a rhythm engine. Teammates built the camera tracking and pressure-sensor pad while I built the five-lane JSON chart engine, a browser chart editor and the forging visuals.'],
-        ['最花心思的是不靠美术手做 BlendShape 的实时顶点形变：程序自动裁出任意武器网格的刃部，把归一化顶点投影到带倒角的立方体表面生成同拓扑钢坯，再随敲击准确率沿刃轴以滑窗 SmoothStep 渐进锻出剑形，配合局部受击发热与菲涅尔透明教练锤着色器。那次外设做得还很粗糙，但踩过的节奏手感、谱面工具和物理延迟坑，后来都直接用在了 Bop Shop 上。', 'The technical highlight was real-time vertex mesh morphing without authored blend shapes. Code isolates the blade of any target weapon, projects its normalized vertices onto a beveled cube surface to build a matching steel ingot, then sweeps vertices into the final blade along the axis as accuracy climbs, paired with a local hit-glow shader and a Fresnel ghost-hammer guide. The prototype hardware was rough, yet the lessons on chart tooling and input feel carried straight into Bop Shop.']
+        ['四个人做的打铁音游。队友用摄像头追踪塑料锤，用压力传感器感知敲击。我做了五轨谱面引擎、网页谱面编辑器和铁砧上的锻造表现。','Four of us made a rhythm game about blacksmithing. My teammates tracked a plastic hammer with a camera and sensed strikes with a pressure pad. I built the five-lane chart engine, browser editor and forging visuals.'],
+        ['我从剑刃的网格反推一块钢坯，让两者的顶点一一对应。锤子落在哪儿，哪儿就发热。踩拍越准，剑形就锻得越完整。','I mapped the vertices of each blade onto a steel billet. The metal heats where you strike, and the more precisely you keep time, the more of the blade takes shape.']
       ],
       links: []
     },
     {
-      id: 'arc-unmoored', date: '2026.07 – 11', title: 'Unmoored', image: 'arc-unmoored', size: [1440, 810],
+      id: 'arc-unmoored', date: '2026/07 – 11', title: 'Unmoored',
+      cover: true,
+      shots: [
+        ['arc-unmoored',1440,810,'封面海报','Cover'],
+        ['arc-unmoored-02',1280,720,'双人摆荡','Tethered swing'],
+        ['arc-unmoored-03',1280,720,'涨潮时的支点','Anchor above the tide'],
+        ['arc-unmoored-04',1280,720,'木桥与开关','Bridge and switches']
+      ],
       meta: ['CiGA Game Jam 2026，48 小时与赛后打磨', 'CiGA Game Jam 2026, 48-hour build and post-jam polish'],
-      caption: ['沉没废墟与水面反射开场画面', 'Opening frame over flooded ruins and water reflections'],
+      caption: ['赶在水面升起前，借队友的绳子荡过缺口', 'Swing across a gap before the tide catches up'],
       body: [
-        ['三人队四十八小时完成的双人合作爬塔游戏，核心绳索机制受《面包和年糕》启发：两只拴在一起的小动物轮流把自己固定在墙面或边缘当支点，让队友借绳子荡过缺口。', 'A three-person, 48-hour co-op climbing game inspired by Bread & Fred. Two tethered creatures take turns anchoring themselves to ledges and walls so their partner can swing across the gap.'],
-        ['相比早期的 Jam 赶工，这次我从头搭了静态 EventBus 与 ScriptableObject 参数体系，写好九套独立机关组件和给关卡策划用的独立搭关规格书与绳长辅助工具，让三个人能并行装配关卡。赛后又陆续修掉了移动平台带人滑落、碎裂平台跨命残留计时器和重生缩放干扰物理等边界问题。', 'Compared with earlier jam rushes, I structured the codebase around a static EventBus and ScriptableObject tuning, built nine modular level contraptions and wrote a blockout spec with rope-span editor guides so our level designer could work independently. After the jam, I kept fixing real edge cases including moving-platform carry, stale timers on crumbling tiles across lives and respawn scale interference.']
+        ['两只小动物拴在同一根绳上。一只抓住墙面当支点，另一只借力荡过去，再交换位置。我们三个人花了 48 小时做出第一版。','Two creatures share a rope. One grips a wall so the other can swing across, then they trade places. Three of us built the first version in 48 hours.'],
+        ['我写了九套机关组件，给关卡策划做了量绳长的工具。赛后又修了移动平台带人滑落、碎裂平台重生后沿用上次计时等问题。','I built nine modular obstacles and a rope-length guide for our level designer. After the jam I fixed sliding on moving platforms and timers that carried over when crumbling tiles respawned.']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1GMNu64EKA/', ['B 站 PV', 'Bilibili PV']],

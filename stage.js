@@ -9,7 +9,7 @@ const callButton=$('phone-call');
 const paper='#f6f6f3';
 const bands=['beep','bag_catch','folk_scan','star_short'];
 const samples={};
-let muted=false,activeCall=false;
+let muted=false,activeCall=false,lingerTimer;
 for(const key of [...bands,'ring','voice']){
  const clip=samples[key]=new Audio();
  clip.preload='none';clip.src='media/'+key+'.wav';
@@ -17,6 +17,7 @@ for(const key of [...bands,'ring','voice']){
 }
 function sound(key){
  if(muted||document.hidden||lobby.hidden)return;
+ pauseFilms();pausePreviews();
  const clip=samples[key];
  clip.currentTime=0;
  clip.play().catch(error=>{if(key==='voice'&&error.name!=='AbortError')endCall()})
@@ -25,11 +26,12 @@ function stageText(){
  const label=activeCall?choose('挂断','Hang up'):choose('接听','Pick up');
  callButton.querySelector('span').textContent=label;
  callButton.setAttribute('aria-pressed',String(activeCall));
+ $('call-line').hidden=!activeCall;
  const canvas=$('stage-phone');
  canvas.setAttribute('aria-label',activeCall?label:en()?canvas.dataset.en:canvas.dataset.zh)
 }
 function endCall(){
- activeCall=false;
+ clearTimeout(lingerTimer);activeCall=false;
  samples.voice.pause();samples.ring.pause();
  stageText();phone.request()
 }
@@ -44,7 +46,9 @@ function pickup(){
  activeCall=true;sound('voice');stageText();phone.request()
 }
 callButton.onclick=pickup;
-samples.voice.onended=endCall;
+samples.voice.onended=()=>{
+ if(activeCall&&samples.voice.ended)lingerTimer=setTimeout(endCall,1300)
+};
 
 // Build reusable lines of outlines. Each control point is projected into the quadrilateral.
 const typeCache=new Map();
@@ -77,15 +81,24 @@ function createStage(canvas,isPhone){
    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   }
   portrait=w/h<.93;
-  center=h*((isPhone||portrait) ? .47 : .5);
   const foot=toy.nextElementSibling.offsetTop;
   const rail=lobby.querySelector('.lobby-head').offsetHeight;
-  // Reserve space for the tilted type at both extremes of the handset's travel.
-  s=portrait?Math.min(w/718,(h-181)/959):Math.min(w/1530,(h-106)/757);
-  if(isPhone)s=Math.min(s,(foot-center-23)/(portrait?426:371),(center-rail-12)/342);
-  s=Math.max(.11,s);
-  scan=portrait?{x:-300,y:en()?-254:-168,a:en()?390:402,b:en()?215:190}:
-    {x:-618,y:-181,a:en()?680:617,b:en()?222:209};
+  const bottom=foot-(isPhone&&w<=1080?56:14);
+  const top=rail+12;
+  // Fit both extremes of the scanner travel, or the whole ringing phone
+  // and type group, into the space between the two HTML control bands.
+  const span=isPhone?(portrait?(en()?1200:1070):660):(portrait?816:754);
+  s=Math.max(.1,Math.min(w/(portrait?748:1530),(bottom-top)/span,isPhone?1.45:1.12));
+  center=(top+bottom)/2-(isPhone||portrait?0:50*s);
+  scan=portrait?{x:-337,y:en()?-246:-223,a:350,b:en()?158:166}:
+    {x:-643,y:-181,a:en()?680:617,b:en()?222:209};
+  if(!isPhone){
+   const handle=toy.querySelector('.handle');
+   handle.style.left=(w/2+(portrait?144:387)*s)+'px';
+   handle.style.top=(center+(portrait?-119:-31)*s)+'px';
+   handle.style.width=(portrait?166:271)*s+'px';
+   handle.style.height=(portrait?209:240)*s+'px'
+  }
   request()
  }
 
@@ -108,25 +121,12 @@ function createStage(canvas,isPhone){
  }
  function straight(text,x,y,a,b){row(text,x,y,x+a,y,x+a,y+b,x,y+b)}
 
- function device(side,x,y,size){
-  const left=side==='left';
-  if(!image.naturalWidth)return;
-  ctx.save();
-  ctx.shadowColor='rgba(255,255,255,.48)';ctx.shadowBlur=2.2*dpr;
-  const height=size*image.naturalHeight/image.naturalWidth;
-  ctx.drawImage(image,x,y,size,height);ctx.restore();
-  // Keep the far end of the arm off screen on wide monitors.
-  const edge= w/(2*s)+130, segment=.19*size;
-  for(let d=0;d<edge-(left?-x:x+size);d+=segment){
-   ctx.save();
-   ctx.translate(left?x-d:x+size+d,y);
-   ctx.scale(left?-1:1,1);
-   ctx.beginPath();ctx.rect(-.6,0,segment+1,height);ctx.clip();
-   const backwards=(Math.round(d/segment)%2===0)!==left;
-   if(backwards){ctx.translate(segment,0);ctx.scale(-1,1)}
-   ctx.drawImage(image,left?0:segment-size,0,size,height);
-   ctx.restore()
-  }
+ function glow(x,y,radius,power){
+  const light=ctx.createRadialGradient(x,y,0,x,y,radius);
+  light.addColorStop(0,'rgba(255,154,72,'+power+')');
+  light.addColorStop(.32,'rgba(255,45,5,'+power*.68+')');
+  light.addColorStop(1,'rgba(255,27,0,0)');
+  ctx.fillStyle=light;ctx.fillRect(x-radius,y-radius,radius*2,radius*2)
  }
 
  function scanner(p,pulse){
@@ -134,18 +134,19 @@ function createStage(canvas,isPhone){
   const beam=y+b*p;
   if(en()){
    if(portrait){
-    straight('WHAT IF A',x,-395,546,111);
-    straight('SCANNER',x,-19,390,93);
-    straight('WERE AN',x,95,413,93);
-    straight('INSTRUMENT?',x,207,610,118)
+    straight('WHAT IF A',x,-381,374,109);
+    straight('SCANNER',x,-66,351,93);
+    straight('WERE AN',x,51,359,96);
+    straight('INSTRUMENT?',x,175,675,138)
    }else{
     straight('WHAT IF A',x,-280,425,82);
     straight('SCANNER WERE',x,57,734,87);
     straight('AN INSTRUMENT?',x,158,808,91)
    }
   }else if(portrait){
-   straight('如果把',x-3,-317,361,121);
-   straight('当成乐器？',x-2,52,560,117)
+   straight('如果把',x-3,-377,366,129);
+   straight('当成',x-2,-30,292,145);
+   straight('乐器？',x-2,144,510,170)
   }else{
    straight('如果把',x-6,-305,332,115);
    straight('当成乐器？',x-3,51,719,149)
@@ -160,31 +161,47 @@ function createStage(canvas,isPhone){
    ctx.fillRect(x+ix*unit,y-1,gap*unit,b+2);ix+=gap+1+(n*3+Math.floor(n/5))%4
   }
   ctx.restore();
-  let width=portrait?430:810;
-  const origin=x+a+(portrait?10:11)+(portrait?0:clamp((p-.56)*3)*72);
-  device('right',origin-width*.012,beam-width*.16,width);
-  const hit=origin+width*.077;
-  ctx.save();ctx.shadowColor='#ff1400';ctx.shadowBlur=(13+18*pulse)*s*dpr;ctx.fillStyle='#ff1906';
+  // Mouth of the glass at the left contour, measured on the 1280 × 1151 matte.
+  const nozzleU=9/1280,nozzleV=280/1151;
+  const drawW=portrait?326:568,drawH=drawW*1151/1280;
+  const beamX=portrait?43:(en()?194:118);
+  if(image.naturalWidth)ctx.drawImage(image,beamX-nozzleU*drawW,beam-nozzleV*drawH,drawW,drawH);
+  ctx.save();
+  ctx.beginPath();ctx.rect(x-42,beam-54,beamX-x+42,108);ctx.clip();
+  ctx.shadowColor='#ff1400';ctx.shadowBlur=(13+18*pulse)*s*dpr;ctx.fillStyle='#ff1906';
   const outer=4.3+6*pulse,inner=1.3+2*pulse;
-  ctx.fillRect(x,beam-outer/2,hit-x,outer);
+  ctx.fillRect(x,beam-outer/2,beamX-x,outer);
   ctx.shadowBlur=6*s*dpr;ctx.fillStyle='#fff2da';
-  ctx.fillRect(x,beam-inner/2,hit-x,inner);ctx.restore();
+  ctx.fillRect(x,beam-inner/2,beamX-x,inner);ctx.restore();
+  glow(beamX,beam,17+10*pulse,.84)
  }
 
  function handset(p,k,time,ring,speak){
-  let energy=ring*Math.sin(time*.067);
-  let lift=(p-.54)*52+energy*4-k*48;
-  let swing=(p-.54)*.085+k*.055;
-  let phoneSize=portrait?430:623;
-  let pivotX=portrait?-209:-359,pivotY=(portrait?-125:-162)+lift;
-  ctx.save();ctx.translate(pivotX,pivotY);ctx.rotate(swing);
-  device('left',-phoneSize*.903,-phoneSize*.171,phoneSize);
+  const size=portrait?472:476,high=size*1005/1400;
+  const left=portrait?-267:-719,top=portrait?(en()?-568:-503):-158;
+  const shake=ring*2.5;
+  // The base, earpiece and lamp share a single local coordinate system.
+  ctx.save();
+  ctx.translate(left+size/2+shake*Math.sin(time*.073),top+high/2-6*k+shake*Math.cos(time*.095));
+  ctx.rotate(-.018*k);ctx.scale(1+.03*k,1+.03*k);
+  ctx.translate(-size/2,-high/2);
+  if(image.naturalWidth){
+   ctx.drawImage(image,0,0,size,high);
+   const ledU=608.28/1400,ledV=226.8/1005;
+   const light=k*.84+ring*.94;
+   if(light>0)glow(ledU*size,ledV*high,28+16*light,light)
+  }
+  ctx.translate(size*.987,high*.213);
   ctx.fillStyle=paper;
   for(let i=-1;i<=1;i++){
-   const z=(portrait?86:89)+ring*13+(7+9*speak)*k;
-   ctx.beginPath();ctx.moveTo(13,i*15-3);ctx.lineTo(z,i*47-9);ctx.lineTo(z,i*47+9);ctx.lineTo(13,i*15+3);ctx.fill()
-  }ctx.restore();
-  const d=lift*.77,e=(.54-p)*55+energy*4;
+   const z=70+ring*15+(5+15*speak)*k;
+   ctx.beginPath();ctx.moveTo(15,i*13-2.5);ctx.lineTo(z,i*41-8);ctx.lineTo(z,i*41+8);ctx.lineTo(15,i*13+2.5);ctx.fill()
+  }
+  ctx.restore();
+  const d=(p-.54)*20,e=-d;
+  ctx.save();
+  if(portrait)ctx.translate(en()?0:-54,en()?171:212);
+  else{ctx.translate(147,0);ctx.scale(.78,.9)}
   if(!en()){
    if(portrait){
     row('如果',-86,-162+d,232,-310+e,223,-143+e,-112,-54+d);
@@ -205,8 +222,12 @@ function createStage(canvas,isPhone){
    row('THE GAME',-273,-64+d,598,-239+e,614,42-e,-330,39+d);
    row('CALLED YOU?',-347,57+d,657,66-e,649,341-e,-415,179+d)
   }
+  ctx.restore()
  }
 
+ function restartRing(){
+  clearTimeout(wakeup);wakeup=0;ringStart=performance.now();request()
+ }
  function request(){
   if(!frame&&visible&&!document.hidden&&!lobby.hidden&&!$('about').open)frame=requestAnimationFrame(draw)
  }
@@ -250,10 +271,10 @@ function createStage(canvas,isPhone){
    const targetK=activeCall?1:0;
    liftK+=(targetK-liftK)*(1-Math.exp(-dt/75));
    if(Math.abs(liftK-targetK)<.002)liftK=targetK;
-   const phase=(t-ringStart)%3400;
+   const phase=Math.max(0,t-ringStart)%3400;
    const ringing=!activeCall&&phase<1200;
    const ring=ringing?Math.sin(phase*Math.PI/1200)*Math.sin(phase*.016)**2:0;
-   const speak=activeCall?.45+.55*Math.sin(t*.014)**2:0;
+   const speak=activeCall&&!samples.voice.paused ? .45+.55*Math.sin(t*.014)**2 : 0;
    handset(pos,liftK,t,ring,speak);
    if(ringing||activeCall||liftK!==targetK)request();
    else if(!activeCall&&!wakeup)wakeup=setTimeout(()=>{wakeup=0;request()},3400-phase)
@@ -265,7 +286,7 @@ function createStage(canvas,isPhone){
   if(visible===on)return;
   visible=on;
   if(on){
-   ringStart=performance.now();request()
+   restartRing()
   }else{
    clearTimeout(wakeup);wakeup=0;
    if(isPhone)endCall();
@@ -291,7 +312,7 @@ function createStage(canvas,isPhone){
   const rect=canvas.getBoundingClientRect();
   const y=(e.clientY-rect.top-center)/s;
   sweep=null;needsIntro=false;
-  aim=isPhone?clamp(.54+y/(portrait?660:540),.08,.95):clamp((y-scan.y)/scan.b,.04,.962);
+  aim=isPhone?clamp(.54+y/(portrait?660:540),.08,.95):clamp((y-scan.y)/scan.b,.04,.96);
   if(drag){
    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
    if(Math.hypot(dx,dy)>8)drag.moved=true;
@@ -324,7 +345,7 @@ function createStage(canvas,isPhone){
   if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();nudge(e.key==='ArrowUp'?-1:1)}
   if(e.key==='Enter'&&!e.repeat){e.preventDefault();trigger()}
  };
- return {layout,request,setVisible,syncVisibility,intro}
+ return {layout,request,setVisible,syncVisibility,intro,restartRing}
 }
 const bop=createStage($('stage-bop'),false),phone=createStage($('stage-phone'),true);
 function layoutAll(){
