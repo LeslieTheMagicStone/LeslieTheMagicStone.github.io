@@ -1,5 +1,16 @@
 // Bilingual portfolio copy.
-export const works = ['Bop Shop', 'Por Una Cabeza', 'Archive'];
+export const works = ['Bop Shop', 'Por Una Cabeza', 'Earlier Works'];
+export const lobby = {
+  roles: [
+    ['独立开发，实体扫码枪节奏游戏', 'Solo, physical barcode scanner rhythm game'],
+    ['程序与硬件改造，实体电话叙事游戏', 'Code &amp; hardware, physical telephone mystery']
+  ],
+  heading: ['早期作品与实验', 'Earlier Works &amp; Experiments'],
+  intro: [
+    '这六项课设、混合现实实验和 48 小时 Game Jam 作品，有些做在两款展览游戏之前，有些做在两者之间。最早我在屏幕上调炸弹的抛物线、做多人联机，后来试着用塑料锤打铁，也给队友写了谱面和搭关工具。',
+    'I made these course prototypes, a mixed reality experiment and 48-hour game jam entries before and between the two exhibition games. I went from tuning bomb arcs and multiplayer networking to experimenting with physical input and writing tools for my teammates.'
+  ]
+};
 export const title = ['收银员正在打碟', 'Bop Shop'];
 export const intro = [
   ['纸箱底下藏着一个转盘。左手转箱子，右手握扫码枪，收银台就成了打碟台。', 'A turntable sits under a cardboard box. Your left hand spins the box. Your right holds a barcode scanner. The checkout counter becomes a DJ booth.'],
@@ -75,7 +86,7 @@ export const evolution = {
   ]
 };
 export const boxArchive = {
-  eyebrow: ['印稿档案 · 纸箱与贴纸', 'Print archive · Box &amp; stickers'],
+  eyebrow: ['纸箱与贴纸印稿档案', 'Box and sticker print archive'],
   title: ['箱体与白墨水晶贴', 'Kraft box &amp; white UV transfers'],
   body: [
     ['展台用的 200 × 200 × 150 mm 牛皮纸箱没法直接印白墨。我把 BOPSHOP 字标、搬运符号和四面几何剪影排成 A4 白墨专色水晶贴，一条条手工转印到空白纸箱上。', 'The 200 × 200 × 150 mm kraft box couldn’t be printed with white ink directly, so I laid out the BOPSHOP wordmark, handling icons and four shape silhouettes as an A4 white-ink UV transfer sheet and applied them by hand.'],
@@ -291,7 +302,7 @@ export const archive = {
   title: ['早期作品', 'Earlier Works'],
   years: '2024 – 2026',
   intro: [
-    ['在 Bop Shop 和《一步之遥》之前，这两年我做过一批课设原型、混合现实实验和四十八小时 Game Jam。它们体量不大，有的只验证了一个机制，也有不少早期留下的粗糙痕迹。', 'Before Bop Shop and Por Una Cabeza, I spent two years building course prototypes, mixed-reality experiments and 48-hour Game Jam entries. They are smaller in scope, and some stopped as soon as a single mechanic worked.'],
+    ['从 2024 到 2026 年，除了 Bop Shop 和《一步之遥》，我还做过一批课设原型、混合现实实验和四十八小时 Game Jam 作品。它们体量不大，有的只验证了一个机制，也有不少早期留下的粗糙痕迹。', 'Before and between the two exhibition projects, I built course prototypes, mixed-reality experiments and 48-hour Game Jam entries. They are smaller in scope, and some stopped as soon as a single mechanic worked.'],
     ['按时间排在一起，正好能看清一条从基础玩法、联机和图形练手，走到空间交互、团队工具链，最后做出完整展台作品的路线。', 'Set in chronological order, they trace the path from early physics and networking exercises to spatial input, procedural geometry and team tooling before taking full builds onto exhibition floors.']
   ],
   items: [

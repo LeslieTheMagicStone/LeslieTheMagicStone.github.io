@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080808">
-<title>Leshi Li — Bop Shop, Por Una Cabeza, Archive</title>
-<meta name="description" content="Leshi Li — Selected work. Bop Shop, Por Una Cabeza, Archive.">
+<title>Leshi Li — Bop Shop, Por Una Cabeza, Earlier Works</title>
+<meta name="description" content="Selected works by Leshi Li, including Bop Shop and Por Una Cabeza.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -13,11 +13,10 @@
  document.documentElement.lang = (chosenLang ? chosenLang === 'en' : !navigator.language.startsWith('zh')) ? 'en' : 'zh-Hans';
 </script>
 <noscript><style>
- body #stage,body .js,body .mute,body .lang,body #clean,body #to-story,body .back,body .rail,body #start .deck,body .pick-label{display:none}
- body #start{height:auto;min-height:0;padding-top:6rem}
- body #start .fallback{display:grid!important;padding:5vw;font-size:10vw}
- body #case-puc[hidden]{display:block!important}
- body #case-archive[hidden]{display:block!important}
+ body :is(.beat,.lobby-head,#beat-archive,.js,#clean,#to-story,.back,.rail,.pick-label,.closing-next){display:none}
+ body #lobby .fallback{display:grid!important;padding:5vw;font-size:6vw}
+ body #work[hidden],body #case-puc[hidden],body #case-archive[hidden]{display:block!important}
+ body .case{margin-bottom:8rem}
  body .track audio{display:block;width:100%}
  body .track{display:block}
  body .diagram{position:static}
@@ -25,29 +24,117 @@
 </head>
 <body>
 <main>
-<section id="start">
- <header class="mast">
+<div id="lobby">
+ <h1 class="sr">Leshi Li</h1>
+ <header class="mast lobby-head">
   <a href="#home" class="by" id="home-link">Leshi Li</a>
-  <nav><button class="mute" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5q4 3.5 0 7M18.5 5.5q7 6.5 0 13"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button><button type="button" class="js" id="about-open" aria-haspopup="dialog"><span lang="zh-Hans">关于</span><span lang="en">About</span></button><button class="lang" type="button" aria-label="切换到英文" data-en="Switch to Chinese" data-zh="切换到英文"><span lang="zh-Hans">EN</span><span lang="en">中文</span></button></nav>
+  <nav class="lobby-nav" aria-label="作品" data-en="Works" data-zh="作品">
+   <a href="#home" aria-current="true">Bop Shop</a>
+   <a href="#phone">Por Una Cabeza</a>
+   <span class="nav-sep" aria-hidden="true"></span>
+   <a href="#archive"><span lang="zh-Hans">早期作品</span><span lang="en">Earlier</span></a>
+  </nav>
+  <nav class="lobby-tools" aria-label="选项" data-en="Options" data-zh="选项"><button class="mute" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5q4 3.5 0 7M18.5 5.5q7 6.5 0 13"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button><button type="button" class="js" id="about-open" aria-haspopup="dialog"><span lang="zh-Hans">关于</span><span lang="en">About</span></button><button class="lang" type="button" aria-label="切换到英文" data-en="Switch to Chinese" data-zh="切换到英文"><span lang="zh-Hans">EN</span><span lang="en">中文</span></button></nav>
  </header>
- <button type="button" id="stage" aria-describedby="gesture"><canvas aria-hidden="true"></canvas><span class="handle"></span></button>
- <div class="fallback"><a href="#bopshop">Bop Shop ↓</a><a href="#por-una-cabeza">Por Una Cabeza ↓</a><a href="#earlier-works">Archive ↓</a></div>
- <footer class="deck">
-  <nav class="works" aria-label="作品" data-en="Works" data-zh="作品"><button type="button" data-work="0" aria-pressed="true"><small>01</small><span>Bop Shop</span></button><button type="button" data-work="1" aria-pressed="false"><small>02</small><span>Por Una Cabeza</span></button><button type="button" data-work="2" aria-pressed="false"><small>03</small><span>Archive</span></button></nav>
-  <a class="cover-jump" href="#por-una-cabeza" hidden><span lang="zh-Hans">项目介绍</span><span lang="en">Project notes</span> ↓</a>
-  <a class="scroll-cue" href="#bopshop" aria-label="向下滑动并播放 Bop Shop 影片" data-en="Scroll down and play the Bop Shop trailer" data-zh="向下滑动并播放 Bop Shop 影片"><span lang="zh-Hans">向下滑动</span><span lang="en">Scroll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
-  <button id="go" type="button" hidden><span></span><svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h26M16 1l11 11-11 11"/></svg></button>
- </footer>
- <p class="sr" id="gesture"></p>
-</section>
+ <nav class="fallback"><a href="#bopshop">Bop Shop ↓</a><a href="#por-una-cabeza">Por Una Cabeza ↓</a><a href="#earlier-works">Earlier Works ↓</a></nav>
+ <section class="beat" id="beat-bopshop" aria-labelledby="title-bop">
+  <div class="toy">
+   <canvas id="stage-bop" tabindex="0" role="button" aria-label="如果把扫码枪当成乐器？拖动或点击试音" data-en="What if a barcode scanner were an instrument? Drag or click to scan" data-zh="如果把扫码枪当成乐器？拖动或点击试音"></canvas><span class="handle" aria-hidden="true"></span>
+  </div>
+  <footer class="beat-foot">
+   <div class="beat-meta"><small>01</small><strong id="title-bop">Bop Shop</strong><span class="beat-role"><span lang="zh-Hans">独立开发，实体扫码枪节奏游戏</span><span lang="en">Solo, physical barcode scanner rhythm game</span></span></div>
+   <span class="beat-hint"><span lang="zh-Hans">拖动或点击试音</span><span lang="en">Drag or click to scan</span></span>
+   <div class="beat-actions">
+    
+    <a class="beat-next" href="#phone">Por Una Cabeza <span aria-hidden="true">↓</span></a>
+    <a class="beat-enter" href="#bopshop"><span lang="zh-Hans">进入项目</span><span lang="en">Open project</span> <span aria-hidden="true">→</span></a>
+   </div>
+  </footer>
+ </section>
+ <section class="beat" id="beat-phone" aria-labelledby="title-phone">
+  <div class="toy">
+   <canvas id="stage-phone" tabindex="0" role="button" aria-label="如果游戏给你打来电话？接听" data-en="What if the game called you? Pick up" data-zh="如果游戏给你打来电话？接听"></canvas>
+  </div>
+  <footer class="beat-foot">
+   <div class="beat-meta"><small>02</small><strong id="title-phone">Por Una Cabeza</strong><span class="beat-role"><span lang="zh-Hans">程序与硬件改造，实体电话叙事游戏</span><span lang="en">Code &amp; hardware, physical telephone mystery</span></span></div>
+   
+   <div class="beat-actions">
+    <button id="phone-call" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 4 4c-1 .4-1.4 2-1 3.5C4.8 14 10 19.2 16.5 21c1.5.4 3.1 0 3.5-1l1-3-5-2.5-2 2A17 17 0 0 1 7.5 10l2-2Z"/></svg><span><span lang="zh-Hans">接听</span><span lang="en">Pick up</span></span></button>
+    <a class="beat-next" href="#archive"><span lang="zh-Hans">早期作品</span><span lang="en">Earlier</span> <span aria-hidden="true">↓</span></a>
+    <a class="beat-enter" href="#por-una-cabeza"><span lang="zh-Hans">进入项目</span><span lang="en">Open project</span> <span aria-hidden="true">→</span></a>
+   </div>
+  </footer>
+ </section>
+ <section id="beat-archive" aria-labelledby="archive-heading">
+  <header class="archive-heading">
+   <small class="eyebrow">2024 – 2026</small>
+   <h2 class="display" id="archive-heading"><span lang="zh-Hans">早期作品与实验</span><span lang="en">Earlier Works &amp; Experiments</span></h2>
+   <p class="prose"><span lang="zh-Hans">这六项课设、混合现实实验和 48 小时 Game Jam 作品，有些做在两款展览游戏之前，有些做在两者之间。最早我在屏幕上调炸弹的抛物线、做多人联机，后来试着用塑料锤打铁，也给队友写了谱面和搭关工具。</span><span lang="en">I made these course prototypes, a mixed reality experiment and 48-hour game jam entries before and between the two exhibition games. I went from tuning bomb arcs and multiplayer networking to experimenting with physical input and writing tools for my teammates.</span></p>
+   <a class="read-all" href="#earlier-works"><span lang="zh-Hans">按顺序阅读全部六项</span><span lang="en">Read all six in order</span> →</a>
+  </header>
+  <div class="lobby-index">
+   <nav class="lobby-archive-list" aria-label="早期作品目录" data-en="Earlier works index" data-zh="早期作品目录">
+    <a href="#arc-rising-ground" class="is-active">
+     <img loading="lazy" draggable="false" src="media/arc-rising-ground.webp" alt="">
+     <small>01</small><small class="date">2024.03</small>
+     <strong>Rising Ground</strong><span class="row-meta"><span lang="zh-Hans">个人课设原型，Unity 与物理</span><span lang="en">Solo prototype, Unity physics</span></span><span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#arc-mana-mingle">
+     <img loading="lazy" draggable="false" src="media/arc-mana-mingle.webp" alt="">
+     <small>02</small><small class="date">2024.06</small>
+     <strong>Mana Mingle</strong><span class="row-meta"><span lang="zh-Hans">课程合作原型，多人联机</span><span lang="en">Course prototype, multiplayer</span></span><span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#arc-env-secrets">
+     <img loading="lazy" draggable="false" src="media/arc-env-secrets.webp" alt="">
+     <small>03</small><small class="date">2025.12</small>
+     <strong>Env Secrets</strong><span class="row-meta"><span lang="zh-Hans">HoloLens 混合现实，国青杯三等奖</span><span lang="en">HoloLens MR, National Youth Cup 3rd Prize</span></span><span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#arc-exit-code">
+     <img loading="lazy" draggable="false" src="media/arc-exit-code.webp" alt="">
+     <small>04</small><small class="date">2026.01</small>
+     <strong>Exit Code: 1</strong><span class="row-meta"><span lang="zh-Hans">Global Game Jam 2026，48 小时合作</span><span lang="en">Global Game Jam 2026, 48-hour team entry</span></span><span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#arc-forge">
+     <img loading="lazy" draggable="false" src="media/arc-forge.webp" alt="">
+     <small>05</small><small class="date">2026.03 – 06</small>
+     <strong>Forge</strong><span class="row-meta"><span lang="zh-Hans">实体敲击节奏游戏，国青杯一等奖</span><span lang="en">Physical rhythm game, National Youth Cup 1st Prize</span></span><span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+    <a href="#arc-unmoored">
+     <img loading="lazy" draggable="false" src="media/arc-unmoored.webp" alt="">
+     <small>06</small><small class="date">2026.07 – 11</small>
+     <strong>Unmoored</strong><span class="row-meta"><span lang="zh-Hans">CiGA Game Jam 2026，48 小时与赛后打磨</span><span lang="en">CiGA Game Jam 2026, 48-hour build and post-jam polish</span></span><span class="row-arrow" aria-hidden="true">→</span>
+    </a>
+   </nav>
+   <figure class="lobby-archive-stage">
+    <div class="plate">
+     <img draggable="false" src="media/arc-rising-ground.webp" alt="" class="is-active">
+     <img draggable="false" src="media/arc-mana-mingle.webp" alt="">
+     <img draggable="false" src="media/arc-env-secrets.webp" alt="">
+     <img draggable="false" src="media/arc-exit-code.webp" alt="">
+     <img draggable="false" src="media/arc-forge.webp" alt="">
+     <img draggable="false" src="media/arc-unmoored.webp" alt="">
+    </div>
+    <figcaption>
+     <div aria-hidden="false"><small>2024.03</small><strong>Rising Ground</strong><p><span lang="zh-Hans">体素破坏地形、炸弹抛物线与场内敌人、治疗和道具</span><span lang="en">Destructible voxel terrain with bomb arc, enemies, healing pickups and gear</span></p></div>
+     <div aria-hidden="true"><small>2024.06</small><strong>Mana Mingle</strong><p><span lang="zh-Hans">第一人称法术对战庭院场景与小地图界面</span><span lang="en">First-person spell arena with HUD and minimap</span></p></div>
+     <div aria-hidden="true"><small>2025.12</small><strong>Env Secrets</strong><p><span lang="zh-Hans">左上为展厅实拍，主画面为 HoloLens 视角下的亚克力展柜、虚拟钓竿与重金属水母标本卡</span><span lang="en">Gallery view at top left with the HoloLens view of the acrylic vitrine, virtual fishing rod and Heavy Metals specimen card</span></p></div>
+     <div aria-hidden="true"><small>2026.01</small><strong>Exit Code: 1</strong><p><span lang="zh-Hans">复古桌面上的多窗口对话、记事本线索与监工雷达</span><span lang="en">Retro desktop workspace with chat windows, notepad clues and patrol radar</span></p></div>
+     <div aria-hidden="true"><small>2026.03 – 06</small><strong>Forge</strong><p><span lang="zh-Hans">铁匠铺开场场景，高音与低音谱号拼出的 Forge 招牌</span><span lang="en">Blacksmith workshop title screen, with treble and bass clefs forming the Forge sign</span></p></div>
+     <div aria-hidden="true"><small>2026.07 – 11</small><strong>Unmoored</strong><p><span lang="zh-Hans">沉没废墟与水面反射开场画面</span><span lang="en">Opening frame over flooded ruins and water reflections</span></p></div>
+     <a class="preview-open" href="#arc-rising-ground"><span lang="zh-Hans">查看这一项</span><span lang="en">Open entry</span> →</a>
+    </figcaption>
+   </figure>
+  </div>
+ </section>
+</div>
 <dialog id="about" aria-label="关于" data-en="About" data-zh="关于">
  <header class="mast"><span class="by">Leshi Li</span><button data-close><span lang="zh-Hans">关闭</span><span lang="en">Close</span> ×</button></header>
  <section><p><span lang="zh-Hans">我在上海科技大学读计算机，也做游戏。</span><span lang="en">I study computer science at ShanghaiTech University and make games.</span></p>
  <div class="links"><a href="mailto:lilsh2023@shanghaitech.edu.cn">Email ↗</a><a href="https://github.com/LeslieTheMagicStone" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/leshi-leslie/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></section>
 </dialog>
-<div id="work" tabindex="-1">
+<div id="work" tabindex="-1" hidden>
  <header class="mast rail">
-  <button class="back">← <span lang="zh-Hans">作品</span><span lang="en">Works</span></button>
+  <button class="back">← <span lang="zh-Hans">首页</span><span lang="en">Home</span></button>
   <a class="rail-title" href="#bopshop">Bop Shop</a>
   <button class="lang" type="button" aria-label="切换到英文" data-en="Switch to Chinese" data-zh="切换到英文"><span lang="zh-Hans">EN</span><span lang="en">中文</span></button>
  </header>
@@ -329,7 +416,7 @@
     <button type="button" class="track-toggle js" aria-pressed="false" aria-label="试听第1章" data-en="Preview chapter 1" data-zh="试听第1章">
      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3L21 12L6 21Z"/><path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
     </button>
-    <div class="track-info"><small>Chapter 1 · 120 BPM</small><span><span lang="zh-Hans">开场铺垫，弹跳合成贝斯与电钢</span><span lang="en">Bouncy synth bass &amp; electric piano</span></span>
+    <div class="track-info"><small>Chapter 1 &nbsp; 120 BPM</small><span><span lang="zh-Hans">开场铺垫，弹跳合成贝斯与电钢</span><span lang="en">Bouncy synth bass &amp; electric piano</span></span>
      <div class="progress" aria-hidden="true"><span></span></div>
     </div>
     <audio controls preload="none" src="media/bgm-ch1.m4a"></audio>
@@ -338,7 +425,7 @@
     <button type="button" class="track-toggle js" aria-pressed="false" aria-label="试听第2章" data-en="Preview chapter 2" data-zh="试听第2章">
      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path class="play" d="M6 3L21 12L6 21Z"/><path class="pause" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>
     </button>
-    <div class="track-info"><small>Chapter 2 · 120 BPM</small><span><span lang="zh-Hans">切分鼓点与律动推进</span><span lang="en">Tight funk pocket &amp; syncopated groove</span></span>
+    <div class="track-info"><small>Chapter 2 &nbsp; 120 BPM</small><span><span lang="zh-Hans">切分鼓点与律动推进</span><span lang="en">Tight funk pocket &amp; syncopated groove</span></span>
      <div class="progress" aria-hidden="true"><span></span></div>
     </div>
     <audio controls preload="none" src="media/bgm-ch2.m4a"></audio>
@@ -351,7 +438,7 @@
    </div>
   </section>
   <section id="stickers" class="scene print-gallery">
-   <div class="section-header"><h2 class="display"><span lang="zh-Hans">贴纸与纸箱</span><span lang="en">Stickers &amp; box</span></h2><span class="machine">A4 · Print</span></div>
+   <div class="section-header"><h2 class="display"><span lang="zh-Hans">贴纸与纸箱</span><span lang="en">Stickers &amp; box</span></h2><span class="machine">A4 Print</span></div>
    <div class="evolution-grid"><figure class="">
    <div class="plate"><img draggable="false" loading="lazy" src="media/evo-v1.webp" alt=""></div>
    <figcaption><small>V1</small><span lang="zh-Hans">单图形加短条码</span><span lang="en">Plain shape + short barcode</span></figcaption>
@@ -374,7 +461,7 @@
   </figure></div>
    <div class="box-archive columns">
     <div>
-     <small class="eyebrow"><span lang="zh-Hans">印稿档案 · 纸箱与贴纸</span><span lang="en">Print archive · Box &amp; stickers</span></small>
+     <small class="eyebrow"><span lang="zh-Hans">纸箱与贴纸印稿档案</span><span lang="en">Box and sticker print archive</span></small>
      <h3><span lang="zh-Hans">箱体与白墨水晶贴</span><span lang="en">Kraft box &amp; white UV transfers</span></h3>
      <div class="prose"><p><span lang="zh-Hans">展台用的 200 × 200 × 150 mm 牛皮纸箱没法直接印白墨。我把 BOPSHOP 字标、搬运符号和四面几何剪影排成 A4 白墨专色水晶贴，一条条手工转印到空白纸箱上。</span><span lang="en">The 200 × 200 × 150 mm kraft box couldn’t be printed with white ink directly, so I laid out the BOPSHOP wordmark, handling icons and four shape silhouettes as an A4 white-ink UV transfer sheet and applied them by hand.</span></p>
 <p><span lang="zh-Hans">下面两份原大印稿都按 100% 尺寸排版，可直接送印或在家打印复现同一套道具。</span><span lang="en">Both sheets are laid out at 100% print scale so the full box and sticker set can be reproduced directly.</span></p></div>
@@ -428,8 +515,14 @@
   <figcaption><a href="https://www.classic-modern.co.uk/vintage-midcentury-modern-textiles/danish-art-textile-verner-panton-puzzle-I-design-1970s" target="_blank" rel="noopener noreferrer">Verner Panton <span aria-hidden="true">↗</span></a><span><span lang="zh-Hans">Puzzle I 印花布</span><span lang="en">Puzzle I textile</span></span></figcaption>
  </figure></div>
   </section>
-  <footer class="closing"><button class="back">← <span lang="zh-Hans">所有作品</span><span lang="en">All works</span></button>
-   <a href="#bopshop"><span lang="zh-Hans">回到影片</span><span lang="en">Back to film</span> ↑</a></footer>
+  <footer class="closing">
+   <a class="closing-next" href="#por-una-cabeza"><small><span lang="zh-Hans">下一篇</span><span lang="en">Next project</span></small><span class="bridge-title">Por Una Cabeza</span><span class="bridge-arrow" aria-hidden="true">→</span></a>
+   <div class="closing-bar">
+    <button class="back" type="button">← <span lang="zh-Hans">返回首页</span><span lang="en">Back to home</span></button>
+    
+    <a href="#bopshop"><span lang="zh-Hans">回到影片</span><span lang="en">Back to film</span> ↑</a>
+   </div>
+  </footer>
  </article>
  <article id="case-puc" class="case" hidden>
   <section id="por-una-cabeza" class="essay">
@@ -583,16 +676,21 @@
 <p><span lang="zh-Hans">另外还给值班同学做了一页可打印的展陈自查单。开馆前按 6 步核对完铃声、摘挂机、12 键矩阵、信箱语音和防误触锁，确认无误再把听筒交给第一位观众。</span><span lang="en">I also wrote a printable one-page booth checklist so staff can run through six quick checks covering ringing, hook state, the 12-key matrix, voicemail playback and lock status before handing the receiver to the first visitor.</span></p></div>
    </section>
   </section>
-  <footer class="closing"><button class="back">← <span lang="zh-Hans">所有作品</span><span lang="en">All works</span></button>
-   <a href="https://www.bilibili.com/video/BV1D77A6uEPu/" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">早期 PV</span><span lang="en">Early PV</span> <span aria-hidden="true">↗</span></a>
-   <a href="#por-una-cabeza"><span lang="zh-Hans">回到顶部</span><span lang="en">Back to top</span> ↑</a></footer>
+  <footer class="closing">
+   <a class="closing-next" href="#earlier-works"><small><span lang="zh-Hans">继续浏览</span><span lang="en">Continue</span></small><span class="bridge-title"><span lang="zh-Hans">早期作品与实验</span><span lang="en">Earlier Works &amp; Experiments</span> <span class="closing-years">(2024 – 2026)</span></span><span class="bridge-arrow" aria-hidden="true">→</span></a>
+   <div class="closing-bar">
+    <button class="back" type="button">← <span lang="zh-Hans">返回首页</span><span lang="en">Back to home</span></button>
+    <a href="https://www.bilibili.com/video/BV1D77A6uEPu/" target="_blank" rel="noopener noreferrer"><span lang="zh-Hans">早期 PV</span><span lang="en">Early PV</span> <span aria-hidden="true">↗</span></a>
+    <a href="#por-una-cabeza"><span lang="zh-Hans">回到顶部</span><span lang="en">Back to top</span> ↑</a>
+   </div>
+  </footer>
  </article>
  <article id="case-archive" class="case" hidden>
   <section id="earlier-works" class="essay archive-intro">
    <div class="essay-body">
     <small class="eyebrow">2024 – 2026</small>
     <h1 class="display"><span lang="zh-Hans">早期作品</span><span lang="en">Earlier Works</span></h1>
-    <div class="prose"><p><span lang="zh-Hans">在 Bop Shop 和《一步之遥》之前，这两年我做过一批课设原型、混合现实实验和四十八小时 Game Jam。它们体量不大，有的只验证了一个机制，也有不少早期留下的粗糙痕迹。</span><span lang="en">Before Bop Shop and Por Una Cabeza, I spent two years building course prototypes, mixed-reality experiments and 48-hour Game Jam entries. They are smaller in scope, and some stopped as soon as a single mechanic worked.</span></p>
+    <div class="prose"><p><span lang="zh-Hans">从 2024 到 2026 年，除了 Bop Shop 和《一步之遥》，我还做过一批课设原型、混合现实实验和四十八小时 Game Jam 作品。它们体量不大，有的只验证了一个机制，也有不少早期留下的粗糙痕迹。</span><span lang="en">Before and between the two exhibition projects, I built course prototypes, mixed-reality experiments and 48-hour Game Jam entries. They are smaller in scope, and some stopped as soon as a single mechanic worked.</span></p>
 <p><span lang="zh-Hans">按时间排在一起，正好能看清一条从基础玩法、联机和图形练手，走到空间交互、团队工具链，最后做出完整展台作品的路线。</span><span lang="en">Set in chronological order, they trace the path from early physics and networking exercises to spatial input, procedural geometry and team tooling before taking full builds onto exhibition floors.</span></p></div>
    </div>
    <nav class="archive-index" aria-label="作品目录" data-en="Project index" data-zh="作品目录">
@@ -685,8 +783,14 @@
     <figcaption><span lang="zh-Hans">沉没废墟与水面反射开场画面</span><span lang="en">Opening frame over flooded ruins and water reflections</span></figcaption>
    </figure>
   </section>
-  <footer class="closing"><button class="back">← <span lang="zh-Hans">所有作品</span><span lang="en">All works</span></button>
-   <a href="#earlier-works"><span lang="zh-Hans">回到顶部</span><span lang="en">Back to top</span> ↑</a></footer>
+  <footer class="closing">
+   <a class="closing-next" href="#bopshop"><small><span lang="zh-Hans">回到第一个作品</span><span lang="en">Back to first project</span></small><span class="bridge-title">Bop Shop</span><span class="bridge-arrow" aria-hidden="true">→</span></a>
+   <div class="closing-bar">
+    <button class="back" type="button">← <span lang="zh-Hans">返回首页</span><span lang="en">Back to home</span></button>
+    
+    <a href="#earlier-works"><span lang="zh-Hans">回到顶部</span><span lang="en">Back to top</span> ↑</a>
+   </div>
+  </footer>
  </article>
 </div>
 </main>
