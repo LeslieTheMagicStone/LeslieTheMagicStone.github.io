@@ -18,6 +18,11 @@
 *{box-sizing:border-box}
 body,main,figure,p,h1,h2,h3{margin:0}
 [hidden],html[lang="zh-Hans"] span[lang="en"],html[lang="en"] span[lang="zh-Hans"],.fallback{display:none!important}
+.stable{display:inline-grid;place-items:center;white-space:nowrap}
+.stable-start{justify-items:start}
+.stable-end{justify-items:end}
+.stable>span{grid-area:1/1}
+html[lang="zh-Hans"] .stable>span[lang="en"],html[lang="en"] .stable>span[lang="zh-Hans"]{display:block!important;visibility:hidden;pointer-events:none;user-select:none}
 a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{background:none;box-shadow:none;border:0;margin:0;padding:0;letter-spacing:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:5px}

@@ -19,7 +19,8 @@ const head = name => `<!doctype html>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">`;
 
-const language = `<button class="lang" type="button" ${attr(['切换到英文','Switch to Chinese'])}>${dual(['EN','中文'])}</button>`;
+const stable = (pair, align='') => `<span class="stable${align?' stable-'+align:''}">${dual(pair)}</span>`;
+const language = `<button class="lang" type="button" ${attr(['切换到英文','Switch to Chinese'])}>${stable(['EN','中文'],'end')}</button>`;
 const audioToggle = `<button class="mute" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5q4 3.5 0 7M18.5 5.5q7 6.5 0 13"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>`;
 const chevron = `<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h26M16 1l11 11-11 11"/></svg>`;
 const paragraphs = body=>body.map(p=>`<p>${dual(p)}</p>`).join('\n');
@@ -167,7 +168,7 @@ const archiveItems=archive.items.map(({id,date,title,meta,award,hook,links,shots
   </section>`).join('');
 const coverPaths=['home','phone','archive'];
 const projectPaths=['bopshop','por-una-cabeza','earlier-works'];
-const earlier=dual(['早期作品','Earlier']);
+const earlier=stable(['早期作品','Earlier'],'start');
 const stageLabels=[
  ['如果把扫码枪当成乐器？按上下键试音，按回车或空格进入项目','What if a barcode scanner were an instrument? Use up and down to play, Enter or Space to open the project'],
  ['如果游戏给你打来电话？接听','What if the game called you? Pick up']
@@ -250,7 +251,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
    <span class="nav-sep" aria-hidden="true"></span>
    <a href="#archive">${earlier}</a>
   </nav>
-  <nav class="lobby-tools" ${attr(['选项','Options'])}>${audioToggle}<button type="button" class="js" id="about-open" aria-haspopup="dialog">${dual(['关于','About'])}</button>${language}</nav>
+  <nav class="lobby-tools" ${attr(['选项','Options'])}>${audioToggle}<button type="button" class="js" id="about-open" aria-haspopup="dialog">${stable(['关于','About'])}</button>${language}</nav>
  </header>
  <nav class="fallback">${projectPaths.map((path,i)=>`<a href="#${path}">${works[i]}</a>`).join('')}</nav>
  ${beats}
