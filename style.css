@@ -467,9 +467,9 @@ dialog{position:fixed;inset:0;z-index:20;align-items:center;padding:0;margin:0;b
 dialog::backdrop{background:#080808}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 dialog[open]{display:grid;grid-template-rows:var(--rail) 1fr var(--rail);animation:fadeIn 180ms ease-out}
-#about section{width:min(78vw,940px);margin:auto}
-#about section p{font:700 var(--t-display-en)/1.14 var(--sans);letter-spacing:-.05em;text-wrap:balance}
-#about:lang(zh-Hans) section p{font-size:var(--t-display-zh);line-height:1.35;letter-spacing:0}
+#about section{width:min(78vw,940px);margin:auto;container-type:inline-size}
+#about section p{font:700 clamp(34px,7.9cqi,74px)/1.14 var(--sans);letter-spacing:-.05em;text-wrap:balance}
+#about:lang(zh-Hans) section p{font-size:clamp(30px,7cqi,66px);line-height:1.35;letter-spacing:0}
 #about .links{margin-top:45px}
 @media (hover:hover){
  .mast button:hover,.mast a:hover,.links a:hover,.closing a:hover,.closing button:hover,.under:hover,.section-header a:hover,.film-line button:hover{color:#b5b5b2}
