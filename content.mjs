@@ -12,6 +12,9 @@ export const lobby = {
   ]
 };
 export const title = ['收银员正在打碟', 'Bop Shop'];
+export const deck = [
+  ['print/bopshop-slides.pdf', ['Bop Shop 8 页展示稿（PDF）', 'Bop Shop 8-slide deck (PDF)'], 'bopshop-slides.pdf']
+];
 export const intro = [
   ['左手转动蛋糕转盘上的纸箱，右手握着超市扫码枪。屏幕上亮起哪个图案，就把贴着它的那一面转到跟前，踩着拍子扣下扳机。', 'Spin the cardboard box on a cake turntable with your left hand. Hold a supermarket scanner in your right. Turn the matching sticker toward you and pull the trigger on the beat.'],
   ['轮到星星那一拍，右手得伸出去，扫旁边那只纸袋。选菜单、暂停、重来，也都用这把枪，全程不用碰键盘和鼠标。', 'When the star comes up, reach over and scan the paper bag. You can scan your way through the menus, pause and retry without ever touching a keyboard or mouse.']

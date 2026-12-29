@@ -1,6 +1,6 @@
 // Run node build.mjs after editing content.mjs. The generated page works over file://.
 import {writeFileSync} from 'node:fs';
-import {works, lobby, title, chapters, loop, levels, feel, design, hardware, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
+import {works, lobby, title, deck, chapters, loop, levels, feel, design, hardware, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
 const write = (name, data) => writeFileSync(new URL(name, import.meta.url), data);
 const htmlEscape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const dual = ([zh,en]) => zh===en ? zh : `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
@@ -219,7 +219,7 @@ function closing(i){
    <a class="closing-next" href="#${coverPaths[next]}"><small>${dual(closingLabels[i])}</small><span class="bridge-title">${title}</span><span class="bridge-arrow" aria-hidden="true">${next?"↓":"↑"}</span></a>
    <div class="closing-bar">
     <button class="back" type="button">← ${dual(['返回首页','Back to home'])}</button>
-    ${i===1?`<a href="${puc.bilibili}" ${external}>${arrow(dual(['早期 PV','Early PV']))}</a>`:''}
+    ${i===0?`<a href="print/bopshop-slides.pdf" ${external}>${arrow(dual(['展示稿 PDF','Slide deck PDF']))}</a>`:i===1?`<a href="${puc.bilibili}" ${external}>${arrow(dual(['早期 PV','Early PV']))}</a>`:''}
     <a href="#${projectPaths[i]}">${dual(i?['回到顶部','Back to top']:['回到影片','Back to film'])} ↑</a>
    </div>
   </footer>`
@@ -299,6 +299,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
    <div class="essay">
    <div class="essay-body"><small class="eyebrow">${dual(chapters.story.name)}</small><h1 class="display">${dual(title)}</h1>
     <div class="prose">${paragraphs(chapters.story.body)}</div>
+    <div class="archive-files">${archiveLinks(deck)}</div>
    </div>
    <figure><img draggable="false" width="1520" height="2027" loading="lazy" src="media/booth.webp" ${attr(['展台上的转盘、纸箱和纸袋','The turntable, box and bag at the booth'])} alt="Bop Shop">
     <figcaption>${dual(['展台实拍','The checkout counter at the exhibition'])}</figcaption></figure>
