@@ -6,7 +6,7 @@ Personal portfolio website hosted at [https://magstn.dev](https://magstn.dev).
 
 - **Bop Shop** — Physical barcode-scanner rhythm game (`#home`, `#bopshop`)
 - **Por Una Cabeza** — Modified vintage telephone narrative mystery (`#phone`, `#por-una-cabeza`)
-- **Archive** — Earlier game prototypes, mixed reality and Game Jam entries from 2024 to 2026 (`#archive`, `#earlier-works`)
+- **Archive** — Earlier game prototypes, mixed reality and Game Jam entries from 2024 to 2026 (`#archive`)
 
 ## Build
 

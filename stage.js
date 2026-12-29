@@ -4,7 +4,7 @@ const en=()=>document.documentElement.lang==='en';
 const choose=(zh,english)=>en()?english:zh;
 const clamp=(x,min=0,max=1)=>Math.max(min,Math.min(max,x));
 const lobby=$('lobby'),work=$('work'),film=$('film');
-const articles=[$('case'),$('case-puc'),$('case-archive')];
+const articles=[$('case'),$('case-puc')];
 const paper='#f6f6f3';
 const bands=['conga','cowbell','clap','star_collect'];
 const samples={};
@@ -85,7 +85,10 @@ function createStage(canvas,isPhone){
  image.src=isPhone?'media/phone.png':'media/scanner.png';
  const handle=toy.querySelector('.handle');
  let w,h,dpr,portrait,s,center,scan,handsetBox,drag=null;
- let hovering=false,hoverK=0;
+ // Mouth of the glass at the left contour, measured on the 1280 × 1151 matte.
+ const nozzleU=9/1280,nozzleV=280/1151;
+ let hovering=false,overBars=false,hoverK=0;
+ let interacted=false,cueAt=0,cueActive=false,hitK=0,glintK=0;
  let aim=.54,pos=.54,liftK=0,last=0,introStart=null,frame=0;
  let visible=false,needsIntro=!isPhone,ringStart=0,wakeup=0;
 
@@ -113,6 +116,7 @@ function createStage(canvas,isPhone){
    handsetBox={size,high:size*1005/1400,left:portrait?-267:-719,top:portrait?(en()?-568:-503):-158}
   }else{
    scan.lens=portrait?43:(en()?194:118);
+   scan.drawW=portrait?326:568;scan.drawH=scan.drawW*1151/1280;
    handle.style.left=(w/2+(portrait?144:387)*s)+'px';
    handle.style.top=(center+(portrait?-119:-31)*s)+'px';
    handle.style.width=(portrait?166:271)*s+'px';
@@ -149,7 +153,7 @@ function createStage(canvas,isPhone){
  }
 
  function scanner(p,pulse){
-  const {x,y,a,b}=scan;
+  const {x,y,a,b,drawW,drawH}=scan;
   const beam=y+b*p;
   if(en()){
    if(portrait){
@@ -180,10 +184,9 @@ function createStage(canvas,isPhone){
    ctx.fillRect(x+ix*unit,y-1,gap*unit,b+2);ix+=gap+1+(n*3+Math.floor(n/5))%4
   }
   ctx.restore();
-  // Mouth of the glass at the left contour, measured on the 1280 × 1151 matte.
-  const nozzleU=9/1280,nozzleV=280/1151;
-  const drawW=portrait?326:568,drawH=drawW*1151/1280;
-  const beamX=scan.lens;
+  const kick=3.2*hitK;
+  const beamX=scan.lens+kick;
+  pulse+=1.65*hitK+glintK;
   const pixel=1/(s*dpr),line=Math.max(1,Math.round(dpr))*pixel;
   // Draw the beam underneath the scanner so its right end tucks cleanly behind the lens contour.
   const beamW=beamX-x+18;
@@ -200,7 +203,8 @@ function createStage(canvas,isPhone){
   ctx.fillStyle='#ff1a06';ctx.fillRect(x,beam-outer/2,beamW,outer);
   ctx.fillStyle='#fff2da';ctx.fillRect(x,beam-inner/2,beamW,inner);
   glow(beamX,beam,11+5*pulse,.52+.12*pulse);
-  if(image.naturalWidth)ctx.drawImage(image,beamX-nozzleU*drawW,beam-nozzleV*drawH,drawW,drawH)
+  if(image.naturalWidth)ctx.drawImage(image,beamX-nozzleU*drawW,beam-nozzleV*drawH,drawW,drawH);
+  if(hitK)glow(beamX,beam,8+15*hitK,.86*hitK)
  }
 
  function handset(p,k,time,ring,speak){
@@ -261,8 +265,12 @@ function createStage(canvas,isPhone){
  function request(){
   if(!frame&&visible&&!document.hidden&&!lobby.hidden&&!$('about').open)frame=requestAnimationFrame(draw)
  }
+ function resetCue(){
+  if(cueActive)aim=pos;
+  cueActive=false;cueAt=performance.now()+4600;request()
+ }
  function intro(){
-  needsIntro=false;pos=aim=.95;introStart=null;request()
+  needsIntro=false;cueActive=false;pos=aim=.95;introStart=null;request()
  }
  function trigger(){
   if(isPhone){pickup();return}
@@ -274,8 +282,12 @@ function createStage(canvas,isPhone){
   if(needsIntro)intro();
   // Only the slow breathing glow moves at rest. Track the fader at full rate.
   const hoverTarget=hovering&&(!isPhone||!activeCall)?1:0;
-  if(!isPhone&&introStart===false&&!drag&&pos===aim&&hoverK===hoverTarget&&t-last<40){request();return}
+  const idle=!isPhone&&introStart===false&&!interacted&&!drag&&!hovering&&!overBars;
+  cueActive=idle&&t>=cueAt;
+  if(!isPhone&&introStart===false&&!drag&&!hitK&&!glintK&&!cueActive&&
+     pos===aim&&hoverK===hoverTarget&&t-last<40){request();return}
   const dt=Math.min(55,t-last||16);last=t;
+  const previousBand=Math.floor(pos*bands.length);
   hoverK+=(hoverTarget-hoverK)*(1-Math.exp(-dt/80));
   if(Math.abs(hoverK-hoverTarget)<.002)hoverK=hoverTarget;
   if(!isPhone&&introStart!==false&&image.naturalWidth){
@@ -287,7 +299,11 @@ function createStage(canvas,isPhone){
     pos=.95-.9*k
    }else if(elapsed<660)pos=.05;
    else if(elapsed<980)pos=.05+.49*(1-Math.pow(1-(elapsed-660)/320,3));
-   else{pos=aim=.54;introStart=false}
+   else{pos=aim=.54;introStart=false;resetCue()}
+  }else if(cueActive){
+   const u=clamp((t-cueAt)/1350);
+   pos=aim+(aim<.5?.34:-.34)*Math.sin(Math.PI*u)**2;
+   if(u===1){pos=aim;cueActive=false;cueAt=t+3250}
   }else{
    pos+=(aim-pos)*(1-Math.exp(-dt/52));
    if(Math.abs(pos-aim)<.001)pos=aim
@@ -306,7 +322,11 @@ function createStage(canvas,isPhone){
    if(phase<950||activeCall||liftK!==targetK||hoverK!==hoverTarget||pos!==aim)request();
    else if(!wakeup)wakeup=setTimeout(()=>{wakeup=0;request()},3400-phase)
   }else{
+   if((cueActive||overBars&&!drag)&&Math.floor(pos*bands.length)!==previousBand)glintK=.55;
    scanner(pos,.3+.17*Math.sin(t*.0024)+hoverK*.44);
+   hitK*=Math.exp(-dt/85);glintK*=Math.exp(-dt/65);
+   if(hitK<.002)hitK=0;
+   if(glintK<.002)glintK=0;
    request()
   }
  }
@@ -315,12 +335,13 @@ function createStage(canvas,isPhone){
   if(visible===on)return;
   visible=on;
   if(on){
-   restartRing()
+   if(isPhone)restartRing();else resetCue()
   }else{
    clearTimeout(wakeup);wakeup=0;
    cancelAnimationFrame(frame);frame=0;
    if(isPhone)endCall();
-   drag=null;introStart=false;pos=aim=.54;hovering=false;hoverK=0;canvas.style.cursor=''
+   drag=null;introStart=false;pos=aim=.54;hovering=overBars=cueActive=false;
+   hoverK=hitK=glintK=0;canvas.style.cursor=''
   }
  }
  function syncVisibility(){
@@ -330,19 +351,33 @@ function createStage(canvas,isPhone){
  const observer=new IntersectionObserver(syncVisibility,{threshold:[0,.001]});
  observer.observe(canvas);
 
+ function strike(band,first=false){
+  interacted=true;hitK=1;
+  if(first)startFader(band);else sound(bands[band])
+ }
  function nudge(direction){
   if(isPhone)aim=clamp(aim+direction*.15,.04,.96);
   else{
-   introStart=false;needsIntro=false;
+   resetCue();introStart=false;needsIntro=false;
    const index=clamp(Math.floor(aim*bands.length)+direction,0,bands.length-1);
-   aim=(index+.5)/bands.length;sound(bands[index])
+   aim=(index+.5)/bands.length;strike(index)
   }
   request()
  }
- function move(e){
-  if(e.pointerType!=='mouse'&&!drag||drag&&drag.pointer!==e.pointerId)return;
+ function point(e){
   const rect=canvas.getBoundingClientRect();
-  const x=(e.clientX-rect.left-w/2)/s,y=(e.clientY-rect.top-center)/s;
+  return {x:(e.clientX-rect.left-w/2)/s,y:(e.clientY-rect.top-center)/s}
+ }
+ function hitScanner(x,y){
+  const left=scan.lens+3.2*hitK-nozzleU*scan.drawW;
+  const top=scan.y+pos*scan.b-nozzleV*scan.drawH;
+  return x>=left&&x<=left+scan.drawW&&y>=top&&y<=top+scan.drawH
+ }
+ function hitBars(x,y){
+  return x>=scan.x&&x<=scan.x+scan.a&&y>=scan.y&&y<=scan.y+scan.b
+ }
+ function move(e,{x,y}=point(e)){
+  if(e.pointerType!=='mouse'&&!drag||drag&&drag.pointer!==e.pointerId)return;
   if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8)drag.moved=true;
   if(isPhone){
    const {left,top,size,high}=handsetBox;
@@ -350,18 +385,19 @@ function createStage(canvas,isPhone){
    canvas.style.cursor=hovering?'pointer':'';
    aim=clamp(.54+y/(portrait?660:540),.08,.95)
   }else{
-   const width=portrait?326:568;
-   hovering=e.target!==handle&&x>=scan.lens&&x<scan.lens+width&&
-    y>scan.y+pos*scan.b-width*.22&&y<scan.y+pos*scan.b+width*.65;
-   const overBars=x>=scan.x&&x<=scan.x+scan.a&&y>=scan.y&&y<=scan.y+scan.b;
-   if(drag?.fader||drag?.moved||(!drag&&overBars)){
+   const wasOver=hovering||overBars;
+   hovering=e.pointerType==='mouse'&&hitScanner(x,y);
+   overBars=e.pointerType==='mouse'&&hitBars(x,y);
+   if(wasOver!==(hovering||overBars))resetCue();
+   const moving=drag&&(drag.fader||drag.moved);
+   canvas.style.cursor=moving?'grabbing':hovering||overBars?'ns-resize':'';
+   if(moving||(!drag&&overBars)){
     needsIntro=false;introStart=false;
     aim=clamp(drag?.grip?drag.origin+(e.clientY-drag.y)/(s*scan.b):(y-scan.y)/scan.b,.02,.98);
     if(drag){
      pos=aim;
      const band=Math.floor(aim*bands.length);
-     if(drag.band===null)startFader(band);
-     else if(band!==drag.band)sound(bands[band]);
+     if(band!==drag.band)strike(band,drag.band===null);
      drag.band=band
     }
    }
@@ -373,21 +409,29 @@ function createStage(canvas,isPhone){
   if(!e.isPrimary||e.button!==0)return;
   suppressClick=false;
   e.target.setPointerCapture(e.pointerId);
-  const fader=e.target===handle;
+  const {x,y}=point(e),fader=e.target===handle;
+  if(!isPhone){
+   resetCue();needsIntro=false;introStart=false;aim=pos;
+   overBars=hitBars(x,y)
+  }
   drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,band:null,fader,
-   grip:fader,origin:pos};
-  move(e)
+   grip:fader||!overBars,origin:pos};
+  move(e,{x,y})
  };
  toy.onpointermove=move;
  toy.onpointerup=e=>{
   if(!drag||drag.pointer!==e.pointerId)return;
-  suppressClick=drag.fader||drag.moved;drag=null
+  suppressClick=drag.fader||drag.moved;drag=null;
+  canvas.style.cursor=isPhone?(hovering?'pointer':''):(hovering||overBars?'ns-resize':'')
  };
- toy.onpointercancel=()=>{suppressClick=true;drag=null;hovering=false;request()};
+ toy.onpointercancel=()=>{
+  suppressClick=true;drag=null;hovering=overBars=false;canvas.style.cursor='';
+  if(isPhone)request();else resetCue()
+ };
  toy.onpointerleave=()=>{
-  hovering=false;canvas.style.cursor='';
-  if(isPhone&&!drag)aim=.54;
-  request()
+  hovering=overBars=false;canvas.style.cursor='';
+  if(isPhone){if(!drag)aim=.54;request()}
+  else resetCue()
  };
  canvas.onclick=e=>{if(!suppressClick||e.detail===0)trigger()};
  canvas.onkeydown=e=>{
@@ -398,7 +442,7 @@ function createStage(canvas,isPhone){
    if(!e.repeat)trigger()
   }
  };
- return {layout,request,setVisible,syncVisibility,intro,restartRing}
+ return {layout,request,setVisible,syncVisibility,intro,restartRing,resetCue}
 }
 const bop=createStage($('stage-bop'),false),phone=createStage($('stage-phone'),true);
 function layoutAll(){

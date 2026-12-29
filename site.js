@@ -1,7 +1,7 @@
 'use strict';
 
 const scenes=articles.map(article=>[...article.querySelectorAll(':scope > section')].map(section=>section.id));
-const canonical=fragment=>fragment==='in-play'?'levels':fragment==='forge'?'arc-forge':fragment;
+const canonical=fragment=>fragment==='in-play'?'levels':fragment==='forge'?'arc-forge':fragment==='earlier-works'?'archive':fragment;
 const projectFor=fragment=>scenes.findIndex(list=>list.includes(canonical(fragment)));
 const wipe=$('scan-wipe');
 wipe.onanimationend=()=>{wipe.hidden=true};
@@ -9,10 +9,9 @@ const about=$('about');
 const qs=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
 const previews=all('.track audio');
-const films=[film,$('puc-film')].filter(Boolean);
+const films=[film];
 // Match trailer and BGM loudness to the intimate phone call voice level.
-if(film)film.volume=.28;
-if($('puc-film'))$('puc-film').volume=.3;
+film.volume=.28;
 for(const clip of previews){
  const src=clip.getAttribute('src')||'';
  if(src.includes('bgm-ch1'))clip.volume=.5;
@@ -23,6 +22,7 @@ const head=qs('.lobby-head'),railTitle=qs('.rail-title');
 const beats=all('#lobby > section'),navLinks=all('.lobby-nav a');
 const covers=navLinks.map(a=>a.hash.slice(1));
 const rows=all('.archive-row'),selectors=all('.row-select');
+const archiveRowFor=fragment=>rows.findIndex(row=>row.id===fragment);
 const stage=qs('.lobby-archive-stage'),captions=all('.stage-caption');
 let id=0,visibleBeat=0,resumeFilm=null;
 let lobbyReturnScroll=0,enteredProject=-1,writingHash=false;
@@ -56,13 +56,12 @@ function translate(){
   document.title=title+choose(' — 李乐石',' — Leshi Li');
   railTitle.href='#'+scenes[id][0];
   railTitle.classList.toggle('is-puc',id===1);
-  railTitle.classList.toggle('is-archive',id===2);
-  railTitle.textContent=id===2?title:beats[id].querySelector('strong').textContent
+  railTitle.textContent=beats[id].querySelector('strong').textContent
  }else document.title=choose('李乐石 — Bop Shop，一步之遥，早期作品','Leshi Li — Bop Shop, Por Una Cabeza, Earlier Works')
 }
 function readingAnchor(){
  const rail=(inWork()?qs('.rail'):head).offsetHeight;
- const blocks=inWork()?articles[id].querySelectorAll('section, .essay-body, .loop-grid, .signs, .sign-zone, .levels-copy, .shift-head, .shift-grid, .shift-grid>div, .trick, .deception, .deception>div, .feel, .origin, .lenses, .lenses>div, .prototypes, .hardware, .hardware>div, .process-text, .replay, .sound-layout, .tracks, .track, .evolution-grid, .box-archive, .puc-board-grid, .archive-index, .archive-header, .contact-grid, .archive-shot, .reference-grid, figure, figcaption, .prose, p, .closing'):
+ const blocks=inWork()?articles[id].querySelectorAll('section, .essay-body, .loop-grid, .signs, .sign-zone, .levels-copy, .shift-head, .shift-grid, .shift-grid>div, .trick, .deception, .deception>div, .feel, .origin, .lenses, .lenses>div, .prototypes, .hardware, .hardware>div, .process-text, .replay, .sound-layout, .tracks, .track, .evolution-grid, .box-archive, .puc-board-grid, .puc-posters-grid, .reference-grid, figure, figcaption, .prose, p, .closing'):
   [...beats,...rows];
  // Ignore the pinned diagram while the notes beside it keep scrolling.
  const line=Math.max(rail,innerHeight*.3);
@@ -320,6 +319,11 @@ function returnHome(){
  changeAddress(covers[visibleBeat],false,{scroll:scrollY});
  focusBeat(visibleBeat)
 }
+function showArchive(arc,y){
+ showEntry(arc);
+ showLobby(2,y);
+ if(y==null&&mobile.matches)rows[arc].scrollIntoView({behavior:'instant',block:'start'})
+}
 function followURL(){
  if(writingHash)return;
  const fragment=canonical(currentHash());
@@ -333,8 +337,9 @@ function followURL(){
   lobbyReturnScroll=history.state?.lobbyReturnScroll??0;
   openProject(fragment)
  }else{
-  const index=Math.max(0,covers.indexOf(fragment));
-  showLobby(index,history.state?.scroll)
+  const arc=archiveRowFor(fragment);
+  if(arc>=0)showArchive(arc,history.state?.scroll);
+  else showLobby(Math.max(0,covers.indexOf(fragment)),history.state?.scroll)
  }
 }
 window.addEventListener('popstate',followURL);
@@ -345,8 +350,12 @@ for(const a of all('#lobby a[href^="#"],#work a[href^="#"]')){
   if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
   e.preventDefault();
   const fragment=canonical(a.hash.slice(1));
-  const index=covers.indexOf(fragment);
-  if(index>=0){
+  const index=covers.indexOf(fragment),arc=archiveRowFor(fragment);
+  if(arc>=0){
+   showArchive(arc);
+   changeAddress(fragment,true,{scroll:scrollY});
+   selectors[arc].focus({preventScroll:true})
+  }else if(index>=0){
    if(inWork()){
     // A hidden lobby reports zero for every beat.
     lobby.hidden=false;
@@ -367,7 +376,7 @@ for(const a of all('#lobby a[href^="#"],#work a[href^="#"]')){
 }
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){stopSounds();pausePreviews()}
- else{bop.request();phone.request()}
+ else{bop.resetCue();phone.request()}
  syncFilms();syncGalleries()
 });
 
@@ -385,11 +394,12 @@ function selectLabel(i){
 }
 for(const [i,b] of scanButtons.entries())b.onclick=()=>selectLabel(i);
 
-$('about-open').onclick=()=>{
+for(const b of all('.about-open'))b.onclick=()=>{
  wipe.hidden=true;clearTimeout(hoverTimer);
- stopSounds();about.showModal();syncGalleries()
+ stopSounds();pausePreviews();pauseFilms();
+ about.showModal();syncGalleries()
 };
-about.onclose=()=>{bop.request();phone.request();syncGalleries()};
+about.onclose=()=>{bop.resetCue();phone.request();syncGalleries()};
 for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close();
 function updateLobby(){
  const phoneY=beats[1].getBoundingClientRect().top;
@@ -421,7 +431,7 @@ document.addEventListener('keydown',e=>{
  const direction=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
  const native=e.target.closest('button,a,video,input');
  const key=e.key.toLowerCase();
- if(about.open||e.target.isContentEditable||e.target.closest('input,textarea,select'))return;
+ if(about.open||e.target.closest('dialog')||e.target.isContentEditable||e.target.closest('input,textarea,select'))return;
  if(document.fullscreenElement)return;
  if(direction&&e.target.closest('.pick-label')){
   e.preventDefault();

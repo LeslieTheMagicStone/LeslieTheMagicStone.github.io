@@ -180,14 +180,16 @@ export const sources = [
 
 export const puc = {
   title: ['一步之遥', 'Por Una Cabeza'],
-  bilibili: 'https://www.bilibili.com/video/BV1D77A6uEPu/',
   eyebrow: ['合作项目，程序与硬件改造', 'Team project, code and hardware'],
   intro: [
     ['桌边放着一台改装过的老式按键电话。屏幕里的报社办公室来电时，真机上的红灯跟着铃声一起闪。摘起听筒贴到耳边，能听见来自布宜诺斯艾利斯深夜的匿名电话，再按桌上便签拨出号码，进语音信箱翻线索。', 'A modified push-button telephone sits beside the screen. When a call arrives in the newsroom, the red lamp on the casing flashes with the ring. Lift the handset and an anonymous voice speaks from late-night Buenos Aires. Dial the numbers from desk notes to unlock the voicemail archive and piece the case together.'],
     ['这是一款五人合作的实体外设叙事解谜游戏，先后在 ChinaJoy 2026、北京机核 BOOOM 和上海漕河泾展出。我在课程原型后期作为程序加入团队，接手日常玩法更新后，把重心放在了展会稳定性和电话机硬件的彻底重写上。', 'Por Una Cabeza is a five-person physical-controller mystery shown at ChinaJoy 2026, Gcores BOOOM in Beijing and Caohejing in Shanghai. I joined as a programmer late in the course prototype, took over ongoing gameplay updates, and then focused on making the build and hardware survive multi-day exhibitions.'],
     ['把展机搬到现场，才发现桌上跑得通的原型和能连转三天的机器完全是两回事。下面记录了我去掉 SD 卡、改写串口实时音频流、自研双层载板，以及拆分重构整套工程工具链的过程。', 'Taking a desk prototype onto an exhibition floor exposes every weak joint. What follows covers dropping the SD card, streaming audio live over USB serial, designing a two-layer carrier board, and splitting the Unity codebase into a maintainable pipeline.']
   ],
-  trailer: ['课程早期原型宣传片（拍摄于我加入并重构硬件与代码之前），用于展示核心拨号与叙事氛围','Early course-prototype trailer recorded before I joined to rebuild the hardware and codebase, shown for dialing flow and tone'],
+  posters: [
+    ['puc-poster-main', ['展台主视觉海报，由团队美术洪烨设计', 'Exhibition poster, designed by teammate Hong Ye']],
+    ['puc-poster-b6', ['同场印发的 B6 报刊单页，载有简介与完整团队分工', 'Companion B6 exhibition handout with synopsis and team credits']]
+  ],
   booth: ['北京机核 BOOOM 展台实拍，老式电话机与开场界面', 'The telephone and opening screen at Gcores BOOOM in Beijing'],
   scene: {
     caption: ['1975 年布宜诺斯艾利斯的深夜报社桌面，电话、稿纸与打字机', 'A 1975 Buenos Aires newsroom desk at night: telephone, proofs and typewriter'],
@@ -305,16 +307,13 @@ export const puc = {
 };
 
 export const archive = {
-  title: ['早期作品', 'Earlier Works'],
   years: '2024 – 2026',
-  intro: [lobby.intro],
   items: [
     {
       id: 'arc-rising-ground', date: '2024/03', title: 'Rising Ground',
-      meta: ['个人开发，物理破坏地形游戏', 'Solo, physics terrain-destruction game'],
+      meta: ['独立开发，物理破坏地形游戏', 'Solo, physics terrain-destruction game'],
       award: null,
       hook: ['上千块体素方块拼成浮岛，两种炸弹既能炸塌地形也能掀飞角色；重点做了抛物线落点预览、爆炸击退与坑内镜头遮挡处理。', 'An island of over a thousand destructible cubes with two bomb types for blasting terrain and knocking enemies back, with throw-arc preview and crater camera occlusion.'],
-      previewCount: 3,
       shots: [
         ['arc-rising-ground',1256,706,'投掷轨迹与道具','Bomb arc and pickups'],
         ['arc-rg-02',1256,706,'整岛方块塌陷破碎','Full voxel island collapse'],
@@ -330,7 +329,6 @@ export const archive = {
       meta: ['合作项目（主程），多人联机法术对战', 'Team (Lead Programmer), multiplayer spell-duel'],
       award: null,
       hook: ['在庭院里拾取漂浮法术卡、消耗法力施放弹道技能并在沙尘缩圈中对抗。用 ScriptableObject 拆解法术、弹道与伤害，并基于 Unity Netcode 实现联机。', 'Pick up floating spell cards in a sunlit courtyard and duel across an expanding dust storm. Modular ScriptableObject spell, projectile and damage architecture on Unity Netcode.'],
-      previewCount: 3,
       shots: [
         ['arc-mana-mingle',960,540,'亭中拾取法术卡','Collecting a floating spell card'],
         ['arc-mm-02',960,540,'庭院沙尘缩圈','Approaching dust storm in the courtyard'],
@@ -346,11 +344,8 @@ export const archive = {
       meta: ['合作项目（程序），HoloLens 混合现实体验', 'Team (Programmer), HoloLens mixed-reality experience'],
       award: ['国青杯三等奖', 'National Youth Cup 3rd Prize'],
       hook: ['戴上 HoloLens 看向实体亚克力展柜标签，Vuforia 将浑水与污染物水母叠进盒中；用 MRTK 手部追踪挥出虚拟钓竿，每钓起一只水母就弹出标本卡并让海水变清。', 'Vuforia anchors murky water and pollutant jellyfish inside a physical acrylic case on HoloLens; an MRTK hand-tracked fishing rod pulls specimen cards and clears the water.'],
-      previewCount: 1,
       shots: [
-        ['arc-env-secrets',1440,810,'HoloLens 展柜视角与重金属水母标本卡','HoloLens vitrine view and Heavy Metals specimen card'],
-        ['arc-es-02',1184,666,'手部追踪抛出钓线','Casting the hand-tracked line'],
-        ['arc-es-04',1184,666,'展柜里的污染物水母','Pollutant jellyfish inside the case']
+        ['arc-env-secrets',1440,810,'HoloLens 展柜视角与重金属水母标本卡','HoloLens vitrine view and Heavy Metals specimen card']
       ],
       links: [
         ['https://www.bilibili.com/video/BV1DkNN62EUF', ['B 站演示', 'Bilibili demo']]
@@ -361,7 +356,6 @@ export const archive = {
       meta: ['合作项目（主程），复古桌面潜入解谜', 'Team (Lead Programmer), retro desktop stealth puzzle'],
       award: null,
       hook: ['表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。', 'Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.'],
-      previewCount: 3,
       shots: [
         ['arc-exit-code-cover',1120,630,'封面界面','Cover'],
         ['arc-exit-code',1120,630,'多窗口对话与监工雷达','Chat windows and patrol radar'],
@@ -376,7 +370,6 @@ export const archive = {
       meta: ['合作项目（主程），实体敲击节奏游戏', 'Team (Lead Programmer), physical hammering rhythm game'],
       award: ['国青杯一等奖', 'National Youth Cup 1st Prize'],
       hook: ['挥动传感器锤跟着节拍把钢坯锻造成剑。从成品剑刃网格反推钢坯并建立顶点一一对应，踩拍越准形变越完整；配套做了五轨谱面引擎与网页谱面编辑器。', 'Hammer a steel billet into a sword in time with the music using a tracked hammer and pressure pad. Reverse-mapped blade vertices onto the billet for live hit-driven morphing, plus a five-lane engine and web chart editor.'],
-      previewCount: 4,
       shots: [
         ['arc-forge',1440,810,'铁匠铺招牌封面','Smithy cover'],
         ['arc-forge-02',1280,720,'铁砧敲击与火花判定','Anvil strike and sparks'],
@@ -390,7 +383,6 @@ export const archive = {
       meta: ['合作项目（程序），双人连绳协作平台', 'Team (Programmer), tethered co-op platformer'],
       award: null,
       hook: ['两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。', 'Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.'],
-      previewCount: 3,
       shots: [
         ['arc-unmoored',1440,810,'开场封面','Cover'],
         ['arc-unmoored-02',1280,720,'双人摆荡','Tethered swing'],

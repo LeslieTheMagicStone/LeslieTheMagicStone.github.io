@@ -44,6 +44,7 @@ const signs = [
     </figure>`).join('\n');
 const detailSize = {
  'proto-piano':[1200,675], 'proto-midnight':[1200,900],
+ 'puc-poster-main':[1200,1617], 'puc-poster-b6':[1200,1689],
  'puc-booth-repair':[1080,810], 'puc-breadboard':[1360,1020],
  'puc-pcb-3d':[1600,1349], 'puc-pcb-top':[1600,1200]
 };
@@ -143,31 +144,13 @@ const streamMetrics=`<figure class="replay puc-metrics">
     </figure>`;
 const author=dual(['李乐石','Leshi Li']);
 const awardTag=award=>award?`<span class="award-tag">${dual(award)}</span>`:'';
-const archiveIndex=archive.items.map(({id,date,title})=>`<li><a href="#${id}"><small>${date}</small> <span>${title}</span></a></li>`).join('\n');
 const shotImage=([file,width,height,zh,en],lazy=true)=>`<img draggable="false"${lazy?' loading="lazy"':''} width="${width}" height="${height}" src="media/${file}.webp" alt="${en}" ${attr([zh,en])}>`;
-const projectLinks=(links,compact=false)=>links.map(([href,label])=>{
+const projectLinks=links=>links.map(([href,label])=>{
  const short=label[0]==='GitHub 仓库'?'GitHub':label[0]==='Global Game Jam 页面'?'Global Game Jam':null;
- return `<a href="${href}" ${external}>${arrow(compact&&short?short:dual(label))}</a>`
+ return `<a href="${href}" ${external}>${arrow(short||dual(label))}</a>`
 }).join('\n');
-const archiveItems=archive.items.map(({id,date,title,meta,award,hook,links,shots})=>`
-  <section id="${id}" class="scene archive-item">
-   <header class="archive-header">
-    <div>
-     <small class="eyebrow"><span>${date}</span> ${dual(meta)}${awardTag(award)}</small>
-     <h2 class="display">${title}</h2>
-     ${links.length?`<div class="archive-actions">${projectLinks(links)}</div>`:''}
-    </div>
-    <p class="prose">${dual(hook)}</p>
-   </header>
-   <div class="contact-grid shots-${shots.length}">
-    ${shots.map((shot,j)=>`<figure>
-     <div class="archive-shot">${shotImage(shot)}</div>
-     <figcaption>${step(j)}${dual(shot.slice(3))}</figcaption>
-    </figure>`).join('\n')}
-   </div>
-  </section>`).join('');
 const coverPaths=['home','phone','archive'];
-const projectPaths=['bopshop','por-una-cabeza','earlier-works'];
+const projectPaths=['bopshop','por-una-cabeza'];
 const earlier=stable(['早期作品','Earlier'],'start');
 const stageLabels=[
  ['如果把扫码枪当成乐器？按上下键试音，按回车或空格进入项目','What if a barcode scanner were an instrument? Use up and down to play, Enter or Space to open the project'],
@@ -184,20 +167,16 @@ const beats=['bop','phone'].map((name,i)=>`<section class="beat" id="beat-${i?'p
    <a class="beat-enter" href="#${projectPaths[i]}">${forward(['进入项目','Open project'])}</a>
   </footer>
  </section>`).join('\n ');
-const gallery=({shots,previewCount,title},hidden=false)=>{
- const frames=shots.slice(0,previewCount);
- const steps=frames.map((shot,i)=>`<button type="button" aria-pressed="${i===0}" ${attr([title+'，'+shot[3],title+', '+shot[4]])}></button>`).join('');
+const gallery=({shots,title},hidden=false)=>{
+ const steps=shots.map((shot,i)=>`<button type="button" aria-pressed="${i===0}" ${attr([title+'，'+shot[3],title+', '+shot[4]])}></button>`).join('');
  return `<div class="preview-gallery"${hidden?' hidden':''}>
-       <div class="preview-frames">${frames.map((shot,i)=>shotImage(shot,i!==0)).join('')}</div>
-       ${frames.length>1?`<div class="preview-steps">${steps}</div>`:''}
+       <div class="preview-frames">${shots.map((shot,i)=>shotImage(shot,i!==0)).join('')}</div>
+       ${shots.length>1?`<div class="preview-steps">${steps}</div>`:''}
       </div>`
 };
-const stageCaption=({id,hook,links},mobile=false)=>`<p class="${mobile?'row':'stage'}-hook">${dual(hook)}</p>
-      <div class="stage-actions">
-       ${projectLinks(links,true)}
-       <a class="preview-open" href="#${id}">${forward(['查看这一项','Open entry'])}</a>
-      </div>`;
-const lobbyRows=archive.items.map((item,i)=>`<div class="archive-row${i===0?' is-active':''}" data-index="${i}">
+const stageCaption=({hook,links},mobile=false)=>`<p class="${mobile?'row':'stage'}-hook">${dual(hook)}</p>
+      ${links.length?`<div class="stage-actions">${projectLinks(links)}</div>`:''}`;
+const lobbyRows=archive.items.map((item,i)=>`<div id="${item.id}" class="archive-row${i===0?' is-active':''}" data-index="${i}">
      <button type="button" class="row-select" aria-pressed="${i===0}" tabindex="${i===0?0:-1}">
       <strong>${item.title}</strong><small class="date">${item.date}</small><span class="row-arrow" aria-hidden="true">→</span>
       <span class="row-info"><span class="row-meta">${dual(item.meta)}</span>${awardTag(item.award)}</span>
@@ -211,15 +190,15 @@ const lobbyPlates=archive.items.map((item,i)=>gallery(item,i!==0)).join('\n    '
 const lobbyCaptions=archive.items.map((item,i)=>`<div class="stage-caption" aria-hidden="${i!==0}"${i?' inert':''}>
       ${stageCaption(item)}
      </div>`).join('\n     ');
-const closingLabels=[['下一幕','Next on home'],['下一幕','Next on home'],['回到第一幕','Back to top']];
 function closing(i){
- const next=(i+1)%3;
- const title=next===2?`${dual(lobby.heading)} <span class="closing-years">(2024 – 2026)</span>`:works[next];
+ const next=i+1;
+ const title=next===2?`${dual(lobby.heading)} <span class="closing-years">(${archive.years})</span>`:works[next];
  return `<footer class="closing">
-   <a class="closing-next" href="#${coverPaths[next]}"><small>${dual(closingLabels[i])}</small><span class="bridge-title">${title}</span><span class="bridge-arrow" aria-hidden="true">${next?"↓":"↑"}</span></a>
-   <div class="closing-bar">
+   <a class="closing-next" href="#${coverPaths[next]}"><small>${dual(['下一幕','Next on home'])}</small><span class="bridge-title">${title}</span><span class="bridge-arrow" aria-hidden="true">↓</span></a>
+   <div class="closing-bar${i===0?' is-four':''}">
     <button class="back" type="button">← ${dual(['返回首页','Back to home'])}</button>
-    ${i===0?`<a href="print/bopshop-slides.pdf" ${external}>${arrow(dual(['展示稿 PDF','Slide deck PDF']))}</a>`:i===1?`<a href="${puc.bilibili}" ${external}>${arrow(dual(['早期 PV','Early PV']))}</a>`:''}
+    ${i===0?`<a href="print/bopshop-slides.pdf" ${external}>${arrow(dual(['展示稿 PDF','Slide deck PDF']))}</a>`:''}
+    <button type="button" class="js about-open" aria-haspopup="dialog">${dual(['联系','Contact'])}</button>
     <a href="#${projectPaths[i]}">${dual(i?['回到顶部','Back to top']:['回到影片','Back to film'])} ↑</a>
    </div>
   </footer>`
@@ -230,9 +209,17 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
  document.documentElement.lang = (chosenLang ? chosenLang === 'en' : !navigator.language.startsWith('zh')) ? 'en' : 'zh-Hans';
 </script>
 <noscript><style>
- body :is(.beat,.lobby-head,#beat-archive,.js,#clean,#to-story,.back,.rail,.pick-label,.closing-next){display:none}
+ body :is(.beat,.lobby-head,.js,#clean,#to-story,.back,.rail,.pick-label,.closing-next){display:none}
  body #lobby .fallback{display:grid!important;padding:5vw;font-size:6vw}
- body #work[hidden],body #case-puc[hidden],body #case-archive[hidden]{display:block!important}
+ body .lobby-index{display:block}
+ body :is(.lobby-archive-stage,.row-arrow,.preview-steps){display:none}
+ body .row-select{grid-template-columns:minmax(0,1fr) auto;color:var(--ink);cursor:default}
+ body .archive-row .date{color:var(--dim)}
+ body .row-mobile{display:block;padding-bottom:24px}
+ body .preview-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;aspect-ratio:auto}
+ body .preview-frames img{position:static;opacity:1;height:auto;aspect-ratio:16/9}
+ body .preview-gallery{padding-bottom:16px}
+ body #work[hidden],body #case-puc[hidden]{display:block!important}
  body .case{margin-bottom:8rem}
  body .track audio{display:block;width:100%}
  body .track{display:block}
@@ -251,9 +238,12 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
    <span class="nav-sep" aria-hidden="true"></span>
    <a href="#archive">${earlier}</a>
   </nav>
-  <nav class="lobby-tools" ${attr(['选项','Options'])}>${audioToggle}<button type="button" class="js" id="about-open" aria-haspopup="dialog">${stable(['关于','About'])}</button>${language}</nav>
+  <nav class="lobby-tools" ${attr(['选项','Options'])}>${audioToggle}<button type="button" class="js about-open" aria-haspopup="dialog">${stable(['关于','About'])}</button>${language}</nav>
  </header>
- <nav class="fallback">${projectPaths.map((path,i)=>`<a href="#${path}">${works[i]}</a>`).join('')}</nav>
+ <nav class="fallback">
+  ${[...projectPaths,'beat-archive'].map((path,i)=>`<a href="#${path}">${works[i]}</a>`).join('')}
+  <a href="mailto:lilsh2023@shanghaitech.edu.cn">Email ↗</a>
+ </nav>
  ${beats}
  <section id="beat-archive" aria-labelledby="archive-heading">
   <header class="archive-heading">
@@ -282,7 +272,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
  <header class="mast rail">
   <button class="back">← ${dual(['首页','Home'])}</button>
   <a class="rail-title" href="#bopshop">Bop Shop</a>
-  ${language}
+  <nav class="rail-tools" ${attr(['选项','Options'])}>${audioToggle}${language}</nav>
  </header>
  <article id="case" class="case">
   <section class="cinema scene" id="bopshop">
@@ -402,11 +392,8 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
    <figure><img draggable="false" width="1080" height="1376" loading="lazy" src="media/puc-booth.webp" alt="">
     <figcaption>${dual(puc.booth)}</figcaption></figure>
   </section>
-  <section id="puc-trailer">
-   <figure>
-    <video id="puc-film" controls playsinline preload="none" poster="media/puc-poster.jpg" src="media/puc-trailer.mp4" ${attr(['一步之遥早期课程宣传片','Por Una Cabeza course prototype trailer'])}></video>
-    <figcaption>${dual(puc.trailer)}</figcaption>
-   </figure>
+  <section id="puc-posters">
+   <div class="puc-posters-grid">${puc.posters.map(detailFigure).join('\n')}</div>
   </section>
   <section id="puc-scene" class="split-screen puc-scene">
    <figure>
@@ -457,19 +444,6 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
    ${iterations(puc.tools.iterations)}
   </section>
   ${closing(1)}
- </article>
- <article id="case-archive" class="case" hidden>
-  <section id="earlier-works" class="essay archive-intro">
-   <div class="essay-body">
-    <small class="eyebrow">${archive.years}</small>
-    <h1 class="display">${dual(archive.title)}</h1>
-    <div class="prose">${paragraphs(archive.intro)}</div>
-   </div>
-   <nav class="archive-index" ${attr(['作品目录','Project index'])}>
-    <ol>${archiveIndex}</ol>
-   </nav>
-  </section>${archiveItems}
-  ${closing(2)}
  </article>
 </div>
 </main>
