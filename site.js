@@ -10,6 +10,14 @@ const qs=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
 const previews=all('.track audio');
 const films=[film,$('puc-film')].filter(Boolean);
+// Match trailer and BGM loudness to the intimate phone call voice level.
+if(film)film.volume=.28;
+if($('puc-film'))$('puc-film').volume=.3;
+for(const clip of previews){
+ const src=clip.getAttribute('src')||'';
+ if(src.includes('bgm-ch1'))clip.volume=.5;
+ else if(src.includes('bgm-ch2'))clip.volume=.36
+}
 const scanButtons=all('.pick-label button');
 const head=qs('.lobby-head'),railTitle=qs('.rail-title');
 const beats=all('#lobby > section'),navLinks=all('.lobby-nav a');

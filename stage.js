@@ -12,7 +12,7 @@ let muted=false,activeCall=false,lingerTimer;
 for(const key of [...bands,'ring','voice']){
  const clip=samples[key]=new Audio();
  clip.preload=bands.includes(key)?'auto':'none';clip.src='media/'+key+'.wav';
- clip.volume=({ring:.18,voice:.86,conga:.57,cowbell:.46,clap:.48,star_collect:.58})[key];
+ clip.volume=({ring:.18,voice:.86,conga:.52,cowbell:.4,clap:.42,star_collect:.54})[key];
 }
 function sound(key){
  if(muted||document.hidden||lobby.hidden)return;
@@ -106,24 +106,17 @@ function createStage(canvas,isPhone){
   const span=isPhone?(portrait?(en()?1200:1070):660):(portrait?816:754);
   s=Math.max(.1,Math.min(w/(portrait?748:1530),(bottom-top)/span,isPhone?1.45:1.12));
   center=(top+bottom)/2-(isPhone||portrait?0:50*s);
-  scan=portrait?{x:-337,y:en()?-246:-223,a:331,b:en()?158:166}:
+  scan=portrait?{x:-337,y:en()?-246:-223,a:350,b:en()?158:166}:
     {x:-643,y:-181,a:en()?680:617,b:en()?222:209};
   if(isPhone){
    const size=portrait?472:476;
    handsetBox={size,high:size*1005/1400,left:portrait?-267:-719,top:portrait?(en()?-568:-503):-158}
   }else{
-   scan.rail=scan.x+scan.a+(portrait?23:48);
    scan.lens=portrait?43:(en()?194:118);
-   const width=Math.max(44,64*s);
-   handle.style.left=(w/2+scan.rail*s-width/2)+'px';
-   handle.style.top=(center+scan.y*s)+'px';
-   handle.style.width=width+'px';
-   handle.style.height=scan.b*s+'px';
-   // A separate hit area on the portrait grip leaves the lens clickable.
-   handle.style.setProperty('--grip-x',width/2+(157-scan.rail)*s+'px');
-   handle.style.setProperty('--grip-y',(36-scan.y)*s+'px');
-   handle.style.setProperty('--grip-width',portrait?143*s+'px':'0px');
-   handle.style.setProperty('--grip-height',196*s+'px')
+   handle.style.left=(w/2+(portrait?144:387)*s)+'px';
+   handle.style.top=(center+(portrait?-119:-31)*s)+'px';
+   handle.style.width=(portrait?166:271)*s+'px';
+   handle.style.height=(portrait?209:240)*s+'px'
   }
   request()
  }
@@ -191,34 +184,23 @@ function createStage(canvas,isPhone){
   const nozzleU=9/1280,nozzleV=280/1151;
   const drawW=portrait?326:568,drawH=drawW*1151/1280;
   const beamX=scan.lens;
-  if(image.naturalWidth)ctx.drawImage(image,beamX-nozzleU*drawW,beam-nozzleV*drawH,drawW,drawH);
-  // Four marks stay stationary while the optical cut follows the beam.
-  const pixel=1/(s*dpr),rail=Math.round(scan.rail/pixel)*pixel;
-  const line=Math.max(1,Math.round(dpr))*pixel;
-  ctx.fillStyle='rgba(246,246,243,.42)';
-  ctx.fillRect(rail,y,line,b);
-  for(let i=0;i<bands.length;i++){
-   const hot=i===Math.floor(p*bands.length),length=Math.min(portrait?17:26,(hot?17:11)*Math.max(1,.64/s));
-   ctx.fillStyle=hot?paper:'rgba(246,246,243,.55)';
-   ctx.fillRect(rail-length,Math.round((y+b*(i+.5)/bands.length)/pixel)*pixel,length,line)
-  }
-  const radius=19+7*pulse;
+  const pixel=1/(s*dpr),line=Math.max(1,Math.round(dpr))*pixel;
+  // Draw the beam underneath the scanner so its right end tucks cleanly behind the lens contour.
+  const beamW=beamX-x+18;
+  const radius=14+5*pulse;
   const laser=ctx.createLinearGradient(0,beam-radius,0,beam+radius);
-  laser.addColorStop(0,'rgba(255,12,0,0)');
-  laser.addColorStop(.38,'rgba(255,12,0,'+(.22+.14*pulse)+')');
+  laser.addColorStop(0,'rgba(255,14,0,0)');
+  laser.addColorStop(.38,'rgba(255,14,0,'+(.18+.12*pulse)+')');
   laser.addColorStop(.5,'#ff1a06');
-  laser.addColorStop(.62,'rgba(255,12,0,'+(.22+.14*pulse)+')');
-  laser.addColorStop(1,'rgba(255,12,0,0)');
+  laser.addColorStop(.62,'rgba(255,14,0,'+(.18+.12*pulse)+')');
+  laser.addColorStop(1,'rgba(255,14,0,0)');
   ctx.fillStyle=laser;
-  ctx.fillRect(x,beam-radius,beamX-x,radius*2);
-  const outer=Math.max(2*line,3.8+pulse),inner=Math.max(line,1.15+pulse*.65);
-  ctx.fillStyle='#ff1a06';ctx.fillRect(x,beam-outer/2,beamX-x,outer);
-  ctx.fillStyle='#fff2da';ctx.fillRect(x,beam-inner/2,beamX-x,inner);
-  glow(beamX,beam,16+10*pulse,.8+.15*pulse);
-  const pip=Math.max(4.5,2.75/s);
-  glow(rail,beam,pip*(3.6+pulse),.86);
-  ctx.fillStyle='#ff2035';ctx.beginPath();ctx.arc(rail,beam,pip,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=paper;ctx.fillRect(rail-pip*1.65,beam-line,pip*3.3,2*line)
+  ctx.fillRect(x,beam-radius,beamW,radius*2);
+  const outer=Math.max(2*line,3.4+pulse*.8),inner=Math.max(line,1.1+pulse*.5);
+  ctx.fillStyle='#ff1a06';ctx.fillRect(x,beam-outer/2,beamW,outer);
+  ctx.fillStyle='#fff2da';ctx.fillRect(x,beam-inner/2,beamW,inner);
+  glow(beamX,beam,11+5*pulse,.52+.12*pulse);
+  if(image.naturalWidth)ctx.drawImage(image,beamX-nozzleU*drawW,beam-nozzleV*drawH,drawW,drawH)
  }
 
  function handset(p,k,time,ring,speak){
@@ -232,8 +214,11 @@ function createStage(canvas,isPhone){
   if(image.naturalWidth){
    ctx.drawImage(image,0,0,size,high);
    const ledU=608.28/1400,ledV=226.8/1005;
-   const light=Math.min(1,k*.84+ring*.98);
-   if(light>0)glow(ledU*size,ledV*high,28+16*light,light)
+   const light=Math.min(1,ring*.98);
+   if(light>0){
+    glow(ledU*size,ledV*high,13+5*light,light);
+    glow(ledU*size,ledV*high,28+16*light,light*.92)
+   }
   }
   ctx.translate(size*.987,high*.213);
   ctx.fillStyle=paper;
@@ -390,7 +375,7 @@ function createStage(canvas,isPhone){
   e.target.setPointerCapture(e.pointerId);
   const fader=e.target===handle;
   drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,band:null,fader,
-   grip:fader&&e.clientX>handle.getBoundingClientRect().right,origin:pos};
+   grip:fader,origin:pos};
   move(e)
  };
  toy.onpointermove=move;

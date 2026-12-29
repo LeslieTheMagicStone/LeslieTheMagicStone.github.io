@@ -355,7 +355,7 @@ export const archive = {
     },
     {
       id: 'arc-exit-code', date: '2026/01', title: 'Exit Code: 1',
-      meta: ['合作项目（程序），复古桌面潜入解谜', 'Team (Programmer), retro desktop stealth puzzle'],
+      meta: ['合作项目（主程），复古桌面潜入解谜', 'Team (Lead Programmer), retro desktop stealth puzzle'],
       award: null,
       hook: ['表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。', 'Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.'],
       previewCount: 3,
@@ -384,7 +384,7 @@ export const archive = {
     },
     {
       id: 'arc-unmoored', date: '2026/07 – 11', title: 'Unmoored',
-      meta: ['合作项目（主程），双人连绳协作平台', 'Team (Lead Programmer), tethered co-op platformer'],
+      meta: ['合作项目（程序），双人连绳协作平台', 'Team (Programmer), tethered co-op platformer'],
       award: null,
       hook: ['两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。', 'Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.'],
       previewCount: 3,
