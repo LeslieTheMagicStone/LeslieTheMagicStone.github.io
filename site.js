@@ -4,7 +4,6 @@ const scenes=articles.map(article=>[...article.querySelectorAll(':scope > sectio
 const canonical=fragment=>fragment==='in-play'?'levels':fragment==='forge'?'arc-forge':fragment==='earlier-works'?'archive':fragment;
 const projectFor=fragment=>scenes.findIndex(list=>list.includes(canonical(fragment)));
 const wipe=$('scan-wipe');
-wipe.onanimationend=()=>{wipe.hidden=true};
 const about=$('about');
 const qs=selector=>document.querySelector(selector);
 const all=selector=>[...document.querySelectorAll(selector)];
@@ -50,7 +49,7 @@ function translateLabels(root){
 }
 function translate(){
  translateLabels(document);
- stageText();layoutAll();updateSound();
+ stageText();updateSound();
  if(inWork()){
   const title=articles[id].querySelector('h1 [lang="'+document.documentElement.lang+'"]').textContent;
   document.title=title+choose(' — 李乐石',' — Leshi Li');
@@ -61,8 +60,14 @@ function translate(){
 }
 function readingAnchor(){
  const rail=(inWork()?qs('.rail'):head).offsetHeight;
- const blocks=inWork()?articles[id].querySelectorAll('section, .essay-body, .loop-grid, .signs, .sign-zone, .levels-copy, .shift-head, .shift-grid, .shift-grid>div, .trick, .deception, .deception>div, .feel, .origin, .lenses, .lenses>div, .prototypes, .hardware, .hardware>div, .process-text, .replay, .sound-layout, .tracks, .track, .evolution-grid, .box-archive, .puc-board-grid, .puc-posters-grid, .reference-grid, figure, figcaption, .prose, p, .closing'):
-  [...beats,...rows];
+ const blocks=inWork()?articles[id].querySelectorAll(`
+  section, .project-mast, .artist, .instruments, .misuse, .principles>div, .calculator,
+  .jam, .game, .sound-layout, .sound-notes>div, .tracks, .track, .reference-grid,
+  .mechanics, .loop-grid, .signs, .sign-zone, .hardware>div, .process-text, .replay,
+  .levels-copy, .shift-head, .chart-scroll, .chapter, .trick, .feint, .turn-flow, .feel,
+  .month, .milestone, .milestone-copy, .milestone-art, .replay-summary, .evolution-grid, .box-archive,
+  .display-grid, .display-grid>img, .recognition, .origin, .puc-board-grid>img,
+  .puc-posters-grid>img, figure, figcaption, .prose, p, h3, .closing`):[...beats,...rows];
  // Ignore the pinned diagram while the notes beside it keep scrolling.
  const line=Math.max(rail,innerHeight*.3);
  let anchor=null,best=-Infinity;
@@ -81,7 +86,7 @@ for(const b of all('.lang'))b.onclick=()=>{
  const anchor=readingAnchor();
  const top=anchor?.getBoundingClientRect().top;
  document.documentElement.lang=en()?'zh-Hans':'en';
- translate();changeAddress(currentHash());
+ translate();layoutAll();changeAddress(currentHash());
  if(anchor){
   const restore=()=>scrollBy(0,anchor.getBoundingClientRect().top-top);
   restore();
@@ -108,7 +113,7 @@ function createGallery(root){
  function schedule(){
   clearTimeout(timer);
   if(!visible||root.hidden||images.length<2||desktop===mobile.matches||
-     lobby.hidden||document.hidden||about.open||
+     unfolding||lobby.hidden||document.hidden||about.open||
      (desktop&&(overStage||stage.contains(document.activeElement))))return;
   timer=setTimeout(()=>{
    const next=(index+1)%images.length;
@@ -275,49 +280,137 @@ function scrollToSection(fragment,instant=false){
    target.scrollIntoView({behavior:'instant',block:'start'})
  })
 }
+let transitionId=0,activeVt=null,clearEntry=null,unfoldTimer=0;
+const root=document.documentElement;
+function finishUnfold(){
+ if(!unfolding)return;
+ clearTimeout(unfoldTimer);
+ work.removeEventListener('animationend',onUnfoldEnd);
+ lobby.hidden=true;lobby.inert=false;
+ bop.setVisible(false);phone.setVisible(false);
+ work.classList.remove('is-unfolding');
+ scrollTo(0,0);
+ wipe.hidden=true;unfolding=false;
+ work.focus({preventScroll:true});
+ updateReading()
+}
+function onUnfoldEnd(event){
+ if(event.target===work&&event.animationName==='unfold')finishUnfold()
+}
+function cancelTransition(){
+ transitionId++;
+ finishUnfold();
+ activeVt?.skipTransition?.();activeVt=null;
+ clearEntry?.();
+ root.classList.remove('vt-down','vt-up')
+}
+function runTransition(direction,apply){
+ cancelTransition();
+ const id=transitionId;
+ const done=()=>{
+  if(id!==transitionId)return;
+  activeVt=null;
+  root.classList.remove('vt-down','vt-up');
+  if(!inWork()&&scrollY===0)bop.intro()
+ };
+ if(document.startViewTransition){
+  root.classList.add('vt-'+direction);
+  let applied=false;
+  const update=()=>{
+   // A skipped transition can still invoke a queued update after a newer navigation.
+   if(id!==transitionId||applied)return;
+   applied=true;apply()
+  };
+  const vt=activeVt=document.startViewTransition(update);
+  // A suspended document may miss the animation's last frame.
+  const timeout=setTimeout(()=>{
+   if(id!==transitionId||activeVt!==vt)return;
+   vt.skipTransition?.();update();done()
+  },1000);
+  vt.ready.catch(()=>{});
+  vt.finished.catch(()=>{}).then(()=>{
+   clearTimeout(timeout);
+   if(activeVt===vt)done()
+  });
+  return
+ }
+ apply();
+ const target=inWork()?work:lobby;
+ const name='enter-'+direction;
+ const finish=event=>{
+  if(event&&event.animationName!==name)return;
+  clearTimeout(timer);
+  target.removeEventListener('animationend',finish);
+  target.classList.remove(name);clearEntry=null;
+  done()
+ };
+ const timer=setTimeout(finish,440);
+ clearEntry=finish;
+ target.addEventListener('animationend',finish);
+ target.classList.add(name)
+}
 function openProject(fragment,gesture=false){
  fragment=canonical(fragment);
  const project=projectFor(fragment);
  if(project<0)return;
+ const scan=gesture&&!inWork()&&fragment==='bopshop';
  if(gesture){
   if(!inWork()){
    lobbyReturnScroll=scrollY;enteredProject=project;
    changeAddress(covers[visibleBeat],false,{scroll:lobbyReturnScroll})
   }else enteredProject=-1
  }
- const scan=gesture&&fragment==='bopshop';
- stopSounds(scan);pausePreviews();resetFilms();cleanScreen(false);
- clearTimeout(hoverTimer);overStage=false;
- wipe.hidden=!scan;
- bop.setVisible(false);phone.setVisible(false);
- id=project;
- lobby.hidden=true;work.hidden=false;syncGalleries();
- articles.forEach((article,i)=>article.hidden=i!==id);
- translate();
- scrollTo(0,0);
- if(scan)playFilm(film);
- if(gesture)changeAddress(fragment,true,{enteredProject,lobbyReturnScroll});
- if(fragment!==scenes[id][0])scrollToSection(fragment,true);
- work.focus({preventScroll:true});updateReading()
+ const apply=()=>{
+  stopSounds(scan);pausePreviews();resetFilms();cleanScreen(false);
+  clearTimeout(hoverTimer);overStage=false;
+  id=project;
+  if(scan){
+   unfolding=true;lobby.inert=true;
+   work.classList.add('is-unfolding');
+   wipe.hidden=false;
+   work.addEventListener('animationend',onUnfoldEnd);
+   unfoldTimer=setTimeout(finishUnfold,440)
+  }else{
+   bop.setVisible(false);phone.setVisible(false);
+   lobby.hidden=true
+  }
+  work.hidden=false;
+  articles.forEach((article,i)=>article.hidden=i!==id);
+  translate();syncGalleries();
+  if(gesture)changeAddress(fragment,true,{enteredProject,lobbyReturnScroll});
+  if(scan){
+   // Stay in the activating gesture for browsers that gate audible playback.
+   playFilm(film);
+   return
+  }
+  scrollTo(0,0);
+  if(fragment!==scenes[id][0])scrollToSection(fragment,true);
+  work.focus({preventScroll:true});updateReading()
+ };
+ if(gesture&&!scan)runTransition('down',apply);
+ else{cancelTransition();apply()}
 }
-function showLobby(index,y){
- wipe.hidden=true;
- resetFilms();pausePreviews();stopSounds();cleanScreen(false);
+function showLobby(index,y,keepRing=false,deferIntro=false){
+ resetFilms();pausePreviews();stopSounds(false,keepRing);cleanScreen(false);
  work.hidden=true;lobby.hidden=false;syncGalleries();
  translate();
  scrollTo(0,y??beats[index].offsetTop);
- if(scrollY===0)bop.intro();
+ layoutAll();
  bop.syncVisibility();phone.syncVisibility();
- updateLobby();
+ bop.drawNow();phone.drawNow();
+ if(scrollY===0&&!deferIntro)bop.intro();
+ updateLobby()
 }
 function focusBeat(index){
  [lobby,$('stage-phone'),$('archive-heading')][index].focus({preventScroll:true})
 }
 function returnHome(){
  const y=enteredProject===id?lobbyReturnScroll:undefined;
- showLobby(id,y);
- changeAddress(covers[visibleBeat],false,{scroll:scrollY});
- focusBeat(visibleBeat)
+ runTransition('up',()=>{
+  showLobby(id,y,false,true);
+  changeAddress(covers[visibleBeat],false,{scroll:scrollY});
+  focusBeat(visibleBeat)
+ })
 }
 function showArchive(arc,y){
  showEntry(arc);
@@ -326,6 +419,7 @@ function showArchive(arc,y){
 }
 function followURL(){
  if(writingHash)return;
+ cancelTransition();
  const fragment=canonical(currentHash());
  const lang=new URLSearchParams(location.search).get('lang');
  if(lang)document.documentElement.lang=lang==='en'?'en':'zh-Hans';
@@ -344,7 +438,7 @@ function followURL(){
 }
 window.addEventListener('popstate',followURL);
 for(const b of all('.back'))b.onclick=returnHome;
-$('to-story').onclick=()=>{changeAddress('story');scrollToSection('story')};
+$('to-story').onclick=()=>{cancelTransition();changeAddress('research');scrollToSection('research')};
 for(const a of all('#lobby a[href^="#"],#work a[href^="#"]')){
  a.onclick=e=>{
   if(e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
@@ -352,25 +446,28 @@ for(const a of all('#lobby a[href^="#"],#work a[href^="#"]')){
   const fragment=canonical(a.hash.slice(1));
   const index=covers.indexOf(fragment),arc=archiveRowFor(fragment);
   if(arc>=0){
-   showArchive(arc);
+   cancelTransition();showArchive(arc);
    changeAddress(fragment,true,{scroll:scrollY});
    selectors[arc].focus({preventScroll:true})
   }else if(index>=0){
+   const ring=index===1&&!muted&&!activeCall;
    if(inWork()){
-    // A hidden lobby reports zero for every beat.
-    lobby.hidden=false;
-    showLobby(index,beats[index].offsetTop);
-    changeAddress(fragment,true,{scroll:beats[index].offsetTop});
-    focusBeat(index)
+    if(ring)sound('ring',true);
+    runTransition('down',()=>{
+     showLobby(index,undefined,ring,true);
+     changeAddress(fragment,true,{scroll:scrollY});
+     focusBeat(index)
+    })
    }else{
+    cancelTransition();
     changeAddress(fragment,true,{scroll:beats[index].offsetTop});
-    beats[index].scrollIntoView({behavior:'smooth',block:'start'})
+    beats[index].scrollIntoView({behavior:'smooth',block:'start'});
+    if(ring){phone.restartRing();sound('ring')}
    }
-   if(index===1&&!muted&&!activeCall){phone.restartRing();sound('ring')}
   }else if(!inWork()||projectFor(fragment)!==id){
    openProject(fragment,true)
   }else{
-   changeAddress(fragment);scrollToSection(fragment)
+   cancelTransition();changeAddress(fragment);scrollToSection(fragment)
   }
  }
 }
@@ -395,7 +492,7 @@ function selectLabel(i){
 for(const [i,b] of scanButtons.entries())b.onclick=()=>selectLabel(i);
 
 for(const b of all('.about-open'))b.onclick=()=>{
- wipe.hidden=true;clearTimeout(hoverTimer);
+ cancelTransition();clearTimeout(hoverTimer);
  stopSounds();pausePreviews();pauseFilms();
  about.showModal();syncGalleries()
 };
@@ -446,7 +543,10 @@ document.addEventListener('keydown',e=>{
   if(video&&e.code==='Space'&&!native&&!e.repeat){e.preventDefault();if(video.paused)playFilm(video);else video.pause()}
   return
  }
- if(e.key==='Escape'&&activeCall)endCall()
+ if(e.key==='Escape'){
+  cancelTransition();
+  if(activeCall)endCall()
+ }
 });
 history.scrollRestoration='manual';
 followURL();

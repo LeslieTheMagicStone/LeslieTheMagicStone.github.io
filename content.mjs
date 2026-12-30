@@ -12,16 +12,61 @@ export const lobby = {
   ]
 };
 export const title = ['收银员正在打碟', 'Bop Shop'];
-export const deck = [
-  ['print/bopshop-slides.pdf', ['Bop Shop 8 页展示稿（PDF）', 'Bop Shop 8-slide deck (PDF)'], 'bopshop-slides.pdf']
-];
+export const research = {
+  subtitle: ['用真实超市扫码枪游玩的实体节奏游戏','A physical rhythm game played with a real supermarket barcode scanner'],
+  artist: ['和田永与 ELECTRONICOS FANTASTICOS!', 'Ei Wada &amp; ELECTRONICOS FANTASTICOS!'],
+  bio: ['第一次想拿扫码枪玩音乐，是看了和田永和他的艺术团体 ELECTRONICOS FANTASTICOS! 演奏条码琴。和田永是 1987 年出生的日本艺术家、音乐人。他把淘汰的家电改成乐器，光是显像管电视，就能拿来弹、拿来敲。','I first wanted to play music with a scanner after watching Ei Wada and his collective ELECTRONICOS FANTASTICOS! perform with the Barcoder. Born in 1987, the Japanese artist and musician turns discarded appliances into instruments. Old TV sets alone give him strings to strum and drums to beat.'],
+  barcoder: ['条码琴','The Barcoder'],
+  signal: ['他把超市扫码枪的扫描信号直接接到扬声器上。条纹的粗细和间距改变了信号的频率，听起来就有了高低音。手扫得多快、在哪儿停一拍，都能用来演奏旋律和节奏。','Wada routes the scan signal from a supermarket scanner straight to a speaker. The width and spacing of the bars change the signal frequency, so you hear different pitches. By varying the speed and rhythm of each pass, he plays melodies and beats.'],
+  instruments: [['gamelan','Braun Tube Gamelan'],['telelele','Telelele'],['odaiko','CRT O-Daiko']],
+  misuse: ['创造性误用','Creative Misuse'],
+  principles: [
+    [['反差感','Playful Contrast'],['在收银台听惯了那声「滴」，突然听见有人拿它演奏，光是这个反差就让人想笑。','You know that beep from the checkout line. Hearing someone play a tune with it catches you off guard and makes you smile.']],
+    [['自带直觉','Built-in Affordance'],['换了个玩法，手上的动作还是熟悉的。拿到扫码枪，玩家就知道怎么握、往哪儿瞄。','The scanner has a new job, but the grip and the aim are familiar. Players know what to do as soon as they pick it up.']]
+  ],
+  calculator: ['计算器音乐','Calculator Music'],
+  keypad: ['用 AR-7778 计算器弹歌也是一样。平时按来算账的数字键，各有各的音高，按顺序敲下去就能弹出一整段旋律。','The AR-7778 calculator works much the same way. Each number key has its own pitch, so the same keypad you use for sums can play a whole melody.']
+};
+export const design = {
+  inspiration: 'https://www.youtube.com/watch?v=bOfpQt4KFCc',
+  turn: ['在 Barcoders Jamming 里，扫过条纹，音乐就出来了。可我在超市结账，最忙的是「滴」之前那几下。于是到了 Bop Shop，转过纸箱、找到贴纸、扣下扳机，都要踩着拍子来。','In Barcoders Jamming, scanning stripes makes the music. In Bop Shop, the rhythm shifts to what your hands do before the beep: turning the box, finding the sticker, and pulling the trigger on beat.'],
+  games: [
+    {
+      title:['节奏天国','Rhythm Heaven Fever'], credit:'Nintendo SPD / TNX, 2011',
+      href:'https://www.nintendo.co.jp/wii/somj/games/game6.html', images:['3.jpg','4.jpg','5.jpg'],
+      body:['我喜欢它用两个按键就能把一小段情景打得很准。我把两个动作分给两只手，左手转、右手扫。两次没过就能先跳过，到最后再补玩。','I borrowed the short vignettes, tight timing and two simple inputs, one for each hand. Spin with the left, scan with the right. You can skip a stage after two failed attempts and play it again at the finale.']
+    },{
+      title:['太鼓达人','Taiko no Tatsujin: Rhythm Festival'], credit:'Bandai Namco, 2022', images:['bop-ref-taiko'],
+      body:['连击越长，观众跳得越起劲。我还让每次命中都添一位舞伴，重来时也不散场。第一次玩的人也能慢慢攒满一屋子观众。','Long streaks make the crowd dance harder. I also add a dancer for every hit and keep the crowd through retries, so a first-time player can fill the room too.']
+    },{
+      title:['Pikuniku','Pikuniku'], credit:'Sectordub / Devolver Digital, 2019',
+      href:'https://pikuniku.net/presskit/sheet.php?p=pikuniku', images:['9.png'],
+      body:['给简单的几何图形添上弹来弹去的手脚，箱子转得再快，也能一眼认出是哪一面。第一章里，小人还会咿咿呀呀地帮你数拍。','Simple shapes with springy limbs stay readable through a fast spin. The characters have their own little chirps, which also count out the beat in Chapter 1.']
+    },{
+      title:['蔚蓝','Celeste'], credit:'Maddy Makes Games, 2018', images:['bop-ref-celeste'],
+      body:['跑出平台边缘还能起跳，提前按下的跳跃也算数。我给早扫和晚扫都留了余地，条码只扫到一截也尽量认出来。玩家跟着提示试几次，就能自己摸清节奏。','Celeste gives you coyote time and buffers early jumps. I widened the scan window and recovered partial codes, so players can learn the timing by trying it, without written instructions.']
+    }
+  ]
+};
+export const music = {
+  lead: ['1974 年，超市收银台第一次扫出商品条码。店里看起来什么样、听起来什么样，我都从 70 年代找起。','The first supermarket barcode was scanned in 1974. That gave me a decade to draw on for both the look and the sound of the shop.'],
+  tracks: [
+    ['弹跳的合成贝斯与电钢','Bouncy synth bass and electric piano'],
+    ['切分鼓点','Syncopated drums']
+  ],
+  pillars: [
+    [['70 年代放克与比波普','70s Funk &amp; Bebop Energy'],['最早研究比波普时，我记下了 Bop 这个名字，也留下了它的摇摆感。即兴的部分后来写成了固定谱面。我从 Suno 生成的曲子里挑出 120 BPM 的 Electro-Funk 和 Nu-Disco，四四拍要清楚，高频还得留点空，让扫码的「滴」冒出来。','Early experiments with bebop gave the game its name and swing. I simplified the improvisation into preset charts and picked 120 BPM Electro-Funk and Nu-Disco tracks I generated in Suno, with a clear 4/4 pulse and room up top for the beep.']],
+    [['两段式拟音与人声节拍','Two-Step Foley &amp; Chirps'],['《节奏天国》里，抛出去和接回来各有一声。我也把小人起跳和落袋拆开，扣下扳机听见它跳起来，隔一下才听见纸袋里一声「扑通」。算上报拍的哼唱，一共做了 29 条音效，听着也能跟上拍子。','Rhythm Heaven gives the throw and the catch separate sounds. Pull the trigger and you hear a character jump, then a soft thump as it lands in the bag. Across 29 custom effects, chirps call the beat and the two-part foley lets you follow it by ear.']]
+  ]
+};
+
 export const intro = [
   ['左手转动蛋糕转盘上的纸箱，右手握着超市扫码枪。屏幕上亮起哪个图案，就把贴着它的那一面转到跟前，踩着拍子扣下扳机。', 'Spin the cardboard box on a cake turntable with your left hand. Hold a supermarket scanner in your right. Turn the matching sticker toward you and pull the trigger on the beat.'],
   ['轮到星星那一拍，右手得伸出去，扫旁边那只纸袋。选菜单、暂停、重来，也都用这把枪，全程不用碰键盘和鼠标。', 'When the star comes up, reach over and scan the paper bag. You can scan your way through the menus, pause and retry without ever touching a keyboard or mouse.']
 ];
 export const loop = [
-  [['看提示','Read the Cue'],['看箱子上方的图案图标，盯着彩色包络线往箱子缩紧。','Check the shape icon above the box and watch the colored outline shrink onto the box.']],
-  [['转箱踩拍扫','Spin and Scan on Beat'],['左手把对应贴纸转到正前方，等包络线贴上箱子那一拍扣下扳机。','Turn the box until the right sticker faces you, then pull the trigger when the outline meets the box.']],
+  [['看提示','Read the Cue'],['看箱子上方的图标，盯着彩色轮廓往箱子缩紧。','Check the shape icon above the box and watch the colored outline shrink onto the box.']],
+  [['转箱踩拍扫','Spin &amp; Scan on Beat'],['左手把对应贴纸转到正前方，等轮廓线贴上箱子那一拍扣下扳机。','Turn the box until the right sticker faces you, then pull the trigger when the outline meets the box.']],
   [['攒起欢呼人群','Build the Crowd'],['每扫中一拍，小人跳进纸袋里，收银台后的观众也越聚越多。','Each hit sends a character into the paper bag and adds dancers to the crowd behind the counter.']]
 ];
 export const levels = {
@@ -30,8 +75,15 @@ export const levels = {
     [['找拍子','Find the Beat'],['先连扫九次圆形，等三角形出现再学转箱。','Nine circles give you time to find the beat before the triangle asks you to turn.']],
     [['跟住拍子','Hold the Beat'],['多了方块这一面，左手得提前动起来。','Square adds a third face. Start each turn a little earlier.']],
     [['箱子和纸袋','Two Boxes'],['箱子上只扫圆形，看到星星就伸手去扫纸袋。','Back to circles on the box. Reach across to the bag for the star.']],
-    [['连扫两拍','Double Up'],['两层包络线相隔一拍收紧，在箱子和纸袋间连扫两次。','Two outlines close a beat apart for quick double scans on the box and bag.']],
+    [['连扫两拍','Double Up'],['两层轮廓线相隔一拍收紧，在箱子和纸袋间连扫两次。','Two outlines close a beat apart for quick double scans on the box and bag.']],
     [['完整轮班','Full Shift'],['四面和纸袋都用上了。屏幕里的箱子开始提前转向下一面。','All four faces and the bag come into play. The box turns early to show what’s next.']]
+  ],
+  encore: [['再来一拍','One More Tap'],['来回切换','Back &amp; Forth'],['三三二拍','Three Three Two'],['换手接力','Changing Hands'],['终场返场','Last Call']],
+  difficulty: [3,4,2,3,4,5,3.5,4,5,4],
+  shapes: ['ct','cts','c*','ct*','ctso*'],
+  flows: [
+    [['提前转到圆形','Circle turns into view'],['跟着转到圆形','Turn to Circle'],['命中，建立信任','A hit builds trust']],
+    [['提前转到圆形','Circle turns into view'],['下意识跟转','Turn by reflex'],['要扫方块，赶紧拧回','Square. Spin back']]
   ],
   trick: [
     ['有一次，提示还没出来，屏幕里的箱子就转错了面。我跟着转了过去，赶在拍子落下前又拧了回来。救回这一拍挺好玩，我就把这个 bug 留到了返场。','Once, a bug made the box turn to the wrong face before the cue. I followed it, then spun back just in time. Saving that beat felt so good I kept the trick for the Encore.'],
@@ -46,35 +98,56 @@ export const feel = [
   ['玩《蔚蓝》的时候，光是让 Madeline 跑来跑去我就很开心。加速、急停，落地那一下的动画和声音，哪怕拿掉目标，我也想再跳一次。','Sometimes I play Celeste just to run back and forth as Madeline. The way she accelerates, stops short and lands makes me want to jump again, even with nowhere to go.'],
   ['我想把这种手感留在两拍之间。右手扣扳机只用一瞬，左手却能顺着转盘的惯性，把下一面带到跟前。要是瞄偏一点就得按停箱子重扫，这点流动性就没了。','I wanted that feeling between beats. A squeeze takes an instant, but my left hand can ride the momentum of the turntable right into the next scan. If I have to stop the box and aim twice, that flow disappears.']
 ];
-export const design = {
-  origin: ['创造性误用','Creative Misuse'],
-  inspiration: 'https://www.youtube.com/watch?v=bOfpQt4KFCc',
-  lead: [
-    '看和田永（Ei Wada）和 ELECTRONICOS FANTASTICOS! 演奏 {video} 时，扫过条纹，音乐就出来了。我也想拿扫码枪玩音乐。大家一上手就知道怎么握、往哪儿瞄，可谁会想到拿它打碟？',
-    'In {video}, Ei Wada and ELECTRONICOS FANTASTICOS! make music by scanning stripes. I liked the surprise of playing a checkout tool like an instrument. You already know how to hold it and where to aim.'
+export const timeline = [
+  ['Sep', [
+    ['12','proto-piano',['V1 条码钢琴','V1 Barcode Piano'],
+      ['抽爵士大师卡，扫一排条码琴键弹和弦。光是教和弦就花了好久，换鼠标划过琴键，居然也一样好玩。','You drew jazz chord cards and scanned a flat barcode keyboard. The chords took ages to teach, and a mouse was just as much fun.']],
+    ['22','proto-midnight',['V2 午夜补给站','V2 Midnight Shop'],
+      ['扫小、中、大三种商品，分别添上一拍、两拍、四拍。试玩时我写好一段节奏让大家跟着扫，反倒比现场即兴更受欢迎。','Scanning small, medium or large items added one, two or four beats. In playtests people preferred following a chart I wrote to improvising their own.']]
+  ]],
+  ['Nov', [
+    ['02','bop-iter-box',['转向纸箱','Box Pivot'],
+      ['我把平铺的卡片贴到纸箱四面。要踩准下一拍，得先伸手把箱子转过来。第一版转箱玩法就这么跑通了。','I moved the flat cards onto four sides of a box. Turning it in time for the next scan gave me the first playable box loop.']],
+    ['21','bop-iter-retry',['首轮试玩与重来流程','First Playtest &amp; Retry Flow'],
+      ['调了扫码枪的曝光，让箱子转着也能读。第一次试玩，重来还得放下枪去摸鼠标，等 6 秒又嫌久，过关却来不及喘气。我把等待缩到 3 秒，加了暂停。','I tuned the exposure to read a spinning box. Players had to reach for a mouse to retry. Six seconds felt too long to wait, yet clears felt rushed. I cut the wait to three seconds and added a pause.']],
+    ['23','bop-iter-campus',['校园试玩','Campus Playtest'],
+      ['来学校试玩的客人卡在了第一章。箱子转得太勤，枪又容易漏扫。我让前面大部分拍子都落在同一面，也把命中反馈调得更紧。','Visitors on campus struggled with frequent turns and missed scans in Chapter 1. I kept most of the cues on one face and tightened the hit feedback.']],
+    ['29','bop-iter-menu',['全程扫码菜单','Hands-Off Menu Input'],
+      ['菜单也全改成扫码。起初照着手柄做了方向键，没人记得哪个图案代表「下」。主菜单才四项，干脆把贴纸图标直接放在选项旁。','I moved every menu onto the scanner. Nobody remembered which shape meant “down” on my makeshift D-pad, so I put a sticker icon beside each option.']],
+    ['30','bop-iter-70s',['70 年代视觉定调','70s Visual Direction'],
+      ['把店铺搬回 70 年代，用暖红色和 Blippo 字体做招牌，画了结账流程的分镜，也出了第二版贴纸。','Warm reds and Blippo lettering turned the prototype into a 1970s grocery store. I drew checkout storyboards and made the V2 stickers.']]
+  ]],
+  ['Dec', [
+    ['01','bop-iter-cube',['分体条码方块试错','Split-Code Cube Trial'],
+      ['我把条码拆成两半，试着让玩家拧动上下两块，把条纹对齐再扫。做出来的方块太重，连着转几拍就吃力，只好作罢。','I split each barcode across a two-part cube. You twisted the halves to line up the bars before scanning. The cube was too heavy to turn on beat, so I cut it.']],
+    ['05','bop-iter-mascot',['吉祥物与纸箱角色','Mascot &amp; Box Cast'],
+      ['原想让店长出场教大家玩。他一露面有点吓人，讲完规则又耽误开局。我把他那双橡皮管似的胳膊和腿留给了箱子四面的小人。','I tried a store manager who explained the rules. He felt uncanny and slowed down the start. His rubbery limbs lived on in the characters on the four box faces.']],
+    ['13','bop-iter-clicker',['印稿套件与青轴按压器','Print Kit &amp; Merch'],
+      ['条纹拉高，横着重复五遍，瞄偏一点也能扫。这天还做完了箱体的白墨水晶贴，设计了一个装青轴的 3D 打印扫码枪按压器。','I stretched the bars taller and repeated them five times to give your aim some leeway. I finished the UV box transfers and designed a 3D-printed scanner clicker with a blue switch.']],
+    ['16','bop-iter-juice',['判定、动效与重来宽容','Timing, Juice &amp; Retry Relief'],
+      ['早一点、晚一点都能拿 Good，目标条上添了火焰。谱面里 7 处连续翻两面全删了。重来时观众留下，没过两次可以先跳过，到最后再补玩。','I added early and late Good windows and flames on the goal bar, then cut all seven double flips. Dancers stayed for retries. After two failed attempts you could skip a stage and replay it at the finale.']],
+    ['17','bop-iter-load',['降低视觉负担','Reducing Cognitive Load'],
+      ['速度一快，眼睛不知道该盯倒数的三个点还是箱子。我把倒数收成一圈缩紧的轮廓，加上人声报拍，也让程序试着认出只扫到一截的条码。','At speed, players had to choose between watching three countdown dots and the box. I replaced the dots with one shrinking outline, added wordless chirps and began recovering partial scans.']],
+    ['19','bop-iter-turntable',['展台现场热修','Live Exhibition Hotfixes'],
+      ['纸箱搁在桌上，大家都不敢动。我当场下单了蛋糕转盘。又把屏幕上的条码换成指向桌面的箭头，快拍提示改成蓝色，返场加了假转箱。','Visitors hesitated to spin a bare box, so I ordered a cake turntable at the booth. I replaced on-screen codes with arrows pointing to the table, turned fast cues blue and added feints to the Encore.']],
+    ['22',null,['漏扫回放与手感分离','Booth-Data Replay &amp; Feel'],
+      ['展台留下的 2,196 张漏扫图里，我标出了能看清的 172 张，找回 163 张（94.8%），没有认错贴纸。判分按漏扫那一刻算，命中反馈单独调到稳定的节奏。','Of 2,196 booth misses, I could label 172 by sight. The decoder recovered 163 of those (94.8%) with zero mix-ups. I scored the original beat and timed the hit feedback separately to keep it steady.']]
+  ]]
+];
+export const display = {
+  shots: [
+    ['展台上的玩家和纸袋','A player at the counter with the paper bag'],
+    ['转箱找条码','Turning the box to find a barcode'],
+    ['展台试玩现场','Visitors trying the game'],
+    ['收银台和选曲界面','The checkout setup and chapter selection'],
+    ['扫码动作和游戏画面对照','A live scan alongside the game'],
+    ['扫码枪和贴好条码的纸箱','The scanner and the labelled box']
   ],
-  turn: ['在超市自助结账，最费工夫的其实是「滴」之前那几下，翻过来，找到条码，对准枪口。我把条码贴到纸箱四面，试着把找码的动作也踩进拍子里。','At the self-checkout, half the work comes before the beep. You turn the groceries over, find the code and line up the scanner. I put a code on each side of a box to bring that search into the rhythm.'],
-  lenses: [
-    [['节奏天国','Rhythm Heaven Fever'],['跟着提示一问一答，左手转，右手扫。两次没过可以先跳过，最后再回来补这一关。','I split the call and response between two hands. Spin, then scan. After two failed attempts you can skip a stage and replay it at the finale.']],
-    [['太鼓达人','Taiko no Tatsujin'],['连击越长，观众跳得越起劲。重来时观众都还在，新手也能慢慢攒满一屋子人。','Streaks bring out livelier dances. The crowd stays through retries, so even a beginner can fill the room.']],
-    [['Pikuniku','Pikuniku'],['箱子转得再快，靠轮廓也能分清是哪一面。第一章里，小人咿咿呀呀地帮你数拍。','Simple silhouettes stay readable through a fast spin. Wordless chirps call out the beat in Chapter 1.']],
-    [['蔚蓝','Celeste'],['跑出平台边缘还能起跳。受这点宽容启发，我给早扫和晚扫都留了余地，第一关让人边试边学。','Coyote time inspired a little leeway for early and late scans. The opening teaches timing through play, without instructions.']]
+  awards: [
+    ['第十一届中国大学生游戏设计大赛（金辰奖）实物类铜奖','Bronze Award, 11th China Collegiate Game Design Competition (Physical Game Track)'],
+    ['参展星图游戏嘉年华','Exhibited at StarMap Game Carnival']
   ],
-  images: [
-    ['proto-piano',['条码钢琴','Barcode Piano'],['抽爵士大师卡，扫一排琴键弹和弦。教和弦花了好久，换鼠标划过琴键，居然也一样好玩。','You drew jazz cards and scanned a row of keys to play chords. The chords took ages to teach, and a mouse was just as much fun.']],
-    ['proto-midnight',['午夜补给站','Midnight Shop'],['小、中、大三种商品各占一、二、四拍。试玩时我写好一段节奏让大家跟着扫，反倒比现场即兴更受欢迎。','Small, medium and large items added one, two or four beats. In playtests people preferred following a pattern I wrote to improvising their own.']]
-  ],
-  iterations: [
-    {title:['看见哪个就扫哪个','Scan the menu'],body:[
-      ['失败重来还得放下枪去摸鼠标，我就把菜单全改成扫码操作。起初沿用手柄方向键，没人记得哪个图案代表「下」。主菜单才四项，干脆把贴纸图标直接放在选项旁。','Reaching for a mouse to retry broke the rhythm, so I moved every menu onto the scanner. Nobody remembered which shape meant “down” on my makeshift D-pad. With only four options, I could put a sticker icon next to each one.']
-    ]},
-    {title:['只看一条线','One cue for timing'],body:[
-      ['图标上方原来还有三个点倒数。慢的时候能看清，快起来就不知道该盯着点还是箱子。我删掉了三个点，展台上只用说一句「线贴到箱子就按」。','Three dots counted down above the icon. At speed, people had to choose between watching the dots and the box. I cut the dots. Now I just say, “Pull when the outline meets the box.”']
-    ]},
-    {title:['在展台下单的蛋糕转盘','A cake turntable at the booth'],body:[
-      ['纸箱直接搁在桌上，谁都不敢乱动。有位玩家问，底下垫个转盘呢？我当场下单了一个蛋糕转盘。还是那个箱子，放上去，路过的人就想伸手拨一下。','Nobody wanted to move a cardboard box sitting on the table. A visitor suggested putting it on a turntable, so I ordered one for cakes right there at the booth. Same box, but now people reached out to give it a spin.']
-    ]}
-  ]
+  scope: ['游戏设计、Unity 程序开发、扫码枪串口残码识别、纸箱与贴纸印稿套件及 70 年代视觉方向。','Game design, Unity programming, scanner serial decoding, printable box &amp; sticker kit, and 70s visual direction.']
 };
 export const hardware = [
   [['光学传感器','Optical Sensor'],['漏扫时传回一帧原图，让游戏从局部条纹认出贴纸。','A missed scan sends a raw camera frame so the game can decode a partial barcode.']],
@@ -82,17 +155,6 @@ export const hardware = [
   [['扫码枪蜂鸣器','Scanner Buzzer'],['关掉开机声，扫码的「滴」也交给游戏播放，跟着音乐走。','I silenced the startup chime and let the game play the beep in time with the music.']],
   [['USB 串口模式','USB Serial Mode'],['从模拟键盘切到 USB 串口，游戏就能给枪发指令，也能收图。','Switching from keyboard mode to USB serial lets the game send commands and receive camera frames.']]
 ];
-export const music = {
-  lead: ['1974 年，超市收银台第一次扫出商品条码。我把店里的声音也放回了 70 年代。','The first supermarket barcode scan was in 1974. That gave me a decade for the sound of the shop.'],
-  tracks: [
-    ['弹跳的合成贝斯与电钢','Bouncy synth bass and electric piano'],
-    ['切分鼓点','Syncopated drums']
-  ],
-  body: [
-    ['我从 Suno 生成的几版里挑了 120 BPM 的 Electro-Funk 和 Nu-Disco。四四拍的鼓点得足够清楚，高频还要留点空，让扫码的「滴」冒出来。','I chose 120 BPM Electro-Funk and Nu-Disco tracks from a set I generated in Suno. I listened for a clear 4/4 pulse and enough space up top for the scanner beep.'],
-    ['29 条音效里，我花时间最多的是小人起跳和落袋这两下。像抛球和接球，扳机一扣，听见它跳起来，隔一下才听见纸袋里一声「扑通」。','Of the 29 effects, I spent the most time on the jump and the landing. They work like a throw and a catch. Pull the trigger and you hear the character spring off the box, then a soft thump as it lands in the bag.']
-  ]
-};
 export const evolution = {
   stages: [
     {file: 'evo-v1', step: 'V1', title: ['单图形加短条码', 'Plain shape + short barcode'], body: ['一开始用的是标准短条码。枪凑近一点，或是箱子一斜，就容易漏读。', 'Started with a standard short barcode. Move close or tilt the box and it was easy to miss.']},
@@ -149,17 +211,17 @@ export const observations = [
   ['右图这一拍，谱面要的是红三角，镜头对着的却是暂停键。识别时我只让程序看图，不拿谱面猜答案。', 'In the shot on the right, the chart called for a red triangle but the scanner was pointing at pause. The decoder only sees the image. It never gets to peek at the chart.']
 ];
 export const chapters = {
-  story: {name: ['怎么玩', 'How to Play'], body: intro},
-  levels: {name: ['关卡与欺骗','Levels &amp; Deception']},
-  design: {name: ['灵感、参考与迭代', 'Inspiration and Iteration']},
-  scanner: {name: ['硬件重配与残码识别', 'Hardware &amp; Partial Decoding']},
-  sound: {name: ['声音与配乐', 'Music &amp; sound']},
-  stickers: {name: ['贴纸与纸箱', 'Stickers &amp; box']},
-  references: {name: ['参考图板', 'Visual references'], body: [
-    ['《节奏天国》的这三帧，把一拍拆成了三个动作。接住糖果，松手，落进盒子。在《Pikuniku》里，一个几何形状长出两条腿，就能跟着节奏蹦起来。', 'Three frames from Rhythm Heaven Fever show the timing of a catch. The hands close, let go, and a sweet drops into the box. In Pikuniku, a shape only needs a pair of legs to bounce to the beat.'],
-    ['再看玉米片包装、唱片店纸袋、爵士乐海报和印花布。几根平行线可以是唱片的纹路，也可以是纸箱上的条码。', 'The packaging references range from a cornflakes box to a record shop bag, a jazz poster and a printed textile. A few parallel lines can read as the grooves of a record or the bars on a sticker.']
-  ]}
+  design: ['灵感与参考','Inspiration &amp; References'],
+  sound: ['声音与配乐','Music &amp; Sound'],
+  references: ['视觉参考','Visual References'],
+  story: ['机制与玩法','Mechanics'],
+  scanner: ['硬件重配与残码识别','Hardware &amp; Partial Decoding'],
+  levels: ['关卡与欺骗','Levels &amp; Deception'],
+  iteration: ['迭代与测试','Iteration &amp; Playtest'],
+  stickers: ['贴纸与纸箱','Stickers &amp; Box'],
+  display: ['展台呈现','Final Display']
 };
+export const visualIntro = ['玉米片盒上的大字、唱片店纸袋上的条纹、爵士乐海报和印花布里的色块，都能用在这家 70 年代的杂货店里。把唱片的纹路拉直，就成了箱子上的条码。','I borrowed bold type from cereal boxes, stripes from a record shop bag and blocks of colour from posters and textiles for my 1970s shop. Straighten out the grooves of a record and you have the bars on a sticker.'];
 export const stickers = [
   ['4101', '橙圆', 'Orange circle', '箱侧', 'Box side'],
   ['4102', '红三角', 'Red triangle', '箱侧', 'Box side'],
@@ -170,8 +232,6 @@ export const stickers = [
 ];
 // Each image is an unaltered embedded original from the project's PureRef board.
 export const sources = [
-  {size:[320,180],files:['3.jpg','4.jpg','5.jpg'], label:['节奏天国', 'Rhythm Heaven Fever'], desc:['接住、松手、落盒','Catch, release, land'],href:'https://www.nintendo.co.jp/wii/somj/games/game6.html'},
-  {size:[2880,1800],files:['9.png'], label:['Pikuniku','Pikuniku'], desc:['几何角色的动作','Shapes in motion'],href:'https://pikuniku.net/presskit/sheet.php?p=pikuniku'},
   {size:[1120,1560],files:['46.webp'], label:["Sainsbury’s","Sainsbury’s"], desc:['玉米片包装','Cornflakes packaging'],href:'https://www.londonmuseum.org.uk/blog/sainsburys-food-packaging-history-own-label/'},
   {size:[1024,1018],files:['58.jpg'], label:['唱片店纸袋','Slough Record Centre'], desc:['音符和竖条纹','Notes and stripes'],href:'https://flashbak.com/british-record-store-bags-1960-1990-35773/'},
   {size:[1825,2560],files:['63.webp'], label:['蒙特勒爵士音乐节','Montreux Jazz Festival'], desc:['1978 年海报','1978 poster'],href:'https://www.montreuxjazzfestival.com/en/posters/'},
@@ -183,14 +243,12 @@ export const puc = {
   eyebrow: ['合作项目，程序与硬件改造', 'Team project, code and hardware'],
   intro: [
     ['桌边放着一台改装过的老式按键电话。屏幕里的报社办公室来电时，真机上的红灯跟着铃声一起闪。摘起听筒贴到耳边，能听见来自布宜诺斯艾利斯深夜的匿名电话，再按桌上便签拨出号码，进语音信箱翻线索。', 'A modified push-button telephone sits beside the screen. When a call arrives in the newsroom, the red lamp on the casing flashes with the ring. Lift the handset and an anonymous voice speaks from late-night Buenos Aires. Dial the numbers from desk notes to unlock the voicemail archive and piece the case together.'],
-    ['这是一款五人合作的实体外设叙事解谜游戏，先后在 ChinaJoy 2026、北京机核 BOOOM 和上海漕河泾展出。我在课程原型后期作为程序加入团队，接手日常玩法更新后，把重心放在了展会稳定性和电话机硬件的彻底重写上。', 'Por Una Cabeza is a five-person physical-controller mystery shown at ChinaJoy 2026, Gcores BOOOM in Beijing and Caohejing in Shanghai. I joined as a programmer late in the course prototype, took over ongoing gameplay updates, and then focused on making the build and hardware survive multi-day exhibitions.'],
-    ['把展机搬到现场，才发现桌上跑得通的原型和能连转三天的机器完全是两回事。下面记录了我去掉 SD 卡、改写串口实时音频流、自研双层载板，以及拆分重构整套工程工具链的过程。', 'Taking a desk prototype onto an exhibition floor exposes every weak joint. What follows covers dropping the SD card, streaming audio live over USB serial, designing a two-layer carrier board, and splitting the Unity codebase into a maintainable pipeline.']
+    ['这是一款五人合作的实体外设叙事解谜游戏，先后在 ChinaJoy 2026、北京机核 BOOOM 和上海漕河泾展出。我在课程原型后期作为程序加入团队，接手日常玩法更新后，把重心放在了展会稳定性和电话机硬件的彻底重写上。', 'Por Una Cabeza is a five-person physical-controller mystery shown at ChinaJoy 2026, Gcores BOOOM in Beijing and Caohejing in Shanghai. I joined as a programmer late in the course prototype, took over ongoing gameplay updates, and then focused on making the build and hardware survive multi-day exhibitions.']
   ],
   posters: [
     ['puc-poster-main', ['展台主视觉海报，由团队美术洪烨设计', 'Exhibition poster, designed by teammate Hong Ye']],
-    ['puc-poster-b6', ['同场印发的 B6 报刊单页，载有简介与完整团队分工', 'Companion B6 exhibition handout with synopsis and team credits']]
+    ['puc-booth', ['北京机核 BOOOM 展台上的电话机与开场界面', 'The telephone and opening screen at Gcores BOOOM in Beijing']]
   ],
-  booth: ['北京机核 BOOOM 展台实拍，老式电话机与开场界面', 'The telephone and opening screen at Gcores BOOOM in Beijing'],
   scene: {
     caption: ['1975 年布宜诺斯艾利斯的深夜报社桌面，电话、稿纸与打字机', 'A 1975 Buenos Aires newsroom desk at night: telephone, proofs and typewriter'],
     eyebrow: ['接手时的现场处境', 'What broke on the show floor'],
@@ -274,8 +332,7 @@ export const puc = {
       files: [
         ['print/phone-carrier-schematic.pdf', ['电话机载板原理图', 'Carrier board schematic'], 'phone-carrier-schematic.pdf'],
         ['print/phone-carrier-1to1.pdf', ['1:1 实物核对打印图', '1:1 footprint verification sheet'], 'phone-carrier-1to1.pdf']
-      ],
-      caption: ['元件装配位置图，左侧为后续话筒与扩展口预留了焊盘', 'Component placement map with reserved pads on the left for future mic and expansion headers']
+      ]
     }
   },
   tools: {

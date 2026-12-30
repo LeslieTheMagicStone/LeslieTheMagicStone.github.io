@@ -8,14 +8,15 @@ const articles=[$('case'),$('case-puc')];
 const paper='#f6f6f3';
 const bands=['conga','cowbell','clap','star_collect'];
 const samples={};
+let unfolding=false;
 let muted=false,activeCall=false,lingerTimer;
 for(const key of [...bands,'ring','voice']){
  const clip=samples[key]=new Audio();
  clip.preload=bands.includes(key)?'auto':'none';clip.src='media/'+key+'.wav';
  clip.volume=({ring:.18,voice:.86,conga:.52,cowbell:.4,clap:.42,star_collect:.54})[key];
 }
-function sound(key){
- if(muted||document.hidden||lobby.hidden)return;
+function sound(key,enteringLobby=false){
+ if(muted||document.hidden||(lobby.hidden&&!enteringLobby))return;
  pauseFilms();pausePreviews();
  const clip=samples[key];
  clip.muted=false;
@@ -50,9 +51,12 @@ function endCall(){
  samples.voice.pause();samples.ring.pause();
  stageText();phone.request()
 }
-function stopSounds(keepTails=false){
+function stopSounds(keepTails=false,keepRing=false){
  if(activeCall)endCall();
- for(const [key,clip] of Object.entries(samples))if(!keepTails||!bands.includes(key))clip.pause()
+ for(const [key,clip] of Object.entries(samples)){
+  if((keepTails&&bands.includes(key))||(keepRing&&key==='ring'))continue;
+  clip.pause()
+ }
 }
 function pickup(){
  if(activeCall){endCall();return}
@@ -263,7 +267,7 @@ function createStage(canvas,isPhone){
   clearTimeout(wakeup);wakeup=0;ringStart=performance.now();request()
  }
  function request(){
-  if(!frame&&visible&&!document.hidden&&!lobby.hidden&&!$('about').open)frame=requestAnimationFrame(draw)
+  if(!unfolding&&!frame&&visible&&!document.hidden&&!lobby.hidden&&!$('about').open)frame=requestAnimationFrame(draw)
  }
  function resetCue(){
   if(cueActive)aim=pos;
@@ -276,15 +280,15 @@ function createStage(canvas,isPhone){
   if(isPhone){pickup();return}
   openProject('bopshop',true)
  }
- function draw(t){
+ function draw(t,immediate=false){
   frame=0;
-  if(!visible||document.hidden||lobby.hidden||!s||$('about').open)return;
+  if(unfolding||!visible||document.hidden||lobby.hidden||!s||$('about').open)return;
   if(needsIntro)intro();
   // Only the slow breathing glow moves at rest. Track the fader at full rate.
   const hoverTarget=hovering&&(!isPhone||!activeCall)?1:0;
   const idle=!isPhone&&introStart===false&&!interacted&&!drag&&!hovering&&!overBars;
   cueActive=idle&&t>=cueAt;
-  if(!isPhone&&introStart===false&&!drag&&!hitK&&!glintK&&!cueActive&&
+  if(!immediate&&!isPhone&&introStart===false&&!drag&&!hitK&&!glintK&&!cueActive&&
      pos===aim&&hoverK===hoverTarget&&t-last<40){request();return}
   const dt=Math.min(55,t-last||16);last=t;
   const previousBand=Math.floor(pos*bands.length);
@@ -331,6 +335,13 @@ function createStage(canvas,isPhone){
   }
  }
 
+ // Snapshot the current pose before a view transition captures the lobby.
+ function drawNow(){
+  if(!visible||unfolding)return;
+  cancelAnimationFrame(frame);
+  if(needsIntro){needsIntro=false;introStart=false}
+  draw(performance.now(),true)
+ }
  function setVisible(on){
   if(visible===on)return;
   visible=on;
@@ -345,6 +356,7 @@ function createStage(canvas,isPhone){
   }
  }
  function syncVisibility(){
+  if(unfolding)return;
   const rect=canvas.getBoundingClientRect();
   setVisible(!lobby.hidden&&rect.bottom>0&&rect.top<innerHeight)
  }
@@ -442,11 +454,11 @@ function createStage(canvas,isPhone){
    if(!e.repeat)trigger()
   }
  };
- return {layout,request,setVisible,syncVisibility,intro,restartRing,resetCue}
+ return {layout,request,drawNow,setVisible,syncVisibility,intro,restartRing,resetCue}
 }
 const bop=createStage($('stage-bop'),false),phone=createStage($('stage-phone'),true);
 function layoutAll(){
- if(lobby.hidden)return;
+ if(unfolding||lobby.hidden)return;
  bop.layout();phone.layout()
 }
 addEventListener('resize',layoutAll);

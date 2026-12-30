@@ -1,6 +1,6 @@
 // Run node build.mjs after editing content.mjs. The generated page works over file://.
 import {writeFileSync} from 'node:fs';
-import {works, lobby, title, deck, chapters, loop, levels, feel, design, hardware, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
+import {works, lobby, title, research, intro, timeline, display, visualIntro, chapters, loop, levels, feel, design, hardware, music, evolution, boxArchive, scanNotes, replay, observations, stickers, sources, puc, archive} from './content.mjs';
 const write = (name, data) => writeFileSync(new URL(name, import.meta.url), data);
 const htmlEscape = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const dual = ([zh,en]) => zh===en ? zh : `<span lang="zh-Hans">${zh}</span><span lang="en">${en}</span>`;
@@ -24,38 +24,166 @@ const language = `<button class="lang" type="button" ${attr(['切换到英文','
 const audioToggle = `<button class="mute" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="waves" d="M15.5 8.5q4 3.5 0 7M18.5 5.5q7 6.5 0 13"/><path class="silent" d="m16 9 6 6m0-6-6 6"/></svg></button>`;
 const chevron = `<svg viewBox="0 0 30 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 12h26M16 1l11 11-11 11"/></svg>`;
 const paragraphs = body=>body.map(p=>`<p>${dual(p)}</p>`).join('\n');
-const columns = n=>chapters[n].body.map(p=>`<p class="prose">${dual(p)}</p>`).join('\n');
-const headLine = n=>`<h2 class="display">${dual(chapters[n].name)}</h2>`;
+const headLine = n=>`<h2 class="display">${dual(chapters[n])}</h2>`;
 const notesGrid = (items,group,marker=()=> '')=>`<div class="${group}">${items.map(([heading,body],i)=>`<div>
     ${marker(i)}<h3>${dual(heading)}</h3><p>${dual(body)}</p>
    </div>`).join('\n')}</div>`;
 const step = i=>`<small>${num(i)}</small> `;
-const loopGrid = loop.map(([heading,body],i)=>`<figure>
-     <img draggable="false" width="960" height="540" loading="lazy" src="media/bop-loop-${i+1}.webp" alt="">
-     <figcaption><h3>${step(i)}${dual(heading)}</h3><p>${dual(body)}</p></figcaption>
-    </figure>`).join('\n');
+const stickerSize = code=>`width="${code==='4201'?313:295}" height="224"`;
 const signs = [
   [['四面箱体','Four box sides'],stickers.slice(0,4)],
   [['旁边纸袋','Paper bag'],stickers.slice(4,5)],
   [['箱顶暂停','Box lid pause'],stickers.slice(5)]
 ].map(([label,group])=>`<figure class="sign-zone">
-     <div>${group.map(([code,zh,en])=>`<img draggable="false" width="54" height="42" loading="lazy" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}>`).join('')}</div>
+     <div>${group.map(([code,zh,en])=>`<img draggable="false" ${stickerSize(code)} loading="lazy" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}>`).join('')}</div>
      <figcaption>${dual(label)}</figcaption>
     </figure>`).join('\n');
 const detailSize = {
- 'proto-piano':[1200,675], 'proto-midnight':[1200,900],
- 'puc-poster-main':[1200,1617], 'puc-poster-b6':[1200,1689],
- 'puc-booth-repair':[1080,810], 'puc-breadboard':[1360,1020],
- 'puc-pcb-3d':[1600,1349], 'puc-pcb-top':[1600,1200]
+ 'bop-ch1':[960,536],
+ 'bop-ch2':[960,536],
+ 'bop-ch3':[960,536],
+ 'bop-ch4':[960,536],
+ 'bop-ch5':[960,536],
+ 'bop-disp-1':[1200,675],
+ 'bop-disp-2':[1200,675],
+ 'bop-disp-3':[1200,675],
+ 'bop-disp-4':[1200,675],
+ 'bop-disp-5':[1200,675],
+ 'bop-disp-6':[1200,675],
+ 'bop-iter-70s':[800,339],
+ 'bop-iter-box':[800,507],
+ 'bop-iter-campus':[728,520],
+ 'bop-iter-clicker':[800,591],
+ 'bop-iter-cube':[800,450],
+ 'bop-iter-juice':[800,579],
+ 'bop-iter-load':[628,471],
+ 'bop-iter-mascot':[800,450],
+ 'bop-iter-menu':[800,450],
+ 'bop-iter-retry':[800,254],
+ 'bop-iter-turntable':[800,606],
+ 'bop-loop-1':[960,540],
+ 'bop-loop-2':[960,540],
+ 'bop-loop-3':[960,540],
+ 'bop-mech-booth':[800,450],
+ 'bop-ref-celeste':[800,450],
+ 'bop-ref-jam1':[800,450],
+ 'bop-ref-jam2':[558,396],
+ 'bop-ref-taiko':[800,450],
+ 'bop-res-barcoder':[600,410],
+ 'bop-res-calc':[800,450],
+ 'bop-res-gamelan':[800,533],
+ 'bop-res-odaiko':[800,422],
+ 'bop-res-telelele':[800,374],
+ 'evo-v1':[984,984],
+ 'evo-v2':[1060,1060],
+ 'evo-v3':[1200,823],
+ 'proto-midnight':[1200,900],
+ 'proto-piano':[1200,675],
+ 'box-transfer':[1800,1273],
+ 'puc-booth-repair':[1080,810],
+ 'puc-booth':[1080,1376],
+ 'puc-breadboard':[1360,1020],
+ 'puc-desk':[1920,1080],
+ 'puc-pcb-3d':[1600,1349],
+ 'puc-pcb-assembly':[1600,1200],
+ 'puc-pcb-top':[1600,1200],
+ 'puc-poster-main':[1200,1617]
 };
-const detailFigure = ([file,caption,body])=>`<figure>
-   <div class="plate">
-    <img draggable="false" loading="lazy" width="${detailSize[file][0]}" height="${detailSize[file][1]}" src="media/${file}.webp" alt="">
-   </div>
-   <figcaption>${dual(caption)}</figcaption>${body?`<p>${dual(body)}</p>`:''}
-  </figure>`;
-const lead = design.lead.map(line=>line.split('{video}'));
-const inspiration = `${dual(lead.map(parts=>parts[0]))}<a href="${design.inspiration}" ${external}>${arrow('Barcoders Jamming')}</a>${dual(lead.map(parts=>parts[1]))}`;
+const photo = (file,label,loading='lazy')=>{
+ const [width,height]=detailSize[file];
+ const alt=label?'alt="'+htmlEscape(label[1])+'" '+attr(label):'alt=""';
+ return `<img draggable="false" loading="${loading}" width="${width}" height="${height}" src="media/${file}.webp" ${alt}>`
+};
+const loopGrid = loop.map(([heading,body],i)=>`<div>
+    ${photo('bop-loop-'+(i+1))}
+    <h3>${step(i)}${dual(heading)}</h3><p>${dual(body)}</p>
+   </div>`).join('\n');
+const instruments=research.instruments.map(([file,label])=>`<figure>
+    ${photo('bop-res-'+file)}<figcaption>${label}</figcaption>
+   </figure>`).join('\n');
+const gameFrames={'3.jpg':[320,180],'4.jpg':[320,180],'5.jpg':[320,180],'9.png':[2880,1800]};
+const gameCards=design.games.map(({title,credit,href,images,body})=>{
+ const label=href?`<a href="${href}" ${external}>${arrow(dual(title))}</a>`:dual(title);
+ const frames=images.map(file=>{
+  if(!gameFrames[file])return photo(file);
+  const [width,height]=gameFrames[file];
+  return `<img draggable="false" loading="lazy" width="${width}" height="${height}" src="refs/${file}" alt="">`
+ }).join('');
+ return `<div class="game">
+     <div class="game-art${images.length>1?' strip':''}">${frames}</div>
+     <h3>${label}</h3><small>${credit}</small><p>${dual(body)}</p>
+    </div>`
+}).join('\n');
+
+// Both languages share the same coordinates and line. Only one label layer is visible.
+function difficultyChart(){
+ const titles=[...levels.shift.map(([name])=>name),...levels.encore];
+ const points=levels.difficulty.map((value,i)=>({value,x:85+110*i,y:227-(value-1)*38}));
+ const labels=(x,y,pair,cls='')=>pair.map((value,i)=>
+  `<text x="${x}" y="${y}" lang="${i?'en':'zh-Hans'}" class="${cls}">${value}</text>`).join('');
+ const grid=Array.from({length:5},(_,i)=>{
+  const y=227-i*38;
+  return `<path class="grid" d="M38 ${y}H1130"/><text x="15" y="${y+5}">${i+1}</text>`
+ });
+ const ticks=points.map(({value,x,y},i)=>{
+  const title=titles[i].map((s,j)=>{
+   if(!j)return s;
+   const split=s.lastIndexOf(' ');
+   return s.slice(0,split)+` <tspan x="${x}" dy="17">${s.slice(split+1)}</tspan>`
+  });
+  return `<circle cx="${x}" cy="${y}" r="5"/><text class="score" x="${x}" y="${y-14}">${value}</text>
+      ${labels(x,256,['第 '+(i+1)+' 章','Ch '+(i+1)])}
+      ${labels(x,279,title,'chapter-name')}`
+ });
+ return `<div class="chart-scroll" tabindex="0" role="region" ${attr(['章节难度曲线','Chapter difficulty curve'])}>
+    <svg class="difficulty-chart" viewBox="0 0 1150 308" role="img" ${attr(['十章体感难度','Perceived difficulty over ten chapters'])}>
+     ${grid.join('')}
+     <path class="divider" d="M580 8V301"/>
+     ${labels(305,25,['正班（第 1 至 5 章）','Main Shift (Ch 1–5)'],'shift-label')}
+     ${labels(855,25,['返场（第 6 至 10 章）','Encore (Ch 6–10)'],'shift-label')}
+     <polyline points="${points.map(({x,y})=>x+','+y).join(' ')}"/>
+     ${ticks.join('\n     ')}
+     <path class="pointer" d="M305 103V152 M855 126V177"/>
+     ${labels(305,92,['首次伸手扫纸袋','First reach to the bag'],'chart-note')}
+     ${labels(855,199,['首次假转箱','First feint'],'chart-note')}
+    </svg>
+   </div>`
+}
+const shapeIcons={
+ c:'<circle cx="6" cy="6" r="4.3"/>',
+ t:'<polygon points="6,1.6 10.6,9.9 1.4,9.9"/>',
+ s:'<rect x="2" y="2" width="8" height="8"/>',
+ o:'<polygon points="4.2,1.6 7.8,1.6 10.4,4.2 10.4,7.8 7.8,10.4 4.2,10.4 1.6,7.8 1.6,4.2"/>',
+ '*':'<polygon fill="currentColor" stroke="none" points="6,1 7.45,4.3 11,4.6 8.3,6.95 9.1,10.5 6,8.6 2.9,10.5 3.7,6.95 1,4.6 4.55,4.3"/>'
+};
+const shiftCards=levels.shift.map(([title,body],i)=>`<div class="chapter">
+     ${photo('bop-ch'+(i+1))}
+     <small>Ch ${i+1}<span class="shapes" aria-hidden="true">${[...levels.shapes[i]].map(k=>`<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round">${shapeIcons[k]}</svg>`).join('')}</span></small>
+     <h3>${dual(title)}</h3><p>${dual(body)}</p>
+    </div>`).join('\n');
+const feints=levels.feints.map(([heading,body],i)=>`<div class="feint">
+      <h3>${step(i)}${dual(heading)}</h3><p>${dual(body)}</p>
+      <ol class="turn-flow">${levels.flows[i].map((label,j)=>`<li><span class="turn-mark" aria-hidden="true">${i&&j===2?'□':'○'}</span><span>${dual(label)}</span></li>`).join('')}</ol>
+     </div>`).join('\n');
+const replaySummary=`<div class="replay-summary">
+    <small>${dual(replay.caption)}</small>
+    ${replay.passes.map(([value,label])=>`<div><span>${dual(label)}</span><span>${value}</span><i style="width:${value}"></i></div>`).join('')}
+    <a href="#scanner">↑ ${dual(['对照六张贴纸的识别过程','Compare all six scans'])}</a>
+   </div>`;
+const milestones=timeline.map(([month,entries])=>`<div class="month">
+    <small class="eyebrow">${month}</small>
+    <div class="timeline-grid">${entries.map(([day,file,title,body])=>{
+     const paper=file==='bop-iter-mascot';
+     const plate=file?`<div class="milestone-art${paper?' paper':''}">${photo(file)}</div>`:replaySummary;
+     return `<div class="milestone">
+      ${plate}
+      <div class="milestone-copy">
+       <small>${month} ${day}</small>
+       <h3>${dual(title)}</h3><p>${dual(body)}</p>
+      </div>
+     </div>`
+    }).join('\n')}</div>
+   </div>`).join('\n');
 const iterations = items=>items.map(({title,body},i)=>`<section class="iteration">
     <h3>${step(i)}${dual(title)}</h3>
     <div class="prose">${paragraphs(body)}</div>
@@ -70,14 +198,14 @@ const track = (file,label,title,action)=>`<div class="track">
     <audio controls preload="none" src="media/${file}.m4a"></audio>
    </div>`;
 const tracks = music.tracks.map((title,i)=>track(`bgm-ch${i+1}`,`Chapter ${i+1} &nbsp; 120 BPM`,title,['试听第'+(i+1)+'章','Preview chapter '+(i+1)])).join('\n');
-const finalSheet = `<div class="final-sheet">${stickers.map(([code,zh,en])=>`<img draggable="false" loading="lazy" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}>`).join('')}</div>`;
+const finalSheet = `<div class="final-sheet">${stickers.map(([code,zh,en])=>`<img draggable="false" ${stickerSize(code)} loading="lazy" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}>`).join('')}</div>`;
 const evolutionCards = evolution.stages.map(stage=>`<figure class="${stage.final?'is-final':''}">
-   <div class="plate">${stage.final?finalSheet:`<img draggable="false" loading="lazy" src="media/${stage.file}.webp" alt="">`}</div>
+   <div class="plate">${stage.final?finalSheet:photo(stage.file)}</div>
    <figcaption><small>${stage.step}</small> ${dual(stage.title)}</figcaption>
    <p>${dual(stage.body)}</p>
   </figure>`).join('\n');
 const archiveLinks = files=>files.map(([href,label,file])=>`<a class="archive-link" href="${href}" ${external}><span><strong>${dual(label)}</strong><small>${file}</small></span><span aria-hidden="true">↗</span></a>`).join('\n');
-const motionFrames = sources.map((source,i)=>`<figure class="sample sample-${i}">
+const motionFrames = sources.map(source=>`<figure class="sample">
   <div class="reference">
    ${source.files.map(f=>`<img draggable="false" width="${source.size[0]}" height="${source.size[1]}" loading="lazy" src="refs/${f}" alt="">`).join('')}
   </div>
@@ -88,7 +216,7 @@ const iconComputer = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const iconArrowDown = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`;
 const iconCheck = `<svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 const iconX = `<svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
-const scannerTabs=stickers.map(([code,zh,en],i)=>`<button type="button" data-id="${code}" aria-pressed="${i===0}" aria-controls="scan-result" ${attr([zh,en])}><img draggable="false" src="print/${code}.svg" alt=""></button>`).join('');
+const scannerTabs=stickers.map(([code,zh,en],i)=>`<button type="button" data-id="${code}" aria-pressed="${i===0}" aria-controls="scan-result" ${attr([zh,en])}><img draggable="false" ${stickerSize(code)} src="print/${code}.svg" alt=""></button>`).join('');
 const sample = ([code,zh,en],i)=>`
     <div class="captures">
      <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，条纹较完整',en+', scanner frame with most bars in view'])}></div><figcaption>${dual(['条纹较完整','Most bars in view'])}</figcaption></figure>
@@ -111,7 +239,7 @@ const sample = ([code,zh,en],i)=>`
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true">${iconArrowDown}</div>
-     <div class="decode-out"><img draggable="false" id="selected-art" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" ${stickerSize(code)} src="print/${code}.svg" alt="${en}" ${attr([zh,en])}></div>
     </div>
     <p class="observation">${dual(observations[i])}</p>`;
 const highlights = items=>`<ul class="highlights">${items.map(([value,label])=>`<li><strong>${value}</strong><span>${dual(label)}</span></li>`).join('')}</ul>`;
@@ -164,7 +292,10 @@ const beats=['bop','phone'].map((name,i)=>`<section class="beat" id="beat-${i?'p
   <footer class="beat-foot">
    <div class="beat-meta"><strong id="title-${name}">${works[i]}</strong><span class="beat-role">${dual(lobby.roles[i])}</span></div>
    ${i?`<span id="call-line" hidden role="status">${dual(['「不要报道希芙拉的案子。」', '“Don’t report on Sifra’s case.”'])}</span>`:''}
-   <a class="beat-enter" href="#${projectPaths[i]}">${forward(['进入项目','Open project'])}</a>
+   ${i?`<a class="beat-enter" href="#por-una-cabeza">${forward(['进入项目','Open project'])}</a>`:`<div class="beat-actions">
+    <a class="beat-pdf" href="print/bopshop-slides.pdf" ${external}>${arrow(dual(['展示稿 PDF','Slide deck PDF']))}</a>
+    <a class="beat-enter" href="#bopshop">${forward(['进入项目','Open project'])}</a>
+   </div>`}
   </footer>
  </section>`).join('\n ');
 const gallery=({shots,title},hidden=false)=>{
@@ -195,12 +326,6 @@ function closing(i){
  const title=next===2?`${dual(lobby.heading)} <span class="closing-years">(${archive.years})</span>`:works[next];
  return `<footer class="closing">
    <a class="closing-next" href="#${coverPaths[next]}"><small>${dual(['下一幕','Next on home'])}</small><span class="bridge-title">${title}</span><span class="bridge-arrow" aria-hidden="true">↓</span></a>
-   <div class="closing-bar${i===0?' is-four':''}">
-    <button class="back" type="button">← ${dual(['返回首页','Back to home'])}</button>
-    ${i===0?`<a href="print/bopshop-slides.pdf" ${external}>${arrow(dual(['展示稿 PDF','Slide deck PDF']))}</a>`:''}
-    <button type="button" class="js about-open" aria-haspopup="dialog">${dual(['联系','Contact'])}</button>
-    <a href="#${projectPaths[i]}">${dual(i?['回到顶部','Back to top']:['回到影片','Back to film'])} ↑</a>
-   </div>
   </footer>`
 }
 write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品')}
@@ -285,53 +410,70 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
     <button id="to-story">${dual(['往下读','Read on'])} ↓</button>
    </div>
   </section>
-  <section id="story">
-   <div class="essay">
-   <div class="essay-body"><small class="eyebrow">${dual(chapters.story.name)}</small><h1 class="display">${dual(title)}</h1>
-    <div class="prose">${paragraphs(chapters.story.body)}</div>
-    <div class="archive-files">${archiveLinks(deck)}</div>
+  <section id="research" class="scene">
+   <header class="project-mast">
+    <h1 class="display">${dual(title)}</h1>
+    <p class="prose">${dual(research.subtitle)}</p>
+   </header>
+   <small class="eyebrow">${dual(['调研','Research'])}</small>
+   <div class="artist columns">
+    <div>
+     <h3>${dual(research.artist)}</h3>
+     <p class="prose">${dual(research.bio)}</p>
+     <h3>${dual(research.barcoder)}</h3>
+     <p class="prose">${dual(research.signal)}</p>
+    </div>
+    ${photo('bop-res-barcoder',['和田永演奏条码琴','Ei Wada playing the Barcoder'])}
    </div>
-   <figure><img draggable="false" width="1520" height="2027" loading="lazy" src="media/booth.webp" ${attr(['展台上的转盘、纸箱和纸袋','The turntable, box and bag at the booth'])} alt="Bop Shop">
-    <figcaption>${dual(['展台实拍','The checkout counter at the exhibition'])}</figcaption></figure>
+   <div class="instruments">${instruments}</div>
+   <div class="misuse columns">
+    <div><h3>${dual(research.misuse)}</h3>${notesGrid(research.principles,'principles',step)}</div>
+    <div class="calculator">${photo('bop-res-calc',['在 AR-7778 上弹歌','Playing a tune on the AR-7778'])}
+     <h3>${dual(research.calculator)}</h3><p>${dual(research.keypad)}</p>
+    </div>
    </div>
-   <div class="loop-grid" role="group" ${attr(['三步核心循环','Core Gameplay Loop'])}>${loopGrid}</div>
+  </section>
+  <section id="design" class="scene">
+   ${headLine('design')}
+   <div class="jam">
+    <div class="jam-frames">
+     ${photo('bop-ref-jam1',['扫描条纹衬衫','Scanning striped shirts'])}
+     ${photo('bop-ref-jam2',['扫描放射条纹','Scanning a radial pattern'])}
+    </div>
+    <div><h3><a href="${design.inspiration}" ${external}>${arrow('Barcoders Jamming')}</a></h3>
+     <p class="prose">${dual(design.turn)}</p></div>
+   </div>
+   <h3 class="group-title">${dual(['参考游戏','Reference Games'])}</h3>
+   <div class="game-grid">${gameCards}</div>
+  </section>
+  <section id="sound" class="scene">
+   ${headLine('sound')}
+   <div class="sound-layout columns">
+    <div><p class="feel-lead">${dual(music.lead)}</p>
+     <div class="tracks">${tracks}</div>
+    </div>
+    ${notesGrid(music.pillars,'sound-notes')}
+   </div>
+  </section>
+  <section id="references" class="scene reference-section">
+   <div class="section-header">${headLine('references')}<span class="machine">PureRef</span></div>
+   <p class="ref-intro prose">${dual(visualIntro)}</p>
+   <div class="reference-grid">${motionFrames}</div>
+  </section>
+  <section id="story" class="scene">
+   ${headLine('story')}
+   <div class="mechanics columns">
+    <div class="prose">${paragraphs(intro)}</div>
+    ${photo('bop-mech-booth',['左手转箱，右手扫码','Left hand spinning the box, right hand scanning'])}
+   </div>
+   <h3 class="group-title">${dual(['三步核心循环','Core Gameplay Loop'])}</h3>
+   <div class="loop-grid">${loopGrid}</div>
    <div class="signs">
     <div><h3>${dual(['六枚贴纸','6 Signs'])}</h3>
      <p>${dual(['六个条码分在箱侧、纸袋和箱顶。扫不同的位置，手上就多了转箱、伸手和朝下瞄准这三个动作。','Placing six barcodes across the box sides, bag and lid turns scanning into turning, reaching and aiming down.'])}</p>
     </div>
     ${signs}
    </div>
-  </section>
-  <section id="levels" class="split-screen">
-   <figure>
-    <div class="plate"><img draggable="false" src="media/pair.jpg" width="1920" height="1080" loading="lazy" alt=""></div>
-   </figure>
-   <div class="levels-copy">
-    ${headLine('levels')}
-    <div class="shift-head columns">
-     <h3>${dual(['前五章的展台节奏','Main Shift'])}</h3>
-     <p class="prose">${dual(levels.intro)}</p>
-    </div>
-    ${notesGrid(levels.shift,'shift-grid',i=>`<small>Ch ${num(i)}</small>`)}
-    <div class="trick columns">
-     <div><h3>${dual(['假转箱','The fake turn'])}</h3><div class="prose">${paragraphs(levels.trick)}</div></div>
-     ${notesGrid(levels.feints,'deception',step)}
-    </div>
-    <div class="feel">
-     <h3>${dual(['物理输入的手感','Physical Input Feel'])}</h3>
-     <div class="prose">${paragraphs(feel)}</div>
-    </div>
-   </div>
-  </section>
-  <section id="design" class="scene">
-   ${headLine('design')}
-   <div class="origin columns">
-    <div><h3>${dual(design.origin)}</h3><p class="prose">${inspiration}</p></div>
-    <p class="prose">${dual(design.turn)}</p>
-   </div>
-   ${notesGrid(design.lenses,'lenses')}
-   <div class="prototypes">${design.images.map(detailFigure).join('\n')}</div>
-   ${iterations(design.iterations)}
   </section>
   <section id="scanner" class="scene process">
    <div class="process-heading">${headLine('scanner')}<span class="machine">NLS-OY10 plus</span></div>
@@ -349,15 +491,32 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
     <div class="scan-notes">${notes(scanNotes,1,passResults)}</div>
    </div>
   </section>
-  <section id="sound" class="scene">
-   ${headLine('sound')}
-   <div class="sound-layout columns">
-    <div><small class="eyebrow">${dual(['听觉目标','Audio goal'])}</small>
-     <p class="feel-lead">${dual(music.lead)}</p>
-     <div class="tracks">${tracks}</div>
+  <section id="levels" class="split-screen">
+   <div class="plate"><img draggable="false" src="media/pair.jpg" width="1920" height="1080" loading="lazy" alt=""></div>
+   <div class="levels-copy">
+    ${headLine('levels')}
+    <div class="shift-head columns">
+     <h3>${dual(['展台节奏与体感难度','Exhibition pacing and difficulty'])}</h3>
+     <p class="prose">${dual(levels.intro)}</p>
     </div>
-    <div class="prose">${paragraphs(music.body)}</div>
+    ${difficultyChart()}
+    <h3 class="group-title">${dual(['正班的前五章','Main Shift breakdown'])}</h3>
+    <div class="shift-grid">${shiftCards}</div>
+    <div class="trick columns">
+     <div><small class="eyebrow">${dual(['假转箱','Deception'])}</small>
+      <h3>${dual(['从一个 bug 到扫码枪独有的玩法','From bug to scanner-only mechanic'])}</h3>
+      <div class="prose">${paragraphs(levels.trick)}</div></div>
+     <div class="deception">${feints}</div>
+    </div>
+    <div class="feel">
+     <h3>${dual(['物理输入的手感','Physical Input Feel'])}</h3>
+     <div class="prose">${paragraphs(feel)}</div>
+    </div>
    </div>
+  </section>
+  <section id="iteration" class="scene">
+   ${headLine('iteration')}
+   ${milestones}
   </section>
   <section id="stickers" class="scene print-gallery">
    <div class="section-header">${headLine('stickers')}<span class="machine">A4 Print</span></div>
@@ -370,36 +529,32 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
      <div class="archive-files">${archiveLinks(boxArchive.files)}</div>
     </div>
     <figure>
-     <div class="plate archive-plate"><img draggable="false" loading="lazy" src="media/box-transfer.webp" alt="BOPSHOP white UV transfer sheet"></div>
+     <div class="plate archive-plate">${photo('box-transfer',['白墨水晶贴印稿','BOPSHOP white UV transfer sheet'])}</div>
      <figcaption>${dual(boxArchive.caption)}</figcaption>
     </figure>
    </div>
   </section>
-  <section id="references" class="scene reference-section">
-   <div class="section-header">${headLine('references')}<span class="machine">PureRef</span></div>
-   <div class="ref-intro">${columns('references')}</div>
-   <div class="reference-grid">${motionFrames}</div>
+  <section id="display" class="scene">
+   ${headLine('display')}
+   <div class="display-grid">${display.shots.map((label,i)=>photo('bop-disp-'+(i+1),label)).join('\n')}</div>
+   <div class="recognition">
+    <div><h3>${dual(['参展与获奖','Exhibition &amp; Recognition'])}</h3>${paragraphs(display.awards)}</div>
+    <div><h3>${dual(['独立开发','Solo Project'])}</h3><p>${dual(display.scope)}</p></div>
+   </div>
   </section>
   ${closing(0)}
  </article>
  <article id="case-puc" class="case" hidden>
-  <section id="por-una-cabeza" class="essay">
-   <div class="essay-body">
-    <small class="eyebrow">${dual(puc.eyebrow)}</small>
-    <h1 class="display">${dual(puc.title)}</h1>
-    <div class="prose">${paragraphs(puc.intro)}</div>
-   </div>
-   <figure><img draggable="false" width="1080" height="1376" loading="lazy" src="media/puc-booth.webp" alt="">
-    <figcaption>${dual(puc.booth)}</figcaption></figure>
+  <section id="por-una-cabeza" class="puc-intro">
+   <small class="eyebrow">${dual(puc.eyebrow)}</small>
+   <h1 class="display">${dual(puc.title)}</h1>
+   <div class="columns">${puc.intro.map(line=>`<p class="prose">${dual(line)}</p>`).join('\n')}</div>
   </section>
   <section id="puc-posters">
-   <div class="puc-posters-grid">${puc.posters.map(detailFigure).join('\n')}</div>
+   <div class="puc-posters-grid">${puc.posters.map(([file,label])=>photo(file,label,'eager')).join('\n')}</div>
   </section>
   <section id="puc-scene" class="split-screen puc-scene">
-   <figure>
-    <div class="plate"><img draggable="false" width="1920" height="1080" loading="lazy" src="media/puc-desk.webp" alt=""></div>
-    <figcaption>${dual(scene.caption)}</figcaption>
-   </figure>
+   <div class="plate">${photo('puc-desk',scene.caption)}</div>
    <div class="feel">
     <div><small class="eyebrow">${dual(scene.eyebrow)}</small>
      <p class="feel-lead">${dual(scene.lead)}</p></div>
@@ -425,7 +580,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
     <h3>${dual(pcb.origin)}</h3>
     <div class="prose">${paragraphs(pcb.body)}</div>
    </div>
-   <div class="puc-board-grid">${pcb.images.map(detailFigure).join('\n')}</div>
+   <div class="puc-board-grid">${pcb.images.map(([file,label])=>photo(file,label)).join('\n')}</div>
    <div class="box-archive columns">
     <div>
      <small class="eyebrow">${dual(pcb.archive.eyebrow)}</small>
@@ -433,10 +588,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
      <div class="prose">${paragraphs(pcb.archive.body)}</div>
      <div class="archive-files">${archiveLinks(pcb.archive.files)}</div>
     </div>
-    <figure>
-     <div class="plate puc-assembly-plate"><img draggable="false" width="1600" height="1200" loading="lazy" src="media/puc-pcb-assembly.webp" alt=""></div>
-     <figcaption>${dual(pcb.archive.caption)}</figcaption>
-    </figure>
+    <div class="plate puc-assembly-plate">${photo('puc-pcb-assembly',['载板元件装配位置','Component placement on the board'])}</div>
    </div>
   </section>
   <section id="puc-tools" class="scene">
