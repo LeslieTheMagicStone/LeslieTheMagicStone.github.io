@@ -12,13 +12,23 @@ let unfolding=false;
 let muted=false,activeCall=false,lingerTimer;
 for(const key of [...bands,'ring','voice']){
  const clip=samples[key]=new Audio();
- clip.preload=bands.includes(key)?'auto':'none';clip.src='media/'+key+'.wav';
+ clip.preload='none';clip.src='media/'+key+'.wav';
  clip.volume=({ring:.18,voice:.86,conga:.52,cowbell:.4,clap:.42,star_collect:.54})[key];
+}
+function primeBands(except){
+ for(const key of bands){
+  if(key===except)continue;
+  const clip=samples[key];
+  if(clip.preload==='auto')continue;
+  clip.preload='auto';
+  if(!clip.readyState&&clip.networkState!==HTMLMediaElement.NETWORK_LOADING)clip.load()
+ }
 }
 function sound(key,enteringLobby=false){
  if(muted||document.hidden||(lobby.hidden&&!enteringLobby))return;
  pauseFilms();pausePreviews();
  const clip=samples[key];
+ clip.preload='auto';
  clip.muted=false;
  clip.currentTime=0;
  clip.play().catch(error=>{if(key==='voice'&&error.name!=='AbortError')endCall()})
@@ -33,6 +43,7 @@ function startFader(band){
  for(const key of bands){
   const pad=samples[key];
   if(key===bands[band]||!pad.paused)continue;
+  pad.preload='auto';
   pad.muted=true;
   pad.play().then(()=>{
    if(pad.muted){pad.pause();pad.currentTime=0;pad.muted=muted}
@@ -85,8 +96,13 @@ function outline(text){
 function createStage(canvas,isPhone){
  const toy=canvas.parentElement,ctx=canvas.getContext('2d');
  const image=new Image();
- image.onload=request;
- image.src=isPhone?'media/phone.png':'media/scanner.png';
+ function loadImage(){
+  if(!image.src)image.src=isPhone?'media/phone.webp':'media/scanner.webp'
+ }
+ image.onload=image.onerror=()=>{
+  request();
+  if(!isPhone)warmLobby()
+ };
  const handle=toy.querySelector('.handle');
  let w,h,dpr,portrait,s,center,scan,handsetBox,drag=null;
  // Mouth of the glass at the left contour, measured on the 1280 × 1151 matte.
@@ -264,6 +280,7 @@ function createStage(canvas,isPhone){
  }
 
  function restartRing(){
+  loadImage();
   clearTimeout(wakeup);wakeup=0;ringStart=performance.now();request()
  }
  function request(){
@@ -338,6 +355,7 @@ function createStage(canvas,isPhone){
  // Snapshot the current pose before a view transition captures the lobby.
  function drawNow(){
   if(!visible||unfolding)return;
+  loadImage();
   cancelAnimationFrame(frame);
   if(needsIntro){needsIntro=false;introStart=false}
   draw(performance.now(),true)
@@ -346,7 +364,8 @@ function createStage(canvas,isPhone){
   if(visible===on)return;
   visible=on;
   if(on){
-   if(isPhone)restartRing();else resetCue()
+   loadImage();
+   if(isPhone)restartRing();else{resetCue();warmLobby()}
   }else{
    clearTimeout(wakeup);wakeup=0;
    cancelAnimationFrame(frame);frame=0;
@@ -372,7 +391,7 @@ function createStage(canvas,isPhone){
   else{
    resetCue();introStart=false;needsIntro=false;
    const index=clamp(Math.floor(aim*bands.length)+direction,0,bands.length-1);
-   aim=(index+.5)/bands.length;strike(index)
+   aim=(index+.5)/bands.length;strike(index);primeBands(bands[index])
   }
   request()
  }
@@ -417,6 +436,7 @@ function createStage(canvas,isPhone){
   request()
  }
  let suppressClick=false;
+ if(!isPhone)toy.addEventListener('pointerenter',()=>primeBands(),{once:true});
  toy.onpointerdown=e=>{
   if(!e.isPrimary||e.button!==0)return;
   suppressClick=false;
@@ -454,9 +474,17 @@ function createStage(canvas,isPhone){
    if(!e.repeat)trigger()
   }
  };
- return {layout,request,drawNow,setVisible,syncVisibility,intro,restartRing,resetCue}
+ return {loadImage,isVisible:()=>visible,layout,request,drawNow,setVisible,syncVisibility,intro,restartRing,resetCue}
 }
 const bop=createStage($('stage-bop'),false),phone=createStage($('stage-phone'),true);
+let lobbyWarmed=false,pageLoaded=document.readyState==='complete';
+function warmLobby(){
+ if(lobbyWarmed||!pageLoaded||lobby.hidden||!bop.isVisible())return;
+ lobbyWarmed=true;
+ phone.loadImage();primeBands()
+}
+if(!pageLoaded)addEventListener('load',()=>{pageLoaded=true;setTimeout(warmLobby,0)},{once:true});
+bop.loadImage();
 function layoutAll(){
  if(unfolding||lobby.hidden)return;
  bop.layout();phone.layout()

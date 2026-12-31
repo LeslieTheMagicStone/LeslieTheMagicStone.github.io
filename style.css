@@ -121,6 +121,8 @@ html[lang="zh-Hans"] .by{letter-spacing:.04em}
 .lobby-archive-stage{position:sticky;top:calc(var(--rail) + 2svh)}
 .preview-frames{position:relative;aspect-ratio:16/9;overflow:hidden}
 .preview-frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .36s ease}
+/* Native lazy loading can reach the archive from Beat 1. Wait for the gallery observer. */
+@media screen and (scripting:enabled){.preview-frames img[loading=lazy]{display:none}}
 .preview-frames img[aria-hidden=false],.preview-frames img:first-child:not([aria-hidden]){opacity:1}
 .preview-steps{display:flex;gap:5px}
 .preview-steps button{flex:1;display:grid;align-items:center;height:32px;outline-offset:-3px}

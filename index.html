@@ -8,6 +8,10 @@
 <meta name="description" content="Selected works by Leshi Li, including Bop Shop and Por Una Cabeza.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="media/scanner.webp" fetchpriority="high">
+<script defer src="type.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="site.js"></script>
 <script>
  const chosenLang = new URLSearchParams(location.search).get('lang');
  document.documentElement.lang = (chosenLang ? chosenLang === 'en' : !navigator.language.startsWith('zh')) ? 'en' : 'zh-Hans';
@@ -24,6 +28,8 @@
  body .preview-frames img{position:static;opacity:1;height:auto;aspect-ratio:16/9}
  body .preview-gallery{padding-bottom:16px}
  body #work[hidden],body #case-puc[hidden]{display:block!important}
+ body #film{background:var(--bg) url("media/first.jpg") center/contain no-repeat}
+ body #film::-webkit-media-controls{background-color:transparent}
  body .case{margin-bottom:8rem}
  body .track audio{display:block;width:100%}
  body .track{display:block}
@@ -86,7 +92,7 @@
      </button>
      <div class="row-mobile">
       <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Rising Ground，投掷轨迹与道具" data-en="Rising Ground, Bomb arc and pickups" data-zh="Rising Ground，投掷轨迹与道具"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，整岛方块塌陷破碎" data-en="Rising Ground, Full voxel island collapse" data-zh="Rising Ground，整岛方块塌陷破碎"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，红面上升与爆破" data-en="Rising Ground, Rising hazard plane and blast" data-zh="Rising Ground，红面上升与爆破"></button></div>
       </div>
       <p class="row-hook"><span lang="zh-Hans">上千块体素方块拼成浮岛，两种炸弹既能炸塌地形也能掀飞角色；重点做了抛物线落点预览、爆炸击退与坑内镜头遮挡处理。</span><span lang="en">An island of over a thousand destructible cubes with two bomb types for blasting terrain and knocking enemies back, with throw-arc preview and crater camera occlusion.</span></p>
@@ -101,7 +107,7 @@
      </button>
      <div class="row-mobile">
       <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Mana Mingle，亭中拾取法术卡" data-en="Mana Mingle, Collecting a floating spell card" data-zh="Mana Mingle，亭中拾取法术卡"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，庭院沙尘缩圈" data-en="Mana Mingle, Approaching dust storm in the courtyard" data-zh="Mana Mingle，庭院沙尘缩圈"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，俯瞰城镇广场" data-en="Mana Mingle, Overlooking the courtyard plaza" data-zh="Mana Mingle，俯瞰城镇广场"></button></div>
       </div>
       <p class="row-hook"><span lang="zh-Hans">在庭院里拾取漂浮法术卡、消耗法力施放弹道技能并在沙尘缩圈中对抗。用 ScriptableObject 拆解法术、弹道与伤害，并基于 Unity Netcode 实现联机。</span><span lang="en">Pick up floating spell cards in a sunlit courtyard and duel across an expanding dust storm. Modular ScriptableObject spell, projectile and damage architecture on Unity Netcode.</span></p>
@@ -116,7 +122,7 @@
      </button>
      <div class="row-mobile">
       <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
        
       </div>
       <p class="row-hook"><span lang="zh-Hans">戴上 HoloLens 看向实体亚克力展柜标签，Vuforia 将浑水与污染物水母叠进盒中；用 MRTK 手部追踪挥出虚拟钓竿，每钓起一只水母就弹出标本卡并让海水变清。</span><span lang="en">Vuforia anchors murky water and pollutant jellyfish inside a physical acrylic case on HoloLens; an MRTK hand-tracked fishing rod pulls specimen cards and clears the water.</span></p>
@@ -130,7 +136,7 @@
      </button>
      <div class="row-mobile">
       <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Exit Code: 1，封面界面" data-en="Exit Code: 1, Cover" data-zh="Exit Code: 1，封面界面"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，多窗口对话与监工雷达" data-en="Exit Code: 1, Chat windows and patrol radar" data-zh="Exit Code: 1，多窗口对话与监工雷达"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，入侵模式" data-en="Exit Code: 1, Intrusion mode" data-zh="Exit Code: 1，入侵模式"></button></div>
       </div>
       <p class="row-hook"><span lang="zh-Hans">表面在电诈园区装作客服聊天，暗地里切面具入侵系统，同时盯紧角落的监工雷达。实现了可拖动多窗口复古桌面、雷达巡逻监测与多结局分支。</span><span lang="en">Pose as support staff while sneaking into the system between chats as a patrol radar sweeps closer. Built the draggable retro desktop windows, radar detection and branching endings.</span></p>
@@ -144,7 +150,7 @@
      </button>
      <div class="row-mobile">
       <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Forge，铁匠铺招牌封面" data-en="Forge, Smithy cover" data-zh="Forge，铁匠铺招牌封面"></button><button type="button" aria-pressed="false" aria-label="Forge，铁砧敲击与火花判定" data-en="Forge, Anvil strike and sparks" data-zh="Forge，铁砧敲击与火花判定"></button><button type="button" aria-pressed="false" aria-label="Forge，铁匠铺工作间" data-en="Forge, Blacksmith workshop" data-zh="Forge，铁匠铺工作间"></button><button type="button" aria-pressed="false" aria-label="Forge，锻成的剑刃" data-en="Forge, Completed glowing blade" data-zh="Forge，锻成的剑刃"></button></div>
       </div>
       <p class="row-hook"><span lang="zh-Hans">挥动传感器锤跟着节拍把钢坯锻造成剑。从成品剑刃网格反推钢坯并建立顶点一一对应，踩拍越准形变越完整；配套做了五轨谱面引擎与网页谱面编辑器。</span><span lang="en">Hammer a steel billet into a sword in time with the music using a tracked hammer and pressure pad. Reverse-mapped blade vertices onto the billet for live hit-driven morphing, plus a five-lane engine and web chart editor.</span></p>
@@ -158,7 +164,7 @@
      </button>
      <div class="row-mobile">
       <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Unmoored，开场封面" data-en="Unmoored, Cover" data-zh="Unmoored，开场封面"></button><button type="button" aria-pressed="false" aria-label="Unmoored，双人摆荡" data-en="Unmoored, Tethered swing" data-zh="Unmoored，双人摆荡"></button><button type="button" aria-pressed="false" aria-label="Unmoored，涨潮时的支点" data-en="Unmoored, Anchor above the tide" data-zh="Unmoored，涨潮时的支点"></button></div>
       </div>
       <p class="row-hook"><span lang="zh-Hans">两只拴在同一根绳上的小动物交替抓墙充当支点，趁涨潮前借力摆荡向上。基于 EventBus 解耦了九套物理机关，并为关卡策划做了绳长标尺工具。</span><span lang="en">Two tethered creatures take turns anchoring to walls so the other can swing above the rising tide. Built nine EventBus-decoupled physical obstacles and a rope-length guide tool.</span></p>
@@ -169,27 +175,27 @@
    </nav>
    <figure class="lobby-archive-stage">
     <div class="preview-gallery">
-       <div class="preview-frames"><img draggable="false" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rising-ground.webp" alt="Bomb arc and pickups" aria-label="投掷轨迹与道具" data-en="Bomb arc and pickups" data-zh="投掷轨迹与道具"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-02.webp" alt="Full voxel island collapse" aria-label="整岛方块塌陷破碎" data-en="Full voxel island collapse" data-zh="整岛方块塌陷破碎"><img draggable="false" loading="lazy" width="1256" height="706" src="media/arc-rg-03.webp" alt="Rising hazard plane and blast" aria-label="红面上升与爆破" data-en="Rising hazard plane and blast" data-zh="红面上升与爆破"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Rising Ground，投掷轨迹与道具" data-en="Rising Ground, Bomb arc and pickups" data-zh="Rising Ground，投掷轨迹与道具"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，整岛方块塌陷破碎" data-en="Rising Ground, Full voxel island collapse" data-zh="Rising Ground，整岛方块塌陷破碎"></button><button type="button" aria-pressed="false" aria-label="Rising Ground，红面上升与爆破" data-en="Rising Ground, Rising hazard plane and blast" data-zh="Rising Ground，红面上升与爆破"></button></div>
       </div>
     <div class="preview-gallery" hidden>
-       <div class="preview-frames"><img draggable="false" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mana-mingle.webp" alt="Collecting a floating spell card" aria-label="亭中拾取法术卡" data-en="Collecting a floating spell card" data-zh="亭中拾取法术卡"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-02.webp" alt="Approaching dust storm in the courtyard" aria-label="庭院沙尘缩圈" data-en="Approaching dust storm in the courtyard" data-zh="庭院沙尘缩圈"><img draggable="false" loading="lazy" width="960" height="540" src="media/arc-mm-03.webp" alt="Overlooking the courtyard plaza" aria-label="俯瞰城镇广场" data-en="Overlooking the courtyard plaza" data-zh="俯瞰城镇广场"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Mana Mingle，亭中拾取法术卡" data-en="Mana Mingle, Collecting a floating spell card" data-zh="Mana Mingle，亭中拾取法术卡"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，庭院沙尘缩圈" data-en="Mana Mingle, Approaching dust storm in the courtyard" data-zh="Mana Mingle，庭院沙尘缩圈"></button><button type="button" aria-pressed="false" aria-label="Mana Mingle，俯瞰城镇广场" data-en="Mana Mingle, Overlooking the courtyard plaza" data-zh="Mana Mingle，俯瞰城镇广场"></button></div>
       </div>
     <div class="preview-gallery" hidden>
-       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-env-secrets.webp" alt="HoloLens vitrine view and Heavy Metals specimen card" aria-label="HoloLens 展柜视角与重金属水母标本卡" data-en="HoloLens vitrine view and Heavy Metals specimen card" data-zh="HoloLens 展柜视角与重金属水母标本卡"></div>
        
       </div>
     <div class="preview-gallery" hidden>
-       <div class="preview-frames"><img draggable="false" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code-cover.webp" alt="Cover" aria-label="封面界面" data-en="Cover" data-zh="封面界面"><img draggable="false" loading="lazy" width="1120" height="630" src="media/arc-exit-code.webp" alt="Chat windows and patrol radar" aria-label="多窗口对话与监工雷达" data-en="Chat windows and patrol radar" data-zh="多窗口对话与监工雷达"><img draggable="false" loading="lazy" width="1107" height="623" src="media/arc-ec-02.webp" alt="Intrusion mode" aria-label="入侵模式" data-en="Intrusion mode" data-zh="入侵模式"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Exit Code: 1，封面界面" data-en="Exit Code: 1, Cover" data-zh="Exit Code: 1，封面界面"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，多窗口对话与监工雷达" data-en="Exit Code: 1, Chat windows and patrol radar" data-zh="Exit Code: 1，多窗口对话与监工雷达"></button><button type="button" aria-pressed="false" aria-label="Exit Code: 1，入侵模式" data-en="Exit Code: 1, Intrusion mode" data-zh="Exit Code: 1，入侵模式"></button></div>
       </div>
     <div class="preview-gallery" hidden>
-       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-forge.webp" alt="Smithy cover" aria-label="铁匠铺招牌封面" data-en="Smithy cover" data-zh="铁匠铺招牌封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-02.webp" alt="Anvil strike and sparks" aria-label="铁砧敲击与火花判定" data-en="Anvil strike and sparks" data-zh="铁砧敲击与火花判定"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-03.webp" alt="Blacksmith workshop" aria-label="铁匠铺工作间" data-en="Blacksmith workshop" data-zh="铁匠铺工作间"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-forge-04.webp" alt="Completed glowing blade" aria-label="锻成的剑刃" data-en="Completed glowing blade" data-zh="锻成的剑刃"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Forge，铁匠铺招牌封面" data-en="Forge, Smithy cover" data-zh="Forge，铁匠铺招牌封面"></button><button type="button" aria-pressed="false" aria-label="Forge，铁砧敲击与火花判定" data-en="Forge, Anvil strike and sparks" data-zh="Forge，铁砧敲击与火花判定"></button><button type="button" aria-pressed="false" aria-label="Forge，铁匠铺工作间" data-en="Forge, Blacksmith workshop" data-zh="Forge，铁匠铺工作间"></button><button type="button" aria-pressed="false" aria-label="Forge，锻成的剑刃" data-en="Forge, Completed glowing blade" data-zh="Forge，锻成的剑刃"></button></div>
       </div>
     <div class="preview-gallery" hidden>
-       <div class="preview-frames"><img draggable="false" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
+       <div class="preview-frames"><img draggable="false" loading="lazy" width="1440" height="810" src="media/arc-unmoored.webp" alt="Cover" aria-label="开场封面" data-en="Cover" data-zh="开场封面"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-02.webp" alt="Tethered swing" aria-label="双人摆荡" data-en="Tethered swing" data-zh="双人摆荡"><img draggable="false" loading="lazy" width="1280" height="720" src="media/arc-unmoored-03.webp" alt="Anchor above the tide" aria-label="涨潮时的支点" data-en="Anchor above the tide" data-zh="涨潮时的支点"></div>
        <div class="preview-steps"><button type="button" aria-pressed="true" aria-label="Unmoored，开场封面" data-en="Unmoored, Cover" data-zh="Unmoored，开场封面"></button><button type="button" aria-pressed="false" aria-label="Unmoored，双人摆荡" data-en="Unmoored, Tethered swing" data-zh="Unmoored，双人摆荡"></button><button type="button" aria-pressed="false" aria-label="Unmoored，涨潮时的支点" data-en="Unmoored, Anchor above the tide" data-zh="Unmoored，涨潮时的支点"></button></div>
       </div>
     <figcaption><div class="stage-caption" aria-hidden="false">
@@ -238,7 +244,7 @@
  <article id="case" class="case">
   <section class="cinema scene" id="bopshop">
    <div id="player">
-    <video id="film" playsinline controls preload="none" poster="media/first.jpg" aria-label="收银员正在打碟，展台实拍与游戏画面" data-en="Bop Shop trailer, live play and in-game footage" data-zh="收银员正在打碟，展台实拍与游戏画面" src="media/trailer.mp4"></video>
+    <video id="film" playsinline controls preload="none" data-poster="media/first.jpg" aria-label="收银员正在打碟，展台实拍与游戏画面" data-en="Bop Shop trailer, live play and in-game footage" data-zh="收银员正在打碟，展台实拍与游戏画面" src="media/trailer.mp4"></video>
    </div>
    <div class="film-line">
     <span class="time-tag">PV &nbsp; 00:28</span>
@@ -426,12 +432,12 @@
     <div class="diagram" role="group" aria-label="展台漏扫回放" data-en="Replaying missed scans from the booth" data-zh="展台漏扫回放">
      <div class="scan-choice">
       <p class="annotation"><span class="js"><span lang="zh-Hans">选一张贴纸，对比两条识别路径。</span><span lang="en">Pick a sticker to compare both decode paths.</span></span><noscript>展台实拍的两种识别路径</noscript></p>
-      <div class="pick-label" role="group" aria-label="切换贴纸" data-en="Choose a sticker" data-zh="切换贴纸"><button type="button" data-id="4101" aria-pressed="true" aria-controls="scan-result" aria-label="橙圆" data-en="Orange circle" data-zh="橙圆"><img draggable="false" width="295" height="224" src="print/4101.svg" alt=""></button><button type="button" data-id="4102" aria-pressed="false" aria-controls="scan-result" aria-label="红三角" data-en="Red triangle" data-zh="红三角"><img draggable="false" width="295" height="224" src="print/4102.svg" alt=""></button><button type="button" data-id="4103" aria-pressed="false" aria-controls="scan-result" aria-label="绿方块" data-en="Green square" data-zh="绿方块"><img draggable="false" width="295" height="224" src="print/4103.svg" alt=""></button><button type="button" data-id="4104" aria-pressed="false" aria-controls="scan-result" aria-label="棕八角" data-en="Brown octagon" data-zh="棕八角"><img draggable="false" width="295" height="224" src="print/4104.svg" alt=""></button><button type="button" data-id="4201" aria-pressed="false" aria-controls="scan-result" aria-label="星星" data-en="Star" data-zh="星星"><img draggable="false" width="313" height="224" src="print/4201.svg" alt=""></button><button type="button" data-id="4301" aria-pressed="false" aria-controls="scan-result" aria-label="暂停" data-en="Pause" data-zh="暂停"><img draggable="false" width="295" height="224" src="print/4301.svg" alt=""></button></div>
+      <div class="pick-label" role="group" aria-label="切换贴纸" data-en="Choose a sticker" data-zh="切换贴纸"><button type="button" data-id="4101" aria-pressed="true" aria-controls="scan-result" aria-label="橙圆" data-en="Orange circle" data-zh="橙圆"><img draggable="false" width="295" height="224" loading="lazy" src="print/4101.svg" alt=""></button><button type="button" data-id="4102" aria-pressed="false" aria-controls="scan-result" aria-label="红三角" data-en="Red triangle" data-zh="红三角"><img draggable="false" width="295" height="224" loading="lazy" src="print/4102.svg" alt=""></button><button type="button" data-id="4103" aria-pressed="false" aria-controls="scan-result" aria-label="绿方块" data-en="Green square" data-zh="绿方块"><img draggable="false" width="295" height="224" loading="lazy" src="print/4103.svg" alt=""></button><button type="button" data-id="4104" aria-pressed="false" aria-controls="scan-result" aria-label="棕八角" data-en="Brown octagon" data-zh="棕八角"><img draggable="false" width="295" height="224" loading="lazy" src="print/4104.svg" alt=""></button><button type="button" data-id="4201" aria-pressed="false" aria-controls="scan-result" aria-label="星星" data-en="Star" data-zh="星星"><img draggable="false" width="313" height="224" loading="lazy" src="print/4201.svg" alt=""></button><button type="button" data-id="4301" aria-pressed="false" aria-controls="scan-result" aria-label="暂停" data-en="Pause" data-zh="暂停"><img draggable="false" width="295" height="224" loading="lazy" src="print/4301.svg" alt=""></button></div>
      </div>
      <div id="scan-result" aria-live="polite" aria-atomic="true">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，条纹较完整" data-en="Orange circle, scanner frame with most bars in view" data-zh="橙圆，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，只拍到了局部" data-en="Orange circle, partial scanner frame" data-zh="橙圆，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，条纹较完整" data-en="Orange circle, scanner frame with most bars in view" data-zh="橙圆，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，只拍到了局部" data-en="Orange circle, partial scanner frame" data-zh="橙圆，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -450,13 +456,13 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" src="print/4101.svg" alt="Orange circle" aria-label="橙圆" data-en="Orange circle" data-zh="橙圆"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" loading="lazy" src="print/4101.svg" alt="Orange circle" aria-label="橙圆" data-en="Orange circle" data-zh="橙圆"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图里，搬运标志倒是拍得很清楚，条纹只剩左上角那一截。</span><span lang="en">In the frame on the right, the handling symbols are clear. Only a sliver of the barcode made it into the top left.</span></p></div>
      <template data-sample="4101">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，条纹较完整" data-en="Orange circle, scanner frame with most bars in view" data-zh="橙圆，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，只拍到了局部" data-en="Orange circle, partial scanner frame" data-zh="橙圆，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，条纹较完整" data-en="Orange circle, scanner frame with most bars in view" data-zh="橙圆，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4101.png" alt="Orange circle" aria-label="橙圆，扫码枪实拍，只拍到了局部" data-en="Orange circle, partial scanner frame" data-zh="橙圆，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -475,12 +481,12 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" src="print/4101.svg" alt="Orange circle" aria-label="橙圆" data-en="Orange circle" data-zh="橙圆"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" loading="lazy" src="print/4101.svg" alt="Orange circle" aria-label="橙圆" data-en="Orange circle" data-zh="橙圆"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图里，搬运标志倒是拍得很清楚，条纹只剩左上角那一截。</span><span lang="en">In the frame on the right, the handling symbols are clear. Only a sliver of the barcode made it into the top left.</span></p></template><template data-sample="4102">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4102.png" alt="Red triangle" aria-label="红三角，扫码枪实拍，条纹较完整" data-en="Red triangle, scanner frame with most bars in view" data-zh="红三角，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4102.png" alt="Red triangle" aria-label="红三角，扫码枪实拍，只拍到了局部" data-en="Red triangle, partial scanner frame" data-zh="红三角，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4102.png" alt="Red triangle" aria-label="红三角，扫码枪实拍，条纹较完整" data-en="Red triangle, scanner frame with most bars in view" data-zh="红三角，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4102.png" alt="Red triangle" aria-label="红三角，扫码枪实拍，只拍到了局部" data-en="Red triangle, partial scanner frame" data-zh="红三角，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -499,12 +505,12 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" src="print/4102.svg" alt="Red triangle" aria-label="红三角" data-en="Red triangle" data-zh="红三角"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" loading="lazy" src="print/4102.svg" alt="Red triangle" aria-label="红三角" data-en="Red triangle" data-zh="红三角"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图里，红三角的脸已经出了画面，条纹斜着贴在左上角。</span><span lang="en">On the right, the triangle’s face is out of frame. A strip of bars runs diagonally across the top left.</span></p></template><template data-sample="4103">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4103.png" alt="Green square" aria-label="绿方块，扫码枪实拍，条纹较完整" data-en="Green square, scanner frame with most bars in view" data-zh="绿方块，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4103.png" alt="Green square" aria-label="绿方块，扫码枪实拍，只拍到了局部" data-en="Green square, partial scanner frame" data-zh="绿方块，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4103.png" alt="Green square" aria-label="绿方块，扫码枪实拍，条纹较完整" data-en="Green square, scanner frame with most bars in view" data-zh="绿方块，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4103.png" alt="Green square" aria-label="绿方块，扫码枪实拍，只拍到了局部" data-en="Green square, partial scanner frame" data-zh="绿方块，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -523,12 +529,12 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" src="print/4103.svg" alt="Green square" aria-label="绿方块" data-en="Green square" data-zh="绿方块"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" loading="lazy" src="print/4103.svg" alt="Green square" aria-label="绿方块" data-en="Green square" data-zh="绿方块"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图拍得很斜，反光还盖住了几根条纹。</span><span lang="en">The shot on the right is tilted, with a spot of glare washing out several bars.</span></p></template><template data-sample="4104">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4104.png" alt="Brown octagon" aria-label="棕八角，扫码枪实拍，条纹较完整" data-en="Brown octagon, scanner frame with most bars in view" data-zh="棕八角，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4104.png" alt="Brown octagon" aria-label="棕八角，扫码枪实拍，只拍到了局部" data-en="Brown octagon, partial scanner frame" data-zh="棕八角，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4104.png" alt="Brown octagon" aria-label="棕八角，扫码枪实拍，条纹较完整" data-en="Brown octagon, scanner frame with most bars in view" data-zh="棕八角，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4104.png" alt="Brown octagon" aria-label="棕八角，扫码枪实拍，只拍到了局部" data-en="Brown octagon, partial scanner frame" data-zh="棕八角，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -547,12 +553,12 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" src="print/4104.svg" alt="Brown octagon" aria-label="棕八角" data-en="Brown octagon" data-zh="棕八角"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" loading="lazy" src="print/4104.svg" alt="Brown octagon" aria-label="棕八角" data-en="Brown octagon" data-zh="棕八角"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图里，棕八角的脸不见了，只剩一截模糊的条纹。</span><span lang="en">On the right, the octagon’s face is out of view and the remaining bars are blurred.</span></p></template><template data-sample="4201">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4201.png" alt="Star" aria-label="星星，扫码枪实拍，条纹较完整" data-en="Star, scanner frame with most bars in view" data-zh="星星，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4201.png" alt="Star" aria-label="星星，扫码枪实拍，只拍到了局部" data-en="Star, partial scanner frame" data-zh="星星，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4201.png" alt="Star" aria-label="星星，扫码枪实拍，条纹较完整" data-en="Star, scanner frame with most bars in view" data-zh="星星，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4201.png" alt="Star" aria-label="星星，扫码枪实拍，只拍到了局部" data-en="Star, partial scanner frame" data-zh="星星，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -571,12 +577,12 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="313" height="224" src="print/4201.svg" alt="Star" aria-label="星星" data-en="Star" data-zh="星星"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="313" height="224" loading="lazy" src="print/4201.svg" alt="Star" aria-label="星星" data-en="Star" data-zh="星星"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图拍到了星星的笑脸，条纹只在画面底部露出一点。</span><span lang="en">The shot on the right caught the star’s smile, with just the tops of the bars along the bottom edge.</span></p></template><template data-sample="4301">
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-4301.png" alt="Pause" aria-label="暂停，扫码枪实拍，条纹较完整" data-en="Pause, scanner frame with most bars in view" data-zh="暂停，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-4301.png" alt="Pause" aria-label="暂停，扫码枪实拍，只拍到了局部" data-en="Pause, partial scanner frame" data-zh="暂停，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-4301.png" alt="Pause" aria-label="暂停，扫码枪实拍，条纹较完整" data-en="Pause, scanner frame with most bars in view" data-zh="暂停，扫码枪实拍，条纹较完整"></div><figcaption><span lang="zh-Hans">条纹较完整</span><span lang="en">Most bars in view</span></figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-4301.png" alt="Pause" aria-label="暂停，扫码枪实拍，只拍到了局部" data-en="Pause, partial scanner frame" data-zh="暂停，扫码枪实拍，只拍到了局部"></div><figcaption><span lang="zh-Hans">只拍到局部</span><span lang="en">Partial view</span></figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -595,7 +601,7 @@
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></div>
-     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" src="print/4301.svg" alt="Pause" aria-label="暂停" data-en="Pause" data-zh="暂停"></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" width="295" height="224" loading="lazy" src="print/4301.svg" alt="Pause" aria-label="暂停" data-en="Pause" data-zh="暂停"></div>
     </div>
     <p class="observation"><span lang="zh-Hans">右图这一拍，谱面要的是红三角，镜头对着的却是暂停键。识别时我只让程序看图，不拿谱面猜答案。</span><span lang="en">In the shot on the right, the chart called for a red triangle but the scanner was pointing at pause. The decoder only sees the image. It never gets to peek at the chart.</span></p></template>
     </div>
@@ -889,8 +895,8 @@
 <p class="prose"><span lang="zh-Hans">这是一款五人合作的实体外设叙事解谜游戏，先后在 ChinaJoy 2026、北京机核 BOOOM 和上海漕河泾展出。我在课程原型后期作为程序加入团队，接手日常玩法更新后，把重心放在了展会稳定性和电话机硬件的彻底重写上。</span><span lang="en">Por Una Cabeza is a five-person physical-controller mystery shown at ChinaJoy 2026, Gcores BOOOM in Beijing and Caohejing in Shanghai. I joined as a programmer late in the course prototype, took over ongoing gameplay updates, and then focused on making the build and hardware survive multi-day exhibitions.</span></p></div>
   </section>
   <section id="puc-posters">
-   <div class="puc-posters-grid"><img draggable="false" loading="eager" width="1200" height="1617" src="media/puc-poster-main.webp" alt="Exhibition poster, designed by teammate Hong Ye" aria-label="展台主视觉海报，由团队美术洪烨设计" data-en="Exhibition poster, designed by teammate Hong Ye" data-zh="展台主视觉海报，由团队美术洪烨设计">
-<img draggable="false" loading="eager" width="1080" height="1376" src="media/puc-booth.webp" alt="The telephone and opening screen at Gcores BOOOM in Beijing" aria-label="北京机核 BOOOM 展台上的电话机与开场界面" data-en="The telephone and opening screen at Gcores BOOOM in Beijing" data-zh="北京机核 BOOOM 展台上的电话机与开场界面"></div>
+   <div class="puc-posters-grid"><img draggable="false" loading="lazy" width="1200" height="1617" src="media/puc-poster-main.webp" alt="Exhibition poster, designed by teammate Hong Ye" aria-label="展台主视觉海报，由团队美术洪烨设计" data-en="Exhibition poster, designed by teammate Hong Ye" data-zh="展台主视觉海报，由团队美术洪烨设计">
+<img draggable="false" loading="lazy" width="1080" height="1376" src="media/puc-booth.webp" alt="The telephone and opening screen at Gcores BOOOM in Beijing" aria-label="北京机核 BOOOM 展台上的电话机与开场界面" data-en="The telephone and opening screen at Gcores BOOOM in Beijing" data-zh="北京机核 BOOOM 展台上的电话机与开场界面"></div>
   </section>
   <section id="puc-scene" class="split-screen puc-scene">
    <div class="plate"><img draggable="false" loading="lazy" width="1920" height="1080" src="media/puc-desk.webp" alt="A 1975 Buenos Aires newsroom desk at night: telephone, proofs and typewriter" aria-label="1975 年布宜诺斯艾利斯的深夜报社桌面，电话、稿纸与打字机" data-en="A 1975 Buenos Aires newsroom desk at night: telephone, proofs and typewriter" data-zh="1975 年布宜诺斯艾利斯的深夜报社桌面，电话、稿纸与打字机"></div>
@@ -1011,8 +1017,5 @@
  </article>
 </div>
 </main>
-<script src="type.js"></script>
-<script src="stage.js"></script>
-<script src="site.js"></script>
 </body>
 </html>

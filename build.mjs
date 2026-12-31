@@ -17,7 +17,11 @@ const head = name => `<!doctype html>
 <title>${name}</title>
 <meta name="description" content="Selected works by Leshi Li, including Bop Shop and Por Una Cabeza.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">`;
+<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="media/scanner.webp" fetchpriority="high">
+<script defer src="type.js"></script>
+<script defer src="stage.js"></script>
+<script defer src="site.js"></script>`;
 
 const stable = (pair, align='') => `<span class="stable${align?' stable-'+align:''}">${dual(pair)}</span>`;
 const language = `<button class="lang" type="button" ${attr(['切换到英文','Switch to Chinese'])}>${stable(['EN','中文'],'end')}</button>`;
@@ -216,11 +220,11 @@ const iconComputer = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 const iconArrowDown = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>`;
 const iconCheck = `<svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
 const iconX = `<svg class="state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`;
-const scannerTabs=stickers.map(([code,zh,en],i)=>`<button type="button" data-id="${code}" aria-pressed="${i===0}" aria-controls="scan-result" ${attr([zh,en])}><img draggable="false" ${stickerSize(code)} src="print/${code}.svg" alt=""></button>`).join('');
+const scannerTabs=stickers.map(([code,zh,en],i)=>`<button type="button" data-id="${code}" aria-pressed="${i===0}" aria-controls="scan-result" ${attr([zh,en])}><img draggable="false" ${stickerSize(code)} loading="lazy" src="print/${code}.svg" alt=""></button>`).join('');
 const sample = ([code,zh,en],i)=>`
     <div class="captures">
-     <figure><div class="capture"><img draggable="false" id="selected-frame" width="160" height="120" src="media/scan-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，条纹较完整',en+', scanner frame with most bars in view'])}></div><figcaption>${dual(['条纹较完整','Most bars in view'])}</figcaption></figure>
-     <figure><div class="capture"><img draggable="false" id="partial-frame" width="160" height="120" src="media/partial-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，只拍到了局部',en+', partial scanner frame'])}></div><figcaption>${dual(['只拍到局部','Partial view'])}</figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="selected-frame" loading="lazy" width="160" height="120" src="media/scan-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，条纹较完整',en+', scanner frame with most bars in view'])}></div><figcaption>${dual(['条纹较完整','Most bars in view'])}</figcaption></figure>
+     <figure><div class="capture"><img draggable="false" id="partial-frame" loading="lazy" width="160" height="120" src="media/partial-${code}.png" alt="${en}" ${attr([zh+'，扫码枪实拍，只拍到了局部',en+', partial scanner frame'])}></div><figcaption>${dual(['只拍到局部','Partial view'])}</figcaption></figure>
     </div>
     <div class="decode-flow">
      <div class="routes">
@@ -239,7 +243,7 @@ const sample = ([code,zh,en],i)=>`
      </div>
      <div class="merge-lines" aria-hidden="true"></div>
      <div class="merge-arrow" aria-hidden="true">${iconArrowDown}</div>
-     <div class="decode-out"><img draggable="false" id="selected-art" ${stickerSize(code)} src="print/${code}.svg" alt="${en}" ${attr([zh,en])}></div>
+     <div class="decode-out"><img draggable="false" id="selected-art" ${stickerSize(code)} loading="lazy" src="print/${code}.svg" alt="${en}" ${attr([zh,en])}></div>
     </div>
     <p class="observation">${dual(observations[i])}</p>`;
 const highlights = items=>`<ul class="highlights">${items.map(([value,label])=>`<li><strong>${value}</strong><span>${dual(label)}</span></li>`).join('')}</ul>`;
@@ -301,7 +305,7 @@ const beats=['bop','phone'].map((name,i)=>`<section class="beat" id="beat-${i?'p
 const gallery=({shots,title},hidden=false)=>{
  const steps=shots.map((shot,i)=>`<button type="button" aria-pressed="${i===0}" ${attr([title+'，'+shot[3],title+', '+shot[4]])}></button>`).join('');
  return `<div class="preview-gallery"${hidden?' hidden':''}>
-       <div class="preview-frames">${shots.map((shot,i)=>shotImage(shot,i!==0)).join('')}</div>
+       <div class="preview-frames">${shots.map(shot=>shotImage(shot,true)).join('')}</div>
        ${shots.length>1?`<div class="preview-steps">${steps}</div>`:''}
       </div>`
 };
@@ -345,6 +349,8 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
  body .preview-frames img{position:static;opacity:1;height:auto;aspect-ratio:16/9}
  body .preview-gallery{padding-bottom:16px}
  body #work[hidden],body #case-puc[hidden]{display:block!important}
+ body #film{background:var(--bg) url("media/first.jpg") center/contain no-repeat}
+ body #film::-webkit-media-controls{background-color:transparent}
  body .case{margin-bottom:8rem}
  body .track audio{display:block;width:100%}
  body .track{display:block}
@@ -402,7 +408,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
  <article id="case" class="case">
   <section class="cinema scene" id="bopshop">
    <div id="player">
-    <video id="film" playsinline controls preload="none" poster="media/first.jpg" ${attr(['收银员正在打碟，展台实拍与游戏画面','Bop Shop trailer, live play and in-game footage'])} src="media/trailer.mp4"></video>
+    <video id="film" playsinline controls preload="none" data-poster="media/first.jpg" ${attr(['收银员正在打碟，展台实拍与游戏画面','Bop Shop trailer, live play and in-game footage'])} src="media/trailer.mp4"></video>
    </div>
    <div class="film-line">
     <span class="time-tag">PV &nbsp; 00:28</span>
@@ -551,7 +557,7 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
    <div class="columns">${puc.intro.map(line=>`<p class="prose">${dual(line)}</p>`).join('\n')}</div>
   </section>
   <section id="puc-posters">
-   <div class="puc-posters-grid">${puc.posters.map(([file,label])=>photo(file,label,'eager')).join('\n')}</div>
+   <div class="puc-posters-grid">${puc.posters.map(([file,label])=>photo(file,label)).join('\n')}</div>
   </section>
   <section id="puc-scene" class="split-screen puc-scene">
    <div class="plate">${photo('puc-desk',scene.caption)}</div>
@@ -599,8 +605,5 @@ write('index.html',`${head('李乐石 — Bop Shop，一步之遥，早期作品
  </article>
 </div>
 </main>
-<script src="type.js"></script>
-<script src="stage.js"></script>
-<script src="site.js"></script>
 </body>
 </html>`);
